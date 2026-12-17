@@ -43,9 +43,17 @@ import abstractHeroBg from "../assets/abstract-hero-bg.webp";
 const campusVideo = "/assets/campus_video_fallback.mp4";
 import { resolveAssetSrc } from "@/lib/shared/media";
 import {
-  ADMISSIONS_CONTENT_LAST_UPDATED,
   PHD_ADMISSIONS_STATUS_MESSAGE,
+  PHD_APPLICATIONS_END,
+  PHD_APPLICATIONS_OPEN,
+  PHD_APPLICATIONS_START,
+  PHD_APPLY_URL,
+  PHD_ENTRANCE_TEST_DATE,
+  PHD_NOTIFICATION_DATE,
+  PHD_NOTIFICATION_HREF,
+  PHD_SESSION_LABEL,
 } from "@/lib/shared/site-constants";
+import { PHD_JULY_NOTICE, PHD_NOTICE } from "@/data/phd-notice";
 import TrustBand from "../components/TrustBand";
 import { FaqSection, LinkGridSection } from "@/components/seo/PageSections";
 import { PHD_FAQS } from "@/lib/seo/static-page-faqs";
@@ -53,7 +61,6 @@ import { LOCATION_LINKS, RESEARCH_LINKS, TRUST_LINKS } from "@/lib/seo/info-page
 import { SHOW_PUBLIC_SEO_SECTIONS } from "@/lib/seo/visibility";
 
 const PhdAdmission = () => {
-  const addendumDownloadHref = "/assets/SMRU_PhD_Addendum_Formatted.docx";
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -79,6 +86,7 @@ const PhdAdmission = () => {
     { name: "School of Rehabilitation Sciences", items: ["Audiology", "Speech & Hearing Sciences", "Communication Sciences & Disorders", "Special Education", "Inclusive Education", "Education (Disability Studies)", "Autism Spectrum Disorders"] },
     { name: "School of Health & Allied Health Sciences", items: ["Physiotherapy", "Occupational Therapy"] },
     { name: "School of Psychology", items: ["Clinical Psychology", "Rehabilitation Psychology", "Applied / Health Psychology"] },
+    { name: "School of Law", items: ["Law"] },
     { name: "School of Engineering & Emerging Technologies", items: ["Computer Science & Engineering", "Artificial Intelligence & Machine Learning", "AI & Data Science", "Biomedical Engineering", "Integrated M.Tech + Ph.D. (CSE / AI & ML / AI & DS)"] },
     { name: "School of Nursing", items: ["Nursing Sciences"] },
     { name: "School of Management & Computer Applications", items: ["Data Science / Computer Applications", "Management / Business Administration"] },
@@ -128,20 +136,13 @@ const PhdAdmission = () => {
     }
   ];
 
-  const feeStructure = [
-    { category: "Rehabilitation, Health & Allied Health Sciences", fee: "Official Request" },
-    { category: "Engineering & Emerging Technologies", fee: "Official Request" },
-    { category: "Business Administration & Management Studies", fee: "Official Request" },
-    { category: "Nursing Sciences", fee: "Official Request" },
-    { category: "Psychology", fee: "Official Request" },
-    { category: "Applied Sciences (Forensic, Public Health)", fee: "Official Request" }
-  ];
+  const feeStructure = PHD_NOTICE.fees.tuitionPerAnnum.map((row) => ({ category: row.discipline, fee: row.amount }));
 
   const applySteps = [
-    { title: "Confirm Application Fee", desc: "Confirm the current application fee through the official admissions/research office before payment." },
-    { title: "Complete Online Application", desc: "Fill in academic, professional, and research interest details at apply.smru.edu.in." },
-    { title: "Upload Required Documents", desc: "Certificates (SSC, UG, PG), proof of UGC-NET/GATE/SLET/M.Phil, and 5% exemption proof." },
-    { title: "Appear for Entrance Examination", desc: "Qualify in the St. Mary's University Ph.D. entrance examination (Exempted for JRF/GATE)." },
+    { title: "Pay the Application Fee", desc: `Pay the Entrance Exam Application Fee of ${PHD_NOTICE.fees.applicationFee} and keep the receipt; it is uploaded with the application.` },
+    { title: "Complete Online Application", desc: `Apply online through the university's official website between ${PHD_APPLICATIONS_START} and ${PHD_APPLICATIONS_END}.` },
+    { title: "Upload Required Documents", desc: "The fee receipt, SSC and PG marks memos, proof of UGC-NET / GATE / SLET if any, and the certificate for the 5% exemption in PG marks where claimed." },
+    { title: "Appear for Entrance Examination", desc: `Research Methodology and Subject Knowledge, on ${PHD_ENTRANCE_TEST_DATE}. UGC-NET (including JRF), GATE and SLET qualified candidates are exempted.` },
     { title: "Attend Personal Interview", desc: "Present your research proposal and academic background to the selection committee." },
     { title: "Receive Admission Decision", desc: "Final selection based on credentials, proposal, and interview." }
   ];
@@ -177,7 +178,7 @@ const PhdAdmission = () => {
           <div className="grid items-center gap-10 lg:min-h-[670px] lg:grid-cols-[minmax(0,1fr)_minmax(360px,470px)] lg:gap-14 xl:gap-20">
             <div className="animate-fade-in-up">
               <p className="text-[10px] font-black uppercase tracking-[0.28em] text-[#61dbb4] sm:text-xs">
-                Admissions 2026–27
+                Ph.D. Admissions · {PHD_SESSION_LABEL}
               </p>
               <h1 className="mt-5 max-w-3xl font-outfit text-[clamp(3.25rem,9vw,7rem)] font-black uppercase leading-[0.82] tracking-[-0.055em] text-white">
                 Doctoral
@@ -210,34 +211,37 @@ const PhdAdmission = () => {
                   </p>
                   <span className="h-2.5 w-2.5 rounded-full bg-[#ffaf3a] shadow-[0_0_0_5px_rgba(255,175,58,0.15)]" />
                 </div>
-                <h2 className="mt-6 text-xl font-black leading-[1.18] tracking-[-0.025em] text-[#0d315c] sm:text-3xl">
+                <h2 className="mt-6 text-xl font-black leading-[1.22] tracking-[-0.02em] text-[#0d315c] sm:text-2xl">
                   {PHD_ADMISSIONS_STATUS_MESSAGE}
                 </h2>
-                <p className="mt-5 text-[9px] font-black uppercase tracking-[0.2em] text-slate-400">
-                  Last updated: {ADMISSIONS_CONTENT_LAST_UPDATED}
+                <p className="mt-5 text-[9px] font-black uppercase tracking-[0.2em] text-slate-500">
+                  Notification dated {PHD_NOTIFICATION_DATE}
                 </p>
 
                 <div className="mt-8 grid gap-3">
+                  {PHD_APPLICATIONS_OPEN && (
+                    <a
+                      href={PHD_APPLY_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex min-h-12 items-center justify-center gap-3 bg-[#019e6e] px-5 text-[10px] font-black uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#0d315c]"
+                    >
+                      Apply Online <FaPaperPlane />
+                    </a>
+                  )}
                   <a
-                    href="/assets/Notice_Revised_Schedule_PhD_Admissions_2026_27.docx"
+                    href={PHD_NOTIFICATION_HREF}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex min-h-12 items-center justify-center gap-3 bg-[#0d315c] px-5 text-[10px] font-black uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#019e6e]"
                   >
-                    Download Notification <FaFileDownload />
-                  </a>
-                  <a
-                    href={addendumDownloadHref}
-                    download="SMRU_PhD_Addendum_Formatted.docx"
-                    className="flex min-h-12 items-center justify-center gap-3 bg-[#ffaf3a] px-5 text-[10px] font-black uppercase tracking-[0.16em] text-[#0d315c] transition-colors hover:bg-[#019e6e] hover:text-white"
-                  >
-                    Download Addendum <FaFileDownload />
+                    Download {PHD_SESSION_LABEL} Notification <FaFileDownload />
                   </a>
                   <Link
                     href="/contact"
                     className="flex min-h-12 items-center justify-center gap-3 border border-slate-200 px-5 text-[10px] font-black uppercase tracking-[0.16em] text-[#0d315c] transition-colors hover:border-[#019e6e] hover:text-[#019e6e]"
                   >
-                    Next Cycle Updates <FaEnvelope />
+                    {PHD_APPLICATIONS_OPEN ? "Ph.D. Enquiries" : "Next Cycle Updates"} <FaEnvelope />
                   </Link>
                 </div>
               </div>
@@ -252,73 +256,77 @@ const PhdAdmission = () => {
       <section className="relative z-30 -mt-10 md:-mt-20">
          <div className="smru-container">
 
-            {/* Dates Banner (Matching Reference Image) */}
-            <div className="flex flex-col md:flex-row cut-corner-panel overflow-hidden shadow-2xl">
-               <div className="md:w-1/2 bg-[#1b437c] p-10 md:p-14 flex items-center gap-8">
-                  <div className="w-20 h-20 bg-white/10 cut-corner-badge flex items-center justify-center">
-                     <FaCalendarAlt size={32} className="text-[#ffaf3a]" />
-                  </div>
-                  <div className="text-white">
-                     <p className="text-[11px] font-black uppercase tracking-[0.3em] text-white/50 mb-2">Cycle Status</p>
-                     <h3 className="text-3xl md:text-4xl font-black uppercase leading-tight tracking-tighter">
-                        Application <span className="text-[#ffaf3a]">End <br className="hidden md:block" /> Date</span>
-                     </h3>
-                     <p className="mt-4 text-xl font-bold italic text-[#ffaf3a]">CYCLE COMPLETE</p>
-                  </div>
-               </div>
-               <div className="md:w-1/2 bg-white p-10 md:p-14 flex items-center gap-8 border-t md:border-t-0 md:border-l border-gray-100">
-                  <div className="w-20 h-20 bg-[#f8faff] cut-corner-badge flex items-center justify-center">
-                     <FaClipboardCheck size={32} className="text-[#019e6e]" />
-                  </div>
-                  <div className="text-[#0d315c]">
-                     <p className="text-[11px] font-black uppercase tracking-[0.3em] text-gray-400 mb-2">Selection Process</p>
-                     <h3 className="text-3xl md:text-4xl font-black uppercase leading-tight tracking-tighter">
-                        Entrance <span className="text-[#019e6e]">Test Date</span>
-                     </h3>
-                     <p className="mt-4 text-xl font-bold italic text-[#019e6e]">CYCLE COMPLETE</p>
-                  </div>
-               </div>
+            {/* Important dates, from the notification */}
+            <div className="grid grid-cols-1 md:grid-cols-3 cut-corner-panel overflow-hidden shadow-2xl">
+               {[
+                 { label: "Application start date", value: PHD_APPLICATIONS_START, icon: FaPaperPlane, tone: "bg-[#1b437c] text-white", accent: "text-[#ffaf3a]", sub: "text-white/60" },
+                 { label: "Last date to apply", value: PHD_APPLICATIONS_END, icon: FaCalendarAlt, tone: "bg-[#0d315c] text-white", accent: "text-[#ffaf3a]", sub: "text-white/60" },
+                 { label: "Entrance test", value: PHD_ENTRANCE_TEST_DATE, icon: FaClipboardCheck, tone: "bg-white text-[#0d315c] border-t md:border-t-0 md:border-l border-gray-100", accent: "text-[#019e6e]", sub: "text-slate-500" },
+               ].map((item) => (
+                 <div key={item.label} className={`${item.tone} p-8 md:p-10 flex items-center gap-6`}>
+                    <div className="w-16 h-16 shrink-0 bg-white/10 cut-corner-badge flex items-center justify-center">
+                       <item.icon size={26} className={item.accent} />
+                    </div>
+                    <div>
+                       <p className={`text-[11px] font-black uppercase tracking-[0.3em] mb-2 ${item.sub}`}>{item.label}</p>
+                       <p className={`text-2xl md:text-3xl font-black uppercase leading-tight tracking-tight ${item.accent}`}>
+                          {PHD_APPLICATIONS_OPEN ? item.value : "Cycle complete"}
+                       </p>
+                    </div>
+                 </div>
+               ))}
             </div>
 
             {/* Notification Cards (Matching Reference Image) */}
             <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
 
-               {/* Card 1: Admission Notification */}
+               {/* Card 1: the current notification */}
                <div className="bg-white p-12 cut-corner-panel shadow-xl border border-gray-50 h-full flex flex-col items-center text-center group hover:-translate-y-2 transition-all duration-500">
                   <div className="w-16 h-16 bg-[#f8faff] cut-corner-badge flex items-center justify-center shadow-inner mb-10">
                      <FaBookOpen className="text-[#019e6e]" size={24} />
                   </div>
                   <h4 className="text-2xl font-black text-[#0d315c] uppercase tracking-tighter mb-2">Admission Notification</h4>
-                  <p className="text-[10px] font-black text-[#019e6e] uppercase tracking-[0.3em] mb-8">CYCLE COMPLETE</p>
+                  <p className="text-[10px] font-black text-[#019e6e] uppercase tracking-[0.3em] mb-8">{PHD_SESSION_LABEL} · January intake</p>
                   <p className="text-[14px] text-gray-500 font-medium leading-relaxed mb-12 max-w-sm flex-1">
-                     Download the primary document detailing doctoral program structures, eligibility criteria, and clinical domain specific guidelines.
+                     The Registrar&apos;s notification of {PHD_NOTIFICATION_DATE}: disciplines, eligibility, documents, selection, fees, duration and dates for full-time and part-time scholars.
                   </p>
                   <a
-                    href="/assets/Notice_Revised_Schedule_PhD_Admissions_2026_27.docx"
+                    href={PHD_NOTIFICATION_HREF}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-auto w-full bg-[#0d315c] hover:bg-[#019e6e] text-white py-5 cut-corner-badge font-black uppercase tracking-widest text-xs flex items-center justify-center gap-3 transition-all shadow-xl"
                   >
-                     Download Notification <FaArrowRight size={14} />
+                     Download Notification (PDF) <FaArrowRight size={14} />
                   </a>
                </div>
 
-               {/* Card 2: Addendum/Extension */}
+               {/* Card 2: the July session notice of the same year, kept as a record */}
                <div className="bg-[#fffcf7] p-12 cut-corner-panel shadow-xl border border-[#ffaf3a]/10 h-full flex flex-col items-center text-center group hover:-translate-y-2 transition-all duration-500">
                   <div className="w-16 h-16 bg-white cut-corner-badge flex items-center justify-center shadow-lg mb-10">
                      <FaLightbulb className="text-[#ffaf3a]" size={24} />
                   </div>
-                  <h4 className="text-2xl font-black text-[#0d315c] uppercase tracking-tighter mb-2">Addendum / Extension</h4>
-                  <p className="text-[10px] font-black text-[#019e6e] uppercase tracking-[0.3em] mb-8">CYCLE COMPLETE</p>
-                  <p className="text-[14px] text-gray-500 font-medium leading-relaxed mb-12 max-w-sm flex-1">
-                     Essential extension notification regarding the revised timeline for doctoral registrations and doctoral entrance test (DET).
+                  <h4 className="text-2xl font-black text-[#0d315c] uppercase tracking-tighter mb-2">Earlier Notices</h4>
+                  <p className="text-[10px] font-black text-[#019e6e] uppercase tracking-[0.3em] mb-8">{PHD_JULY_NOTICE.title} · cycle closed</p>
+                  <p className="text-[14px] text-gray-500 font-medium leading-relaxed mb-6 max-w-sm">
+                     The Registrar&apos;s notification of {PHD_JULY_NOTICE.dated} for the July cycle. Kept here for reference; the current notification replaces it.
                   </p>
+                  <dl className="w-full max-w-sm mb-10 flex-1 grid grid-cols-2 gap-3 text-left">
+                     <div className="bg-white border border-[#ffaf3a]/20 px-4 py-3">
+                        <dt className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Last date was</dt>
+                        <dd className="text-sm font-black text-[#0d315c]">{PHD_JULY_NOTICE.applicationsEnd}</dd>
+                     </div>
+                     <div className="bg-white border border-[#ffaf3a]/20 px-4 py-3">
+                        <dt className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Entrance test was</dt>
+                        <dd className="text-sm font-black text-[#0d315c]">{PHD_JULY_NOTICE.entranceTest}</dd>
+                     </div>
+                  </dl>
                   <a
-                     href={addendumDownloadHref}
-                     download="SMRU_PhD_Addendum_Formatted.docx"
-                     className="mt-auto w-full bg-[#ffaf3a] hover:bg-[#0d315c] hover:text-white text-[#0d315c] py-5 cut-corner-badge font-black uppercase tracking-widest text-xs flex items-center justify-center gap-3 transition-all shadow-xl"
+                    href={PHD_JULY_NOTICE.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-auto w-full bg-[#ffaf3a] hover:bg-[#0d315c] hover:text-white text-[#0d315c] py-5 cut-corner-badge font-black uppercase tracking-widest text-xs flex items-center justify-center gap-3 transition-all shadow-xl"
                   >
-                     Download Addendum <FaArrowRight size={14} />
+                     Download {PHD_JULY_NOTICE.title} Notification <FaArrowRight size={14} />
                   </a>
                </div>
 
@@ -336,6 +344,7 @@ const PhdAdmission = () => {
               { label: "Promise", id: "promise" },
               { label: "Domains", id: "domains" },
               { label: "Eligibility", id: "eligibility" },
+              { label: "Duration", id: "duration" },
               { label: "Fees", id: "fees" },
               { label: "Apply", id: "apply" }
             ].map((item) => (
@@ -474,14 +483,14 @@ const PhdAdmission = () => {
                         <FaUserGraduate className="text-[#019e6e] mt-0.5" size={16} />
                         <div>
                            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Qualification</p>
-                           <p className="text-sm font-bold text-[#0d315c]">Master's degree in relevant discipline</p>
+                           <p className="text-sm font-bold text-[#0d315c]">{PHD_NOTICE.eligibility.qualification}</p>
                         </div>
                      </div>
                      <div className="flex items-start gap-3">
                         <FaChartBar className="text-[#019e6e] mt-0.5" size={16} />
                         <div>
                            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Minimum Marks</p>
-                           <p className="text-sm font-bold text-[#0d315c]">55% (50% for SC/ST/OBC)</p>
+                           <p className="text-sm font-bold text-[#0d315c]">{PHD_NOTICE.eligibility.marks}</p>
                         </div>
                      </div>
                   </div>
@@ -520,7 +529,7 @@ const PhdAdmission = () => {
             <div className="mt-8 cut-corner-panel border border-slate-100 bg-white p-6 shadow-sm">
                <p className="text-[10px] font-black uppercase tracking-[0.25em] text-slate-400 mb-4">Selection Flow</p>
                <div className="flex flex-col md:flex-row md:items-center gap-3 text-center">
-                  {["Eligibility Check", "Entrance Test", "Interview", "Final Selection"].map((item, idx) => (
+                  {["Eligibility Check", ...PHD_NOTICE.selection.map((step) => step.title)].map((item, idx) => (
                     <React.Fragment key={item}>
                       <div className="flex-1 cut-corner-panel border border-slate-100 bg-[#f8fbff] px-4 py-4">
                         <p className="text-xs font-black uppercase tracking-wide text-[#0d315c]">{item}</p>
@@ -538,8 +547,35 @@ const PhdAdmission = () => {
             <div className="mt-6 p-6 bg-[#fff9ef] cut-corner-panel border border-[#ffaf3a]/25 text-sm font-bold text-gray-700">
                <p className="flex items-start gap-3">
                  <FaAward size={18} className="text-[#ffaf3a] mt-0.5" />
-                 <span>Exemptions: Candidates with UGC-NET (including JRF), GATE, SLET, or M.Phil. are exempted from the entrance exam.</span>
+                 <span>{PHD_NOTICE.eligibility.exemption}</span>
                </p>
+            </div>
+         </div>
+      </section>
+
+      {/* -------------------------------------------------------------------
+          DURATION & RESEARCH ALLOWANCE (from the notification)
+          ------------------------------------------------------------------- */}
+      <section id="duration" className="smru-section bg-white scroll-mt-40 border-t border-gray-100">
+         <div className="smru-container grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="cut-corner-panel border border-[#0d315c]/10 bg-[#f8fbff] p-8">
+               <div className="flex items-center gap-3 mb-5">
+                  <FaClock className="text-[#019e6e]" size={18} />
+                  <h3 className="text-xl font-black text-[#0d315c] uppercase tracking-tight">Ph.D. Duration</h3>
+               </div>
+               <ul className="space-y-4">
+                  {PHD_NOTICE.duration.map((line) => (
+                    <li key={line} className="text-sm font-semibold leading-relaxed text-slate-600">{line}</li>
+                  ))}
+               </ul>
+               <p className="mt-5 text-xs font-bold uppercase tracking-[0.15em] text-[#0d315c]/60">{PHD_NOTICE.modes.join(" & ")} scholars</p>
+            </div>
+            <div className="cut-corner-panel border border-[#ffaf3a]/30 bg-[#fffcf7] p-8">
+               <div className="flex items-center gap-3 mb-5">
+                  <FaAward className="text-[#ffaf3a]" size={18} />
+                  <h3 className="text-xl font-black text-[#0d315c] uppercase tracking-tight">Research Allowance</h3>
+               </div>
+               <p className="text-sm font-semibold leading-relaxed text-slate-600">{PHD_NOTICE.researchAllowance}</p>
             </div>
          </div>
       </section>
@@ -552,18 +588,18 @@ const PhdAdmission = () => {
          <div className="smru-container relative z-10">
             <div className="text-center mb-20">
                <h3 className="text-4xl font-black uppercase tracking-tighter">Fees & <span className="text-[#019e6e]">Financial Structure</span></h3>
-               <p className="text-white/30 font-medium italic text-[11px] uppercase mt-2 tracking-widest">Transparent and structured</p>
+               <p className="text-white/60 font-medium text-[11px] uppercase mt-2 tracking-widest">As notified on {PHD_NOTIFICATION_DATE} · {PHD_SESSION_LABEL}</p>
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
                <div className="bg-white border border-slate-200 cut-corner-panel shadow-2xl overflow-hidden">
                   <div className="p-8 bg-slate-50 border-b border-slate-200 text-center">
-                     <h4 className="text-[11px] font-black uppercase text-slate-500 tracking-[0.4em]">Fee Status</h4>
+                     <h4 className="text-[11px] font-black uppercase text-slate-500 tracking-[0.4em]">Tuition Fee per Annum</h4>
                   </div>
                   <div className="divide-y divide-slate-100">
                      {feeStructure.map((item, i) => (
                         <div key={i} className="p-8 flex justify-between items-center hover:bg-slate-50 transition-colors">
                            <span className="text-[13px] font-bold text-slate-600 uppercase tracking-tight max-w-[280px]">{item.category}</span>
-                           <span className="text-3xl font-black text-[#ffaf3a]">{item.fee}</span>
+                           <span className="text-2xl font-black text-[#0d315c] whitespace-nowrap">{item.fee}</span>
                         </div>
                      ))}
                   </div>
@@ -572,23 +608,18 @@ const PhdAdmission = () => {
                   <div className="bg-[#0d315c] text-white p-12 cut-corner-panel shadow-2xl border border-white/5">
                      <h4 className="text-[13px] font-black uppercase tracking-[0.4em] mb-12 text-[#ffaf3a]">Component Fees</h4>
                      <ul className="space-y-8">
-                        {[
-                          { l: "Admission Fee", f: "Official Request", s: "Confirm before payment" },
-                          { l: "Coursework Fee", f: "Official Request", s: "Confirm before payment" },
-                          { l: "Caution Deposit", f: "Official Request", s: "Confirm before payment" },
-                          { l: "Thesis Fee", f: "Official Request", s: "Confirm before payment" },
-                          { l: "Application Fee", f: "Official Request", s: "Confirm before payment" }
-                        ].map((fee, i) => (
+                        {PHD_NOTICE.fees.components.map((row) => ({ l: row.label, f: row.amount, s: row.when })).map((fee, i) => (
                            <li key={i} className="flex justify-between items-center pb-5 border-b border-white/5">
                               <div>
                                  <p className="text-[15px] font-bold text-white/80">{fee.l}</p>
-                                 <p className="text-[10px] text-white/20 uppercase tracking-widest">{fee.s}</p>
+                                 <p className="text-[10px] text-white/50 uppercase tracking-widest">{fee.s}</p>
                                </div>
                                <span className="text-2xl font-black text-[#ffaf3a]">{fee.f}</span>
                             </li>
                          ))}
                       </ul>
                    </div>
+                   <p className="text-xs font-medium leading-relaxed text-white/60">{PHD_NOTICE.fees.note}</p>
                 </div>
              </div>
           </div>
@@ -647,7 +678,7 @@ const PhdAdmission = () => {
              <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="p-5 cut-corner-card bg-[#fff9ef] border border-[#ffaf3a]/25">
                    <p className="text-[10px] font-black uppercase tracking-[0.25em] text-[#0d315c]/50 mb-2">Application Fee</p>
-                   <p className="text-2xl font-black text-[#0d315c]">Rs 2,000</p>
+                   <p className="text-2xl font-black text-[#0d315c]">{PHD_NOTICE.fees.applicationFee}</p>
                 </div>
                 <div className="p-5 cut-corner-card bg-[#f2fbf8] border border-[#019e6e]/20">
                    <p className="text-[10px] font-black uppercase tracking-[0.25em] text-[#0d315c]/50 mb-2">Admission Mode</p>
@@ -659,10 +690,30 @@ const PhdAdmission = () => {
                 </div>
              </div>
 
+             <div className="mt-4 p-6 cut-corner-card bg-[#0d315c] text-white flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                   <p className="text-[10px] font-black uppercase tracking-[0.25em] text-white/60 mb-1">Ph.D. admission enquiries · {PHD_NOTICE.enquiries.hours}</p>
+                   <p className="text-lg font-black">
+                      <a href={PHD_NOTICE.enquiries.phoneHref} className="hover:text-[#ffaf3a]">{PHD_NOTICE.enquiries.phone}</a>
+                      <span className="mx-3 text-white/30">|</span>
+                      <a href={`mailto:${PHD_NOTICE.enquiries.email}`} className="hover:text-[#ffaf3a] break-all">{PHD_NOTICE.enquiries.email}</a>
+                   </p>
+                </div>
+                <ul className="text-xs font-semibold text-white/70 space-y-1 md:max-w-md">
+                   {PHD_NOTICE.documents.map((doc) => <li key={doc}>· {doc}</li>)}
+                </ul>
+             </div>
+
              <div className="mt-32 text-center">
-                <Link href="/contact" className="inline-block px-14 py-7 bg-[#ffaf3a] text-[#0d315c] font-black text-xl uppercase tracking-widest cut-corner-badge shadow-2xl hover:bg-white transition-all transform hover:-translate-y-1">
-                   Register Interest for Next Ph.D. Cycle
-                </Link>
+                {PHD_APPLICATIONS_OPEN ? (
+                   <a href={PHD_APPLY_URL} target="_blank" rel="noopener noreferrer" className="inline-block px-14 py-7 bg-[#ffaf3a] text-[#0d315c] font-black text-xl uppercase tracking-widest cut-corner-badge shadow-2xl hover:bg-white transition-all transform hover:-translate-y-1">
+                      Apply for Ph.D. {PHD_SESSION_LABEL}
+                   </a>
+                ) : (
+                   <Link href="/contact" className="inline-block px-14 py-7 bg-[#ffaf3a] text-[#0d315c] font-black text-xl uppercase tracking-widest cut-corner-badge shadow-2xl hover:bg-white transition-all transform hover:-translate-y-1">
+                      Register Interest for Next Ph.D. Cycle
+                   </Link>
+                )}
              </div>
           </div>
        </section>

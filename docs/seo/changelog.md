@@ -4,6 +4,92 @@ Dated record of every implementation batch, newest first. The rules live in `PRO
 history. Each entry: what changed, why, what was verified, what was deliberately left. Entries before
 17 September 2026 are the phase log carried over verbatim from the former `REMEDIATION_SUMMARY.md`.
 
+## 2026-12-17 — Dependency audit: cross-spawn 7.0.6 → 7.1.2 (branch `site/2026-27`)
+
+- A new critical advisory against `cross-spawn` 7.0.0–7.1.0 (command and argument injection on Windows) made
+  `npm audit --audit-level=critical`, a CI step, fail on every branch. It is a development dependency of ESLint and never
+  ships to the site. `npm update cross-spawn` moves only it to 7.1.2 (3 lines of `package-lock.json`); `npm audit fix`
+  was rejected because it also upgraded typescript-eslint and added packages. Critical: 0; high 11, moderate 12, all dev
+  tooling.
+- Verified: full `npm run verify` green with rsync installed: seo-guard 45/45, tests 97/97 (deploy-cpanel 16 included),
+  typecheck clean, lint 0, build 277 routes, redirects:check ok, audit:checklist pass, seo:gates pass, seo:facts 29/29.
+  Browser pass over the 11 changed pages: 0 console errors, 0 failed requests, 32 of 32 linked documents served.
+
+## 2026-12-17 — Governing Body minutes on the About page (branch `site/2026-27`)
+
+- The five sets of minutes supplied as "BoM minutes" are headed and signed as minutes of the **Governing Body** (1st to
+  5th meetings: 17 Aug 2025, 1 Dec 2025, 16 Mar 2026, 30 Jun 2026, 30 Sep 2026), so they sit with the Governing Council,
+  not the Board of Management. No Board of Management minutes have been supplied yet.
+- New `src/components/GoverningBodyMinutes.tsx` below the governing-bodies block on `/about/` (`#governing-body-minutes`):
+  one tab per meeting, newest first; each shows day, date, time, venue, every agenda item and its resolution as text,
+  and the signed minutes (scan + OCR text layer, `public/assets/governance/`). Data in `src/data/governance-minutes.ts`,
+  copied from the minutes and checked against the scans; the year test treats it as a record.
+- Linked from the Governing Council column and the links row of `LeadershipBoards`, and from Mandatory Disclosure
+  (Governance & Administration).
+- Verified: seo-guard 45/45; tests 81/81; typecheck clean; lint 0; build 277 routes; audit:checklist pass (0 broken links
+  or hashes, 0 missing assets); seo:gates pass; seo:facts 29/29. Checked in Chrome at desktop and phone width.
+
+## 2026-12-17 — UGC proforma published; Ph.D. Winter Session 2026–27 leads (branch `site/2026-27`)
+
+- New page `/mandatory-disclosure/ugc-proforma/`: the proforma for State Private Universities the Registrar submitted
+  to the UGC on 17 December 2026 (reply to letter F.8-24/2025(CPP-I/PU)/168722 of 08.04.2026, Para 16, which asks that
+  it be placed on the website). Thin route + `src/views/UgcProforma.tsx` + `src/data/ugc-proforma.ts`; CollectionPage,
+  breadcrumb, ItemList and FAQ JSON-LD; tier-2 sitemap; linked from Mandatory Disclosure, the UGC Disclosure page and its
+  disclosure table, the HTML sitemap, site search, both llms files and the official-document registry.
+- Files: the 352 MB, 543-page, 400 dpi scan is re-encoded at 135 dpi (legible, 59.7 MB) with an invisible OCR text layer
+  aligned word by word, split at the 24 appendix title pages into 26 linearised parts plus the complete file, in
+  `public/assets/ugc-proforma/2026-27/`. The original exceeds GitHub's 100 MB file limit and is not in the repository.
+- Personal data: the scan holds members' personal mobiles, e-mails and home addresses (Appendix II), about 50 personal
+  mobiles of statutory-body members (Appendix XXII) and five individuals' PANs (Appendix XXI). No Aadhaar or bank account
+  numbers were found. Published as filed, by the owner's decision of 17 December 2026.
+- Machine-read text is not shown as page text: in the enrolment and fee tables it misreads figures, so the text lives
+  only in the PDFs' search layer, and the page and the PDF metadata say the scan is authoritative.
+- Ph.D.: the Registrar's notification of 16 December 2026 (Winter Session 2026–27, January cycle) is the primary notice
+  (the owner, 17 December 2026). New `PHD_*` settings give the Ph.D. its own session and dates, so the status line on
+  every page reads "Applications open 24 December 2026 and close 23 January 2027. Entrance test on 13 February 2027."
+  instead of 2027–28. The page shows the three dates, the notification (PDF with a text layer), Law among the
+  disciplines, the eligibility, exemptions (UGC-NET/JRF, GATE, SLET; M.Phil. removed, not in the notice), documents,
+  duration, research allowance, enquiry phone and e-mail, and the fees as notified (tuition Rs. 1,00,000–1,25,000 a
+  year; admission, registration and coursework Rs. 10,000 each; thesis Rs. 30,000; application Rs. 2,000). The earlier
+  2026–27 revised schedule and addendum (.docx) are no longer offered: "Earlier Notices" now holds the July Session
+  2026–27 notification of 31 March 2026 (PDF with a text layer; last date 10 April 2026, test 26 April 2026), the owner's
+  choice of 17 December 2026; the registry entry `phdNotice2026` points to it and `phdAddendum2026` is gone. The two
+  .docx files stay in `public/assets/`, unreferenced. The Ph.D. FAQs and title follow.
+- Tests changed with the decision: `phd-status` (the status line names the Ph.D. session and its three dates; the
+  current notification precedes the July notice, offered once under "Earlier Notices"; the .docx notices are not offered) and `admissions-year`
+  (`ugc-proforma.ts` and `phd-notice.ts` are records; the `PHD_*` setting lines are facts).
+- Verified: seo-guard 45/45; tests 81/81 (the 8 `deploy-cpanel` cases need the deploy tools and fail in a cloud
+  container on the untouched base as well, so they run in the full `npm run verify` on the owner's machine); typecheck clean; lint 0; build 277 routes; redirects:check ok;
+  audit:checklist pass (0 broken links, 0 invalid JSON-LD); seo:gates pass (194 sitemap URLs, none missing);
+  seo:facts 29/29. Both pages checked in Chrome at desktop and phone width.
+- `needs-input.md`: the Ph.D. 2027–28 row is closed (dates and the Rs. 2,000 fee come from the notification); the
+  apply-portal row now asks only that `/Smru/phd/` take the January cycle. Not done: the Integrated Ph.D. card and the
+  Nursing and Applied Sciences domains, which the notification neither lists nor excludes ("not restricted").
+
+## 2026-11-25 — The 2026-27 site markets Admissions 2027 (branch `site/2026-27`)
+
+- `src/lib/shared/site-constants.ts`: `ADMISSIONS_INTAKE = 2027` is now the only place the admission year is written;
+  `ADMISSIONS_YEAR` ("2027"), `ADMISSIONS_SESSION` ("2027-28") and `ADMISSIONS_SESSION_LABEL` ("2027–28") follow from it.
+  117 hand-typed years on 112 lines replaced, including two the Edinbox page still had from 2025 ("2025–26", "Admissions 2025").
+- Titles, descriptions, keywords, JSON-LD, ticker, menus, home, admissions, schools, departments, programmes, nursing,
+  academic structure, contact, brochure, guides. Page addresses are unchanged, including the two guides with 2026 in them.
+- Ph.D. 2027–28 is open (the owner, 25 November 2026): `PHD_APPLICATIONS_OPEN` in the same file is the one switch behind
+  the status line on 265 pages, the FAQs, the dates panel and the buttons. The Ph.D. page gains the existing application
+  link twice; its dates read "to be announced"; the two published notices are labelled 2026–27, because they carry
+  2026 deadlines. No date or fee was added.
+- The nursing founding-cohort sentence names 2027–28 (confirmed by the owner). Partner pages stay as supplied (the owner).
+- The "last updated" date on Admissions, Schools, Academic Structure and the Ph.D. page is 25 November 2026; About, the
+  examination and the fee pages keep 15 May 2026 (`PAGES_LAST_REVIEWED`), because their content was not reviewed.
+- Kept, because they are records: Acts and the Ordinance, the recruitment notices, events, the 2026–27 Ph.D. notices and
+  their row in the disclosure table, compliance dates, "Est. 2026", ©, the student handbook.
+- Guarded strings changed in `scripts/seo-guard.js`: the programme title and the Health & Allied title now use the setting.
+- Old build against new, all 5,749 files: the same files, 268 pages changed, and with years set aside no difference in any
+  text, attribute, JSON-LD or meta tag. The Ph.D. and nursing step was compared the same way: 265 status lines, the Ph.D.
+  page and the two sentences, nothing else. `tests/admissions-year.test.mjs` (2) and `tests/phd-status.test.mjs` (3) failed
+  first, listing those lines.
+- Not changeable here, in `needs-input.md`: the SMG flyer (2025-26), five law brochure covers, the apply portal, the
+  2027–28 Ph.D. notification, dates and fee.
+
 ## 2026-11-25 — Lighter pages, and bugs found on the way (branch `perf/lighter-pages`)
 
 - Every page downloaded about 205 KB of script (gzip), half of it data for a menu phones never show. Median page now

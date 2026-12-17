@@ -14,6 +14,7 @@ import indrajaImg from "../assets/indraja.webp";
 import induImg from "../assets/indu.webp";
 // at the other imports…
 import LeadershipBoards from "../components/LeadershipBoards";
+import GoverningBodyMinutes from "../components/GoverningBodyMinutes";
 import UniversitySectionHeader from "../components/UniversitySectionHeader";
 import { ConnectedPillars, WindingRoadTimeline } from "../components/InfographicSections";
 import { leadershipGroups } from "../data/leaders";  // <-- add this
@@ -40,7 +41,7 @@ import FAQSection from "../components/FAQSection";
 import { LinkGridSection } from "@/components/seo/PageSections";
 import { SHOW_PUBLIC_SEO_SECTIONS } from "@/lib/seo/visibility";
 import { LOCATION_LINKS, TRUST_LINKS } from "@/lib/seo/info-pages";
-import { ADMISSIONS_CONTENT_LAST_UPDATED } from "@/lib/shared/site-constants";
+import { PAGES_LAST_REVIEWED } from "@/lib/shared/site-constants";
 import { ABOUT_FAQS } from "@/data/about-faqs";
 
 /* --------------------------------
@@ -598,6 +599,9 @@ export default function About() {
         </div>
       </div>
 
+      {/* GOVERNING BODY MINUTES */}
+      <GoverningBodyMinutes />
+
       {/* ====================== FAQ & FOOTER INFO ====================== */}
       <section id="faqs" className="scroll-mt-24 smru-section bg-[#f8fbff]">
         <div className="smru-container space-y-16">
@@ -634,7 +638,7 @@ export default function About() {
                 <p className="text-sm font-semibold text-[#0d315c]">
                   Ready to explore programs? <Link href="/admissions" className="text-[#019e6e] hover:underline">Visit Admissions</Link> or speak with the admissions support team.
                 </p>
-                <p className="mt-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Last reviewed: {ADMISSIONS_CONTENT_LAST_UPDATED}</p>
+                <p className="mt-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Last reviewed: {PAGES_LAST_REVIEWED}</p>
              </div>
           </div>
         </div>

@@ -1,5 +1,6 @@
 import type { OfficialCourseSeo } from "./course-seo";
 import { OFFICIAL_COURSE_BY_SLUG } from "./course-seo";
+import { ADMISSIONS_YEAR } from "@/lib/shared/site-constants";
 
 export type SeoRouteGroup = "seo" | "admission-guides" | "student-guides" | "mandatory-disclosure" | "iqac";
 export type SeoRisk = "Low" | "Medium" | "High";
@@ -371,11 +372,11 @@ const makePage = (seed: Seed): SeoPage => {
       : "This page is an isolated student guidance page. Official St. Mary's University routes should be used for final verification.";
   const comparison = seed.keyword.match(/^(.+?)\s+vs\s+(.+)$/i);
   const titleBase = comparison
-    ? // Comparison pages: "{A} vs {B}: Which to Choose in 2026" (shorter forms when the pair is long).
+    ? // Comparison pages: "{A} vs {B}: Which to Choose in {year}" (shorter forms when the pair is long).
       [
-        `${titleCase(comparison[1])} vs ${titleCase(comparison[2])}: Which to Choose in 2026`,
+        `${titleCase(comparison[1])} vs ${titleCase(comparison[2])}: Which to Choose in ${ADMISSIONS_YEAR}`,
         `${titleCase(comparison[1])} vs ${titleCase(comparison[2])}: Which to Choose`,
-        `${titleCase(comparison[1])} vs ${titleCase(comparison[2])} (2026)`,
+        `${titleCase(comparison[1])} vs ${titleCase(comparison[2])} (${ADMISSIONS_YEAR})`,
         `${titleCase(comparison[1])} vs ${titleCase(comparison[2])}`,
       ].find((candidate) => candidate.length <= 41) || `${titleCase(comparison[1])} vs ${titleCase(comparison[2])}`
     : seed.risk === "High" && /best|top|no\.?1|100%|highest|first/i.test(seed.keyword)
@@ -593,11 +594,11 @@ const seeds: Seed[] = [
   { no: 113, bucket: "C. Course-specific keywords", keyword: "Inclusive education courses", slug: "inclusive-education-courses", routeGroup: "admission-guides", intent: "Course category", pageType: "Course index", risk: "Medium" },
   { no: 114, bucket: "C. Course-specific keywords", keyword: "CSE specialisation courses", slug: "cse-specialisation-courses", routeGroup: "admission-guides", intent: "Course category", pageType: "Course index", risk: "Medium" },
   { no: 115, bucket: "C. Course-specific keywords", keyword: "Integrated law courses", slug: "integrated-law-courses", routeGroup: "admission-guides", intent: "Course category", pageType: "Course index", risk: "Medium" },
-  { no: 116, bucket: "D. Admission-intent keywords", keyword: "St. Mary's University admissions 2026", slug: "smru-admissions-2026", routeGroup: "admission-guides", intent: "Admission", pageType: "Admission guide", risk: "Medium" },
-  { no: 117, bucket: "D. Admission-intent keywords", keyword: "UG admissions 2026", slug: "ug-admissions-2026", routeGroup: "admission-guides", intent: "Admission", pageType: "Admission guide", risk: "Medium" },
-  { no: 118, bucket: "D. Admission-intent keywords", keyword: "PG admissions 2026", slug: "pg-admissions-2026", routeGroup: "admission-guides", intent: "Admission", pageType: "Admission guide", risk: "Medium" },
-  { no: 119, bucket: "D. Admission-intent keywords", keyword: "Diploma admissions 2026", slug: "diploma-admissions-2026", routeGroup: "admission-guides", intent: "Admission", pageType: "Admission guide", risk: "Medium" },
-  { no: 120, bucket: "D. Admission-intent keywords", keyword: "SMCET 2026 guide", slug: "smcet-2026-guide", routeGroup: "admission-guides", intent: "Entrance", pageType: "Admission guide", risk: "Medium" },
+  { no: 116, bucket: "D. Admission-intent keywords", keyword: `St. Mary's University admissions ${ADMISSIONS_YEAR}`, slug: "smru-admissions-2026", routeGroup: "admission-guides", intent: "Admission", pageType: "Admission guide", risk: "Medium" },
+  { no: 117, bucket: "D. Admission-intent keywords", keyword: `UG admissions ${ADMISSIONS_YEAR}`, slug: "ug-admissions-2026", routeGroup: "admission-guides", intent: "Admission", pageType: "Admission guide", risk: "Medium" },
+  { no: 118, bucket: "D. Admission-intent keywords", keyword: `PG admissions ${ADMISSIONS_YEAR}`, slug: "pg-admissions-2026", routeGroup: "admission-guides", intent: "Admission", pageType: "Admission guide", risk: "Medium" },
+  { no: 119, bucket: "D. Admission-intent keywords", keyword: `Diploma admissions ${ADMISSIONS_YEAR}`, slug: "diploma-admissions-2026", routeGroup: "admission-guides", intent: "Admission", pageType: "Admission guide", risk: "Medium" },
+  { no: 120, bucket: "D. Admission-intent keywords", keyword: `SMCET ${ADMISSIONS_YEAR} guide`, slug: "smcet-2026-guide", routeGroup: "admission-guides", intent: "Entrance", pageType: "Admission guide", risk: "Medium" },
   { no: 121, bucket: "D. Admission-intent keywords", keyword: "Entrance exam for St. Mary's University", slug: "smru-entrance-exam", routeGroup: "admission-guides", intent: "Entrance", pageType: "Admission guide", risk: "Medium" },
   { no: 122, bucket: "D. Admission-intent keywords", keyword: "Direct admission St. Mary's University", slug: "direct-admission-smru-checklist", routeGroup: "admission-guides", intent: "Admission", pageType: "Caution guide", risk: "High" },
   { no: 123, bucket: "D. Admission-intent keywords", keyword: "St. Mary's University application form", slug: "application-form-guide", routeGroup: "admission-guides", intent: "Admission", pageType: "Admission guide", risk: "Low" },

@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { ADMISSIONS_YEAR } from "@/lib/shared/site-constants";
 
 const MobileAccordionItem = ({ group, closeMenu }) => {
   const isHeading = !!group.links;
@@ -143,7 +144,7 @@ export default function MobileMenu({ isOpen, closeMenu, openApply }) {
               openApply();
               closeMenu();
             }}
-            aria-label="Enquire for 2026 Admissions"
+            aria-label={`Enquire for ${ADMISSIONS_YEAR} Admissions`}
             className="w-full py-4 bg-[#019e6e] text-white rounded-[12px] font-black text-[14px] uppercase tracking-widest shadow-lg shadow-[#019e6e]/20 hover:bg-[#0fa571] active:scale-95 transition-all mb-6"
           >
             ENQUIRE NOW

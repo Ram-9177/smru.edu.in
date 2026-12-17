@@ -51,7 +51,7 @@ import { GLOBAL_TRUST_CTA_LINKS, LOCATION_LINKS } from "../lib/seo/info-pages";
 import { SHOW_PUBLIC_SEO_SECTIONS } from "../lib/seo/visibility";
 import { getSchoolLandingPath } from "../lib/shared/school-landing";
 import { getPartnerLandingHref, isRemovedPartnerPageSlug } from "../lib/shared/partner-pages";
-import { PHD_ADMISSIONS_STATUS_MESSAGE } from "../lib/shared/site-constants";
+import { ADMISSIONS_SESSION, ADMISSIONS_YEAR, PHD_ADMISSIONS_STATUS_MESSAGE, PHD_APPLICATIONS_OPEN } from "../lib/shared/site-constants";
 
 import { EDU_PARTNERS } from "../data/edu-partners";
 import FAQSection from "../components/FAQSection";
@@ -153,7 +153,7 @@ export default function Home({ schoolIntroductions }: HomeProps) {
     () => [
       { href: "/approvals-recognitions", label: "Approvals & Recognitions", description: "Verified establishment, UGC recognition, and official university recognition documents." },
       { href: "/mandatory-disclosure", label: "Mandatory Disclosure", description: "Official disclosure dashboard for students, parents, and public verification." },
-      { href: "/admissions", label: "Admissions 2026", description: "UG, PG, diploma, and doctoral admission routes with counselling support." },
+      { href: "/admissions", label: `Admissions ${ADMISSIONS_YEAR}`, description: "UG, PG, diploma, and doctoral admission routes with counselling support." },
       { href: "/campus-location-hyderabad", label: "Campus Location", description: "Deshmukhi campus address, map access, and visit guidance near Hyderabad." },
       { href: "/contact", label: "Contact Helpdesk", description: "Admissions, campus visit, and student support contact routes." },
       { href: "/campus-360", label: "Visit Campus", description: "Campus tour, facilities preview, and location guidance." },
@@ -233,7 +233,7 @@ export default function Home({ schoolIntroductions }: HomeProps) {
             <div className="space-y-4">
               <div className="inline-flex items-center gap-3 px-5 py-2 cut-corner-badge bg-[#ffaf3a]/10 backdrop-blur-md border border-[#ffaf3a]/30 mb-2">
                 <span className="w-2 h-2 rounded-full bg-[#ffaf3a] animate-pulse" />
-                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-[#ffaf3a]">Admissions Open for UG, PG & Diploma (2026-27)</span>
+                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-[#ffaf3a]">Admissions Open for UG, PG & Diploma ({ADMISSIONS_SESSION})</span>
               </div>
               
               <div className="space-y-0">
@@ -273,7 +273,7 @@ export default function Home({ schoolIntroductions }: HomeProps) {
                     Admissions Status -
                   </span>
                   <span className="text-[#019e6e] text-[11px] font-black uppercase tracking-[0.2em] drop-shadow-md">
-                    UG & PG Admissions 2026-27
+                    UG & PG Admissions {ADMISSIONS_SESSION}
                   </span>
                 </div>
                 <h2 className="text-2xl md:text-3xl lg:text-4xl font-black text-[#ffaf3a] uppercase tracking-tight leading-none mb-4">
@@ -294,7 +294,7 @@ export default function Home({ schoolIntroductions }: HomeProps) {
               <div className="flex gap-8 md:gap-12">
                 <div className="text-center md:text-left">
                   <p className="text-white/40 text-[9px] font-black uppercase tracking-[0.3em] mb-2">Doctoral Cycle</p>
-                  <p className="text-xl md:text-2xl font-black text-white tracking-tighter">APPLICATIONS CLOSED</p>
+                  <p className="text-xl md:text-2xl font-black text-white tracking-tighter">{PHD_APPLICATIONS_OPEN ? "APPLICATIONS OPEN" : "APPLICATIONS CLOSED"}</p>
                 </div>
                 <div className="w-[1px] h-10 bg-white/10 hidden md:block" />
                 <div className="text-center md:text-left">

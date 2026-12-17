@@ -1,4 +1,4 @@
-import { ADMISSIONS_CONTENT_LAST_UPDATED, SITE_CONTACT, SITE_CTA_LINKS } from "@/lib/shared/site-constants";
+import { PAGES_LAST_REVIEWED, PHD_APPLICATIONS_OPEN, PHD_SESSION_LABEL, SITE_CONTACT, SITE_CTA_LINKS } from "@/lib/shared/site-constants";
 import {
   APPROVAL_SAFETY_NOTE,
   DISCLOSURE_LAST_REVIEWED,
@@ -155,11 +155,12 @@ export const INFO_PAGES: InfoPageConfig[] = [
         paragraphs: [
           "The UGC recognition letter confirms university-level recognition.",
           "Course-level or profession-specific approvals, if required by law, are maintained separately through the relevant statutory route.",
+          "The proforma the university submitted to the UGC for State Private Universities, with all its appendices, is published on the UGC Proforma page under Mandatory Disclosure.",
           APPROVAL_SAFETY_NOTE,
         ],
       },
     ],
-    documents: [OFFICIAL_DOCUMENTS.ugcRecognition2f, OFFICIAL_DOCUMENTS.smruAct2026],
+    documents: [OFFICIAL_DOCUMENTS.ugcRecognition2f, OFFICIAL_DOCUMENTS.smruAct2026, OFFICIAL_DOCUMENTS.ugcProforma2026],
     faqItems: [],
     relatedLinks: complianceLinks,
   },
@@ -210,8 +211,9 @@ export const INFO_PAGES: InfoPageConfig[] = [
         rows: [
           ["Establishment Act", "Published", "Registrar Office", "/approvals-recognitions"],
           ["UGC 2(f) Recognition", "Published", "Registrar Office", "/ugc-disclosure"],
+          ["UGC Proforma for State Private Universities", "Published", "Registrar Office", "/mandatory-disclosure/ugc-proforma"],
           ["Entrance Exam Updates", "Announcement pending", "Admissions Office", "/exam-notification"],
-          ["Ph.D. Admissions 2026-27", "Published / Cycle Completed", "Research Office", "/phd-admissions"],
+          [`Ph.D. Admissions ${PHD_SESSION_LABEL}`, PHD_APPLICATIONS_OPEN ? "Published / Applications open" : "Published / Applications closed", "Research Office", "/phd-admissions"],
           ["Fee Structure", "Admissions Counselling Confirmation", "Admissions Office", "/fee-structure"],
           ["Refund Policy", "Official Publication Workflow", "Finance and Admissions Offices", "/refund-policy"],
           ["Anti-Ragging / Grievance / Ombudsperson", "Official Publication Workflow", "Student Affairs Office", "/anti-ragging"],
@@ -531,9 +533,9 @@ export const INFO_PAGES: InfoPageConfig[] = [
     pageType: "trust",
     status: "Published",
     ownerDepartment: "Admissions Office",
-    lastReviewed: ADMISSIONS_CONTENT_LAST_UPDATED,
+    lastReviewed: PAGES_LAST_REVIEWED,
     nextReviewDue: DISCLOSURE_NEXT_REVIEW_DUE,
-    statusNote: `Last reviewed: ${ADMISSIONS_CONTENT_LAST_UPDATED}`,
+    statusNote: `Last reviewed: ${PAGES_LAST_REVIEWED}`,
     answers: [
       { question: "How do I get the fee for my programme?", answer: `Apply online or contact the admissions office (${SITE_CONTACT.primaryPhone}, ${SITE_CONTACT.email}); the current fee schedule for your programme is shared at admissions counselling, before any payment.` },
       { question: "Why are fees not listed on the website?", answer: "Fees vary by programme, admission category and academic year and are revised periodically. Publishing them per applicant at counselling ensures you are quoted the approved figure for your situation, not an outdated one." },
@@ -722,7 +724,7 @@ export const INFO_PAGES: InfoPageConfig[] = [
         ],
       },
     ],
-    documents: [OFFICIAL_DOCUMENTS.phdNotice2026, OFFICIAL_DOCUMENTS.phdAddendum2026],
+    documents: [OFFICIAL_DOCUMENTS.phdWinterNotice2026, OFFICIAL_DOCUMENTS.phdNotice2026],
     faqItems: [],
     relatedLinks: [
       { href: "/phd-admissions", label: "Ph.D. Admissions", description: "Doctoral admissions status and documents." },

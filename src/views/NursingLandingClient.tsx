@@ -25,6 +25,7 @@ import {
   FaWhatsapp,
 } from "@/components/icons";
 import MerittoWidget from "@/components/MerittoWidget";
+import { ADMISSIONS_SESSION_LABEL } from "@/lib/shared/site-constants";
 
 const navItems = [
   ["Ecosystem", "#ecosystem"],
@@ -236,7 +237,7 @@ export default function NursingLanding() {
                 India&apos;s Premium <span className="text-[#ffaf3a]">Nursing</span> Program
               </h1>
               <p className="mt-6 inline-flex items-center gap-3 border-l-4 border-[#c43342] bg-white/10 px-5 py-4 text-sm font-black uppercase tracking-[0.16em] backdrop-blur-xl sm:text-base">
-                <FaCheckCircle className="text-[#ffaf3a]" /> B.Sc Nursing · 2026–27
+                <FaCheckCircle className="text-[#ffaf3a]" /> B.Sc Nursing · {ADMISSIONS_SESSION_LABEL}
               </p>
               <p className="mt-6 max-w-2xl text-lg font-semibold leading-8 text-white/90 sm:text-xl">
                 Nursing, trained inside a live rehabilitation ecosystem. NCLEX-aligned curriculum. Rehabilitation, mental health, and critical care pathways. Clinical training across a full healthcare ecosystem.
@@ -247,7 +248,7 @@ export default function NursingLanding() {
             </div>
             <div className="relative z-20 self-center">
               <div className="mb-3 border-l-4 border-[#ffaf3a] bg-[#071a32]/80 px-5 py-4 backdrop-blur-xl">
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#ffaf3a]">Admissions 2026–27</p>
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#ffaf3a]">Admissions {ADMISSIONS_SESSION_LABEL}</p>
                 <h2 className="mt-1 text-xl font-black uppercase text-white sm:text-2xl">Apply for B.Sc Nursing</h2>
               </div>
               <MerittoWidget />
@@ -429,7 +430,7 @@ export default function NursingLanding() {
         <section id="admissions" className="scroll-mt-16 border-t border-[#dbe8f8] bg-[#0b1f3a] px-4 py-20 text-white sm:px-6 lg:py-24">
           <div className="mx-auto grid max-w-7xl gap-16 lg:grid-cols-2">
             <div>
-              <SectionHeading dark>Admissions 2026–27</SectionHeading>
+              <SectionHeading dark>Admissions {ADMISSIONS_SESSION_LABEL}</SectionHeading>
               <div className="space-y-6">
                 <div className="rounded-lg border border-white/20 bg-white/10 p-6">
                   <h3 className="mb-3 text-xl font-bold text-[#ffaf3a]">B.Sc Nursing Overview</h3>
@@ -442,7 +443,7 @@ export default function NursingLanding() {
                 </div>
                 <div className="rounded-lg border border-[#ffaf3a]/30 bg-[#ffaf3a]/10 p-6">
                   <h3 className="mb-2 text-xl font-bold text-[#ffaf3a]">The Founding-Batch Advantage</h3>
-                  <p className="text-sm leading-relaxed text-white/80">Students admitted in 2026–27 join a small founding cohort, with close attention, direct access to faculty, and a distinctive identity.</p>
+                  <p className="text-sm leading-relaxed text-white/80">Students admitted in {ADMISSIONS_SESSION_LABEL} join a small founding cohort, with close attention, direct access to faculty, and a distinctive identity.</p>
                 </div>
                 <div className="rounded-lg border border-white/20 bg-white/10 p-6">
                   <h3 className="mb-2 text-xl font-bold text-[#ffaf3a]">Fee Support</h3>

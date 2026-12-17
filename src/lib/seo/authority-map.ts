@@ -1,3 +1,5 @@
+import { ADMISSIONS_YEAR } from "@/lib/shared/site-constants";
+
 export type SeoAuthorityPriority = "tier1" | "trust" | "conversion" | "academic" | "local" | "utility";
 
 export type SeoAuthorityPage = {
@@ -25,7 +27,7 @@ export const SEO_AUTHORITY_PAGES: SeoAuthorityPage[] = [
     label: "Admissions",
     priority: "conversion",
     primaryIntent: "Admissions, applications, counselling, and programme entry guidance.",
-    anchors: ["Admissions", "Apply for Admissions", "Admissions Open 2026", "University Admissions"],
+    anchors: ["Admissions", "Apply for Admissions", `Admissions Open ${ADMISSIONS_YEAR}`, "University Admissions"],
     supportsSitelinks: true,
   },
   {

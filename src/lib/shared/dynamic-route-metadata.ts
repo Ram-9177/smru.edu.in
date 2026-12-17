@@ -1,3 +1,4 @@
+import { ADMISSIONS_YEAR } from "@/lib/shared/site-constants";
 import type { Metadata } from "next";
 import { schools } from "@/data/schools";
 import { buildMetadata, pickTitleCandidate } from "@/lib/metadata";
@@ -50,8 +51,8 @@ export const getSchoolMetadata = (params: { schoolSlug: string }): Metadata => {
     `${shortName} Courses`,
   ]);
   const description = school?.about
-    ? `${schoolName} at St. Mary's University (SMRU), Hyderabad: programmes, eligibility and 2026 admissions. ${school.about}`
-    : `${schoolName} at St. Mary's University (SMRU), Hyderabad: programmes, eligibility and 2026 admissions.`;
+    ? `${schoolName} at St. Mary's University (SMRU), Hyderabad: programmes, eligibility and ${ADMISSIONS_YEAR} admissions. ${school.about}`
+    : `${schoolName} at St. Mary's University (SMRU), Hyderabad: programmes, eligibility and ${ADMISSIONS_YEAR} admissions.`;
 
   const isLaw = params.schoolSlug === "law";
   const customKeywords = isLaw 
@@ -64,7 +65,7 @@ export const getSchoolMetadata = (params: { schoolSlug: string }): Metadata => {
     pathname: `/schools/${params.schoolSlug}`,
     keywords: [
       schoolName,
-      `${schoolName} admissions 2026`,
+      `${schoolName} admissions ${ADMISSIONS_YEAR}`,
       "admissions updates",
       "Hyderabad University",
       "College Telangana",
@@ -82,17 +83,17 @@ export const getDepartmentMetadata = (params: { schoolSlug: string; deptSlug: st
   const deptName = dept?.name || "Department";
   const schoolName = school?.name || "St. Mary's University";
   
-  // Formula: "{Department} – Courses & Admissions 2026", shortened until it fits 41 chars.
+  // Formula: "{Department} – Courses & Admissions {year}", shortened until it fits 41 chars.
   const title = pickTitleCandidate([
-    `${deptName} – Courses & Admissions 2026`,
+    `${deptName} – Courses & Admissions ${ADMISSIONS_YEAR}`,
     `${deptName} Courses & Admissions`,
-    `${deptName} Courses 2026`,
+    `${deptName} Courses ${ADMISSIONS_YEAR}`,
     `${deptName} Courses`,
     deptName,
   ]);
   const description = dept?.about
     ? `${deptName}, ${schoolName}, St. Mary's University (SMRU), Hyderabad. ${dept.about}`
-    : `Programmes, eligibility and 2026 admissions for ${deptName} under ${schoolName} at St. Mary's University (SMRU), Hyderabad.`;
+    : `Programmes, eligibility and ${ADMISSIONS_YEAR} admissions for ${deptName} under ${schoolName} at St. Mary's University (SMRU), Hyderabad.`;
 
   return buildMetadata({
     title,
@@ -100,7 +101,7 @@ export const getDepartmentMetadata = (params: { schoolSlug: string; deptSlug: st
     pathname: `/schools/${params.schoolSlug}/${params.deptSlug}`,
     keywords: [
       deptName,
-      `${deptName} admissions 2026`,
+      `${deptName} admissions ${ADMISSIONS_YEAR}`,
       schoolName,
       "admissions updates",
       "Hyderabad",
@@ -146,11 +147,11 @@ export const getProgramMetadata = (params: { schoolSlug: string; deptSlug: strin
   // the intent words, dropping from the right until the 41-char primary budget fits; the bare
   // abbreviation is the last resort, never the first choice.
   const withSuffixes = (name: string) => [
-    `${name} in Hyderabad: Fees, Eligibility 2026`,
-    `${name} in Hyderabad – Fees 2026`,
+    `${name} in Hyderabad: Fees, Eligibility ${ADMISSIONS_YEAR}`,
+    `${name} in Hyderabad – Fees ${ADMISSIONS_YEAR}`,
     `${name} in Hyderabad`,
-    `${name}: Fees, Eligibility 2026`,
-    `${name} Fees 2026`,
+    `${name}: Fees, Eligibility ${ADMISSIONS_YEAR}`,
+    `${name} Fees ${ADMISSIONS_YEAR}`,
     name,
   ];
   const title = pickTitleCandidate([
@@ -164,7 +165,7 @@ export const getProgramMetadata = (params: { schoolSlug: string; deptSlug: strin
   // Eligibility strings can be long, so they come last and are the first thing the sentence-aware cap drops.
   const description = [
     `${displayName} at St. Mary's University (SMRU), Hyderabad – ${years ? `${years} ` : ""}${level}.`,
-    "Fees, 2026 admissions and career paths.",
+    `Fees, ${ADMISSIONS_YEAR} admissions and career paths.`,
     program?.eligibility ? `Eligibility: ${program.eligibility}.` : "",
   ]
     .filter(Boolean)
@@ -184,10 +185,10 @@ export const getProgramMetadata = (params: { schoolSlug: string; deptSlug: strin
       `${programName} syllabus`,
       `${programName} duration`,
       `${programName} career opportunities`,
-      `${programName} admissions 2026`,
+      `${programName} admissions ${ADMISSIONS_YEAR}`,
       `${programName} recommended courses`,
       `${subject} course in Hyderabad`,
-      `${subject} admissions 2026`,
+      `${subject} admissions ${ADMISSIONS_YEAR}`,
       `${subject} eligibility and fees`,
       deptName,
       schoolName,

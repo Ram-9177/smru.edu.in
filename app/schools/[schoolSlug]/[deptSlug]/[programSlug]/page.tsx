@@ -5,6 +5,7 @@ import { buildProgramBreadcrumbs, buildProgramFaqs, buildProgramRecommendationLi
 import { SHOW_PUBLIC_FAQ_SCHEMA } from "@/lib/seo/visibility";
 import Program from "@/views/Program";
 import { getProgramMetadata } from "@/lib/shared/dynamic-route-metadata";
+import { ADMISSIONS_YEAR } from "@/lib/shared/site-constants";
 import { schools } from "@/data/schools";
 import { getProgrammeFee } from "@/data/programme-fees";
 import { safeSlug } from "@/lib/shared/program-utils";
@@ -59,7 +60,7 @@ export default async function Page(
     programSlug: params.programSlug,
   });
   const metadata = getProgramMetadata(params);
-  const pageTitle = typeof metadata.title === "string" ? metadata.title : `${programName} Admissions 2026`;
+  const pageTitle = typeof metadata.title === "string" ? metadata.title : `${programName} Admissions ${ADMISSIONS_YEAR}`;
   const pageDescription = typeof metadata.description === "string" ? metadata.description : description;
 
   return (

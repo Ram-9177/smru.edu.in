@@ -1,3 +1,5 @@
+import { ADMISSIONS_YEAR } from "@/lib/shared/site-constants";
+
 type KeywordGroups = {
   local: string[];
   national: string[];
@@ -43,8 +45,8 @@ const buildHighIntentMetaTitle = (courseProfile: HealthAlliedCourseSeoProfile) =
     .replace(/\s+/g, " ")
     .trim();
 
-  if (/admission\s+2026/i.test(baseTitle)) return baseTitle;
-  return `${baseTitle}: Admission 2026, Fees`;
+  if (new RegExp(`admission\\s+${ADMISSIONS_YEAR}`, "i").test(baseTitle)) return baseTitle;
+  return `${baseTitle}: Admission ${ADMISSIONS_YEAR}, Fees`;
 };
 
 const PROFILES: Record<string, HealthAlliedCourseSeoProfile> = {
@@ -59,7 +61,7 @@ const PROFILES: Record<string, HealthAlliedCourseSeoProfile> = {
     keywords: {
       local: ["BPT course in Hyderabad", "physiotherapy college in Telangana", "BPT admission Hyderabad"],
       national: ["BPT course in India", "physiotherapy courses after 12th India"],
-      admission: ["BPT admission 2026", "BPT eligibility", "BPT fees", "BPT duration"],
+      admission: [`BPT admission ${ADMISSIONS_YEAR}`, "BPT eligibility", "BPT fees", "BPT duration"],
       syllabus: ["BPT syllabus", "physiotherapy practical training", "clinical rehabilitation training"],
       career: ["BPT career opportunities", "physiotherapy jobs", "physiotherapy placement support"],
       variant: ["bpt", "bpt-emversity", "BPT EMVERSITY", "BPT St. Mary's University"],
@@ -78,7 +80,7 @@ const PROFILES: Record<string, HealthAlliedCourseSeoProfile> = {
     keywords: {
       local: ["MPT course in Hyderabad", "PG physiotherapy Telangana", "MPT admission Hyderabad"],
       national: ["MPT course in India", "postgraduate physiotherapy India"],
-      admission: ["MPT admission 2026", "MPT eligibility", "MPT fees", "MPT duration"],
+      admission: [`MPT admission ${ADMISSIONS_YEAR}`, "MPT eligibility", "MPT fees", "MPT duration"],
       syllabus: ["MPT syllabus", "advanced physiotherapy practice", "physiotherapy research methods"],
       career: ["MPT career scope", "specialist physiotherapy roles", "MPT placement support"],
       variant: [],
@@ -97,7 +99,7 @@ const PROFILES: Record<string, HealthAlliedCourseSeoProfile> = {
     keywords: {
       local: ["Ph.D. Physiotherapy in Hyderabad", "physiotherapy research Telangana"],
       national: ["Ph.D. Physiotherapy India", "doctoral physiotherapy program"],
-      admission: ["Ph.D. Physiotherapy admission 2026", "Ph.D. Physiotherapy eligibility", "Ph.D. Physiotherapy fees"],
+      admission: [`Ph.D. Physiotherapy admission ${ADMISSIONS_YEAR}`, "Ph.D. Physiotherapy eligibility", "Ph.D. Physiotherapy fees"],
       syllabus: ["physiotherapy research areas", "Ph.D. methodology", "physiotherapy supervisors"],
       career: ["physiotherapy research careers", "academic physiotherapy careers"],
       variant: [],
@@ -116,7 +118,7 @@ const PROFILES: Record<string, HealthAlliedCourseSeoProfile> = {
     keywords: {
       local: ["Ph.D. Physiotherapy Neurology Hyderabad", "neuro-physiotherapy research Telangana"],
       national: ["Ph.D. neuro-physiotherapy India", "doctoral neuro rehabilitation research"],
-      admission: ["Ph.D. Physiotherapy Neurology admission 2026", "Ph.D. Physiotherapy Neurology eligibility", "Ph.D. Physiotherapy Neurology fees"],
+      admission: [`Ph.D. Physiotherapy Neurology admission ${ADMISSIONS_YEAR}`, "Ph.D. Physiotherapy Neurology eligibility", "Ph.D. Physiotherapy Neurology fees"],
       syllabus: ["neuro-rehabilitation research", "neurological physiotherapy research", "Ph.D. supervisors"],
       career: ["neuro physiotherapy research careers", "academic neuro rehabilitation careers"],
       variant: [],
@@ -135,7 +137,7 @@ const PROFILES: Record<string, HealthAlliedCourseSeoProfile> = {
     keywords: {
       local: ["BOT course in Hyderabad", "occupational therapy college Telangana", "BOT admission Hyderabad"],
       national: ["BOT course in India", "occupational therapy after 12th India"],
-      admission: ["BOT admission 2026", "BOT eligibility", "BOT fees", "BOT duration"],
+      admission: [`BOT admission ${ADMISSIONS_YEAR}`, "BOT eligibility", "BOT fees", "BOT duration"],
       syllabus: ["BOT syllabus", "occupational therapy practical training", "functional rehabilitation"],
       career: ["BOT career opportunities", "occupational therapy jobs", "BOT placement support"],
       variant: ["bot", "bot-emversity", "BOT EMVERSITY", "BOT St. Mary's University"],
@@ -154,7 +156,7 @@ const PROFILES: Record<string, HealthAlliedCourseSeoProfile> = {
     keywords: {
       local: ["MOT course in Hyderabad", "PG occupational therapy Telangana"],
       national: ["MOT course in India", "postgraduate occupational therapy India"],
-      admission: ["MOT admission 2026", "MOT eligibility", "MOT fees", "MOT duration"],
+      admission: [`MOT admission ${ADMISSIONS_YEAR}`, "MOT eligibility", "MOT fees", "MOT duration"],
       syllabus: ["MOT syllabus", "advanced OT practice", "assistive technology"],
       career: ["MOT career scope", "specialist OT roles", "MOT placement support"],
       variant: [],
@@ -173,7 +175,7 @@ const PROFILES: Record<string, HealthAlliedCourseSeoProfile> = {
     keywords: {
       local: ["Ph.D. Occupational Therapy Hyderabad", "OT research Telangana"],
       national: ["Ph.D. Occupational Therapy India", "doctoral OT program"],
-      admission: ["Ph.D. OT admission 2026", "Ph.D. Occupational Therapy eligibility", "Ph.D. Occupational Therapy fees"],
+      admission: [`Ph.D. OT admission ${ADMISSIONS_YEAR}`, "Ph.D. Occupational Therapy eligibility", "Ph.D. Occupational Therapy fees"],
       syllabus: ["occupational therapy research areas", "rehabilitation outcomes research", "OT supervisors"],
       career: ["occupational therapy research careers", "academic OT careers"],
       variant: [],
@@ -192,7 +194,7 @@ const PROFILES: Record<string, HealthAlliedCourseSeoProfile> = {
     keywords: {
       local: ["Medical Lab Technology course in Hyderabad", "lab technology Telangana", "MLT admission Hyderabad"],
       national: ["MLT course in India", "medical laboratory science India"],
-      admission: ["MLT admission 2026", "Medical Lab Technology eligibility", "MLT fees", "MLT duration"],
+      admission: [`MLT admission ${ADMISSIONS_YEAR}`, "Medical Lab Technology eligibility", "MLT fees", "MLT duration"],
       syllabus: ["MLT syllabus", "pathology lab training", "microbiology lab training", "diagnostics lab training"],
       career: ["lab technologist careers", "diagnostic lab roles", "MLT placement support"],
       variant: ["bmlt", "bmls", "Bachelor of Medical Laboratory Science", "Medical Lab Technology EMVERSITY"],
@@ -211,7 +213,7 @@ const PROFILES: Record<string, HealthAlliedCourseSeoProfile> = {
     keywords: {
       local: ["Anesthesia & OT Technology course Hyderabad", "OT technology Telangana", "anaesthesia technology Hyderabad"],
       national: ["anaesthesia technology course India", "OT technology India"],
-      admission: ["AOTT admission 2026", "Anesthesia OT eligibility", "Anesthesia OT fees", "AOTT duration"],
+      admission: [`AOTT admission ${ADMISSIONS_YEAR}`, "Anesthesia OT eligibility", "Anesthesia OT fees", "AOTT duration"],
       syllabus: ["AOTT syllabus", "OT protocols", "anaesthesia support training", "perioperative training"],
       career: ["OT technologist careers", "anaesthesia support roles", "operation theatre technologist jobs"],
       variant: ["bsc-anaesthesia-ot", "baott", "Bachelor of Anaesthesia and Operation Theatre Technology"],
@@ -230,7 +232,7 @@ const PROFILES: Record<string, HealthAlliedCourseSeoProfile> = {
     keywords: {
       local: ["Cardiovascular Technology course Hyderabad", "cardiac technology Telangana"],
       national: ["cardiovascular technology course India", "cardiac care technology"],
-      admission: ["CVT admission 2026", "Cardiovascular Technology eligibility", "CVT fees", "CVT duration"],
+      admission: [`CVT admission ${ADMISSIONS_YEAR}`, "Cardiovascular Technology eligibility", "CVT fees", "CVT duration"],
       syllabus: ["CVT syllabus", "ECG concepts", "echo concepts", "cath-lab support", "cardiac diagnostics"],
       career: ["cardiac technologist roles", "cardiovascular technology jobs", "CVT placement support"],
       variant: ["bcvt", "Cardiovascular Technology EMVERSITY"],
@@ -249,7 +251,7 @@ const PROFILES: Record<string, HealthAlliedCourseSeoProfile> = {
     keywords: {
       local: ["Emergency Medical Technology course Hyderabad", "trauma care Telangana", "EMT course Hyderabad"],
       national: ["emergency medical technology India", "EMT course India"],
-      admission: ["EMT admission 2026", "Emergency Medical Technology eligibility", "EMT fees", "EMT duration"],
+      admission: [`EMT admission ${ADMISSIONS_YEAR}`, "Emergency Medical Technology eligibility", "EMT fees", "EMT duration"],
       syllabus: ["EMT syllabus", "triage training", "trauma response", "emergency simulation"],
       career: ["emergency care roles", "trauma support careers", "EMT placement support"],
       variant: ["betcms", "bemt", "Bachelor of Emergency Medical Technologist"],
@@ -268,7 +270,7 @@ const PROFILES: Record<string, HealthAlliedCourseSeoProfile> = {
     keywords: {
       local: ["Optometry course Hyderabad", "eye-care course Telangana", "optometry admission Hyderabad"],
       national: ["optometry course India", "vision science India"],
-      admission: ["Optometry admission 2026", "Optometry eligibility", "Optometry fees", "Optometry duration"],
+      admission: [`Optometry admission ${ADMISSIONS_YEAR}`, "Optometry eligibility", "Optometry fees", "Optometry duration"],
       syllabus: ["Optometry syllabus", "eye screening", "vision science", "clinical optometry"],
       career: ["optometrist roles", "optical practice careers", "optometry placement support"],
       variant: ["b-optometry", "Optometry EMVERSITY"],
@@ -287,7 +289,7 @@ const PROFILES: Record<string, HealthAlliedCourseSeoProfile> = {
     keywords: {
       local: ["Radiotherapy Technology course Hyderabad", "oncology technology Telangana"],
       national: ["radiotherapy technology course India", "oncology support India"],
-      admission: ["Radiotherapy admission 2026", "Radiotherapy Technology eligibility", "Radiotherapy fees", "Radiotherapy duration"],
+      admission: [`Radiotherapy admission ${ADMISSIONS_YEAR}`, "Radiotherapy Technology eligibility", "Radiotherapy fees", "Radiotherapy duration"],
       syllabus: ["Radiotherapy syllabus", "treatment support", "radiation safety", "oncology workflow"],
       career: ["radiotherapy technologist roles", "radiotherapy technology jobs", "oncology support careers"],
       variant: ["brt", "brtt", "Bachelor of Radiotherapy Technology"],
@@ -306,7 +308,7 @@ const PROFILES: Record<string, HealthAlliedCourseSeoProfile> = {
     keywords: {
       local: ["Forensic Science course Hyderabad", "forensic college Telangana"],
       national: ["forensic science course India", "forensic science after 12th India"],
-      admission: ["forensic science admission 2026", "forensic science eligibility", "forensic science fees"],
+      admission: [`forensic science admission ${ADMISSIONS_YEAR}`, "forensic science eligibility", "forensic science fees"],
       syllabus: ["forensic science syllabus", "crime-scene methods", "evidence handling", "forensic labs"],
       career: ["forensic lab roles", "investigation support careers", "forensic science placement support"],
       variant: ["bsc-forensic-science", "Forensic Science EDIN"],
@@ -325,7 +327,7 @@ const PROFILES: Record<string, HealthAlliedCourseSeoProfile> = {
     keywords: {
       local: ["Diploma AOTT Hyderabad", "OT technician course Telangana"],
       national: ["diploma anaesthesia technology India", "OT technician India"],
-      admission: ["diploma AOTT admission 2026", "diploma AOTT eligibility", "diploma AOTT fees"],
+      admission: [`diploma AOTT admission ${ADMISSIONS_YEAR}`, "diploma AOTT eligibility", "diploma AOTT fees"],
       syllabus: ["diploma AOTT syllabus", "sterilisation", "OT support", "anaesthesia assistance"],
       career: ["OT technician roles", "diploma AOTT career opportunities"],
       variant: [],
@@ -344,7 +346,7 @@ const PROFILES: Record<string, HealthAlliedCourseSeoProfile> = {
     keywords: {
       local: ["Nutrition and Dietetics course Hyderabad", "dietetics Telangana"],
       national: ["nutrition course India", "dietetics course India"],
-      admission: ["nutrition admission 2026", "nutrition eligibility", "nutrition fees"],
+      admission: [`nutrition admission ${ADMISSIONS_YEAR}`, "nutrition eligibility", "nutrition fees"],
       syllabus: ["nutrition syllabus", "clinical nutrition", "diet planning", "community nutrition"],
       career: ["dietitian roles", "nutrition careers", "wellness careers"],
       variant: [],
@@ -363,7 +365,7 @@ const PROFILES: Record<string, HealthAlliedCourseSeoProfile> = {
     keywords: {
       local: ["Diploma Radiotherapy Technology Hyderabad", "radiotherapy diploma Telangana"],
       national: ["radiotherapy diploma India", "oncology technician course India"],
-      admission: ["D.RT admission 2026", "D.RT eligibility", "D.RT fees"],
+      admission: [`D.RT admission ${ADMISSIONS_YEAR}`, "D.RT eligibility", "D.RT fees"],
       syllabus: ["D.RT syllabus", "treatment-room support", "safety basics", "oncology workflow"],
       career: ["radiotherapy technician roles", "diploma radiotherapy careers"],
       variant: [],
@@ -382,7 +384,7 @@ const PROFILES: Record<string, HealthAlliedCourseSeoProfile> = {
     keywords: {
       local: ["Physician Assistant course Hyderabad", "clinical assistant Telangana"],
       national: ["physician assistant course India", "PA course India"],
-      admission: ["B.PA admission 2026", "B.PA eligibility", "B.PA fees"],
+      admission: [`B.PA admission ${ADMISSIONS_YEAR}`, "B.PA eligibility", "B.PA fees"],
       syllabus: ["B.PA syllabus", "patient documentation", "care coordination", "clinical posting"],
       career: ["physician assistant roles", "hospital-team support careers"],
       variant: [],
@@ -401,7 +403,7 @@ const PROFILES: Record<string, HealthAlliedCourseSeoProfile> = {
     keywords: {
       local: ["Diploma Dialysis Technology Hyderabad", "dialysis technician Telangana"],
       national: ["dialysis technician course India", "dialysis diploma India"],
-      admission: ["D.DT admission 2026", "D.DT eligibility", "D.DT fees"],
+      admission: [`D.DT admission ${ADMISSIONS_YEAR}`, "D.DT eligibility", "D.DT fees"],
       syllabus: ["D.DT syllabus", "dialysis workflow", "machine handling", "patient monitoring"],
       career: ["dialysis technician roles", "diploma dialysis careers"],
       variant: [],
@@ -420,7 +422,7 @@ const PROFILES: Record<string, HealthAlliedCourseSeoProfile> = {
     keywords: {
       local: ["Dialysis Therapy Technology course Hyderabad", "renal care Telangana"],
       national: ["dialysis therapy course India", "renal-care technology India"],
-      admission: ["B.DTT admission 2026", "B.DTT eligibility", "B.DTT fees"],
+      admission: [`B.DTT admission ${ADMISSIONS_YEAR}`, "B.DTT eligibility", "B.DTT fees"],
       syllabus: ["B.DTT syllabus", "renal care", "dialysis equipment", "clinical postings"],
       career: ["dialysis technologist roles", "renal care careers"],
       variant: [],
@@ -439,7 +441,7 @@ const PROFILES: Record<string, HealthAlliedCourseSeoProfile> = {
     keywords: {
       local: ["Respiratory Technology course Hyderabad", "pulmonary care Telangana"],
       national: ["respiratory technology course India", "respiratory care India"],
-      admission: ["B.RT admission 2026", "B.RT eligibility", "B.RT fees"],
+      admission: [`B.RT admission ${ADMISSIONS_YEAR}`, "B.RT eligibility", "B.RT fees"],
       syllabus: ["B.RT syllabus", "pulmonary care", "ICU support", "patient monitoring"],
       career: ["respiratory technologist roles", "respiratory care careers"],
       variant: [],
@@ -458,7 +460,7 @@ const PROFILES: Record<string, HealthAlliedCourseSeoProfile> = {
     keywords: {
       local: ["Medical Imaging Technology course Hyderabad", "radiology course Telangana"],
       national: ["medical imaging technology India", "radiology technician course India"],
-      admission: ["B.Sc. Radiology admission 2026", "BMIT eligibility", "BMIT fees"],
+      admission: [`B.Sc. Radiology admission ${ADMISSIONS_YEAR}`, "BMIT eligibility", "BMIT fees"],
       syllabus: ["BMIT syllabus", "MRI training", "CT scan training", "radiation safety"],
       career: ["radiology technologist roles", "medical imaging careers"],
       variant: ["bsc-radiology", "bsc-mrit"],
@@ -477,7 +479,7 @@ const PROFILES: Record<string, HealthAlliedCourseSeoProfile> = {
     keywords: {
       local: ["Health Information Management course Hyderabad", "medical coding course Telangana"],
       national: ["health information management India", "medical coding degree India"],
-      admission: ["B.Sc. HIM admission 2026", "HIM eligibility", "HIM fees"],
+      admission: [`B.Sc. HIM admission ${ADMISSIONS_YEAR}`, "HIM eligibility", "HIM fees"],
       syllabus: ["HIM syllabus", "medical coding", "hospital records", "healthcare IT"],
       career: ["medical coder roles", "health information manager careers"],
       variant: ["bsc-him"],
@@ -496,7 +498,7 @@ const PROFILES: Record<string, HealthAlliedCourseSeoProfile> = {
     keywords: {
       local: ["Public Health course Hyderabad", "community health course Telangana"],
       national: ["public health course India", "BSc public health India"],
-      admission: ["B.Sc. Public Health admission 2026", "Public Health eligibility", "Public Health fees"],
+      admission: [`B.Sc. Public Health admission ${ADMISSIONS_YEAR}`, "Public Health eligibility", "Public Health fees"],
       syllabus: ["Public Health syllabus", "epidemiology", "community health", "health policy"],
       career: ["public health officer roles", "community health careers"],
       variant: ["bsc-public-health"],

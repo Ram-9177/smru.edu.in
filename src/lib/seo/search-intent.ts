@@ -1,3 +1,4 @@
+import { ADMISSIONS_YEAR } from "@/lib/shared/site-constants";
 import {
   getHealthAlliedCourseSearchSubject,
   getHealthAlliedCourseTerms,
@@ -36,7 +37,7 @@ const SEARCH_CLUSTERS: Record<string, SearchCluster> = {
       "allied health courses after 12th",
       "healthcare courses in Hyderabad",
       "clinical courses after 12th",
-      "health sciences admissions 2026",
+      `health sciences admissions ${ADMISSIONS_YEAR}`,
     ],
   },
   psychology: {
@@ -47,7 +48,7 @@ const SEARCH_CLUSTERS: Record<string, SearchCluster> = {
       "clinical psychology courses in Hyderabad",
       "rehabilitation psychology courses",
       "behavioural health courses",
-      "psychology admissions 2026",
+      `psychology admissions ${ADMISSIONS_YEAR}`,
     ],
   },
   "nursing-sciences": {
@@ -55,7 +56,7 @@ const SEARCH_CLUSTERS: Record<string, SearchCluster> = {
     keywords: [
       "nursing college in Hyderabad",
       "nursing courses after 12th",
-      "BSc Nursing admission 2026",
+      `BSc Nursing admission ${ADMISSIONS_YEAR}`,
       "MSc Nursing college in Hyderabad",
       "nursing college with clinical exposure",
       "nursing university in Telangana",
@@ -65,7 +66,7 @@ const SEARCH_CLUSTERS: Record<string, SearchCluster> = {
     subject: "engineering",
     keywords: [
       "engineering college in Hyderabad",
-      "BTech admission 2026 Hyderabad",
+      `BTech admission ${ADMISSIONS_YEAR} Hyderabad`,
       "computer science engineering college Hyderabad",
       "artificial intelligence courses after 12th",
       "industry integrated BTech programmes",
@@ -95,42 +96,42 @@ const SEARCH_CLUSTERS: Record<string, SearchCluster> = {
 };
 
 const PROGRAM_RULES: Array<{ pattern: RegExp; terms: string[]; subject?: string }> = [
-  { pattern: /\bBASLP\b/i, subject: "BASLP", terms: ["BASLP college in Hyderabad", "BASLP admission 2026", "speech therapy course in Hyderabad", "audiology college in Hyderabad"] },
-  { pattern: /\bBPT\b/i, subject: "physiotherapy", terms: ["BPT college in Hyderabad", "BPT admission 2026", "physiotherapy courses after 12th", "physiotherapy college with clinical training"] },
-  { pattern: /\bMPT\b/i, subject: "MPT", terms: ["MPT college in Hyderabad", "MPT admission 2026", "postgraduate physiotherapy course"] },
+  { pattern: /\bBASLP\b/i, subject: "BASLP", terms: ["BASLP college in Hyderabad", `BASLP admission ${ADMISSIONS_YEAR}`, "speech therapy course in Hyderabad", "audiology college in Hyderabad"] },
+  { pattern: /\bBPT\b/i, subject: "physiotherapy", terms: ["BPT college in Hyderabad", `BPT admission ${ADMISSIONS_YEAR}`, "physiotherapy courses after 12th", "physiotherapy college with clinical training"] },
+  { pattern: /\bMPT\b/i, subject: "MPT", terms: ["MPT college in Hyderabad", `MPT admission ${ADMISSIONS_YEAR}`, "postgraduate physiotherapy course"] },
   { pattern: /physiotherapy/i, subject: "physiotherapy", terms: ["physiotherapy college in Hyderabad", "physiotherapy course eligibility", "physiotherapy career opportunities"] },
-  { pattern: /\bBOT\b/i, subject: "occupational therapy", terms: ["occupational therapy college in Hyderabad", "BOT admission 2026", "occupational therapy courses after 12th"] },
+  { pattern: /\bBOT\b/i, subject: "occupational therapy", terms: ["occupational therapy college in Hyderabad", `BOT admission ${ADMISSIONS_YEAR}`, "occupational therapy courses after 12th"] },
   { pattern: /\bMOT\b/i, subject: "occupational therapy", terms: ["MOT course in Hyderabad", "postgraduate occupational therapy course"] },
   { pattern: /occupational therapy/i, subject: "occupational therapy", terms: ["occupational therapy college in Hyderabad", "occupational therapy course eligibility"] },
-  { pattern: /medical lab|laboratory science|\bBMLT\b|\bBMLS\b/i, subject: "medical laboratory technology", terms: ["BMLT course in Hyderabad", "medical laboratory technology college", "medical lab technology admission 2026"] },
+  { pattern: /medical lab|laboratory science|\bBMLT\b|\bBMLS\b/i, subject: "medical laboratory technology", terms: ["BMLT course in Hyderabad", "medical laboratory technology college", `medical lab technology admission ${ADMISSIONS_YEAR}`] },
   { pattern: /anaesthesia|anesthesia|operation theatre/i, subject: "anaesthesia and operation theatre technology", terms: ["operation theatre technology course", "anaesthesia technology college Hyderabad", "OT technician course after 12th"] },
   { pattern: /cardiovascular/i, subject: "cardiovascular technology", terms: ["cardiovascular technology course", "cardiac technology college Hyderabad"] },
   { pattern: /emergency medical|\bEMT\b/i, subject: "emergency medical technology", terms: ["emergency medical technology course", "emergency care course after 12th"] },
-  { pattern: /optometry/i, subject: "optometry", terms: ["optometry college in Hyderabad", "optometry course after 12th", "optometry admission 2026"] },
+  { pattern: /optometry/i, subject: "optometry", terms: ["optometry college in Hyderabad", "optometry course after 12th", `optometry admission ${ADMISSIONS_YEAR}`] },
   { pattern: /radiotherapy/i, subject: "radiotherapy technology", terms: ["radiotherapy technology course", "radiotherapy college in Hyderabad"] },
   { pattern: /dialysis/i, subject: "dialysis technology", terms: ["dialysis technology course", "dialysis technician course Hyderabad"] },
   { pattern: /respiratory/i, subject: "respiratory technology", terms: ["respiratory technology course", "respiratory therapy college Hyderabad"] },
-  { pattern: /physician assistant/i, subject: "physician assistant", terms: ["physician assistant course Hyderabad", "physician assistant admission 2026"] },
+  { pattern: /physician assistant/i, subject: "physician assistant", terms: ["physician assistant course Hyderabad", `physician assistant admission ${ADMISSIONS_YEAR}`] },
   { pattern: /nutrition|dietetics/i, subject: "nutrition and dietetics", terms: ["nutrition and dietetics college Hyderabad", "nutrition course after 12th"] },
-  { pattern: /forensic science/i, subject: "forensic science", terms: ["forensic science college in Hyderabad", "BSc forensic science admission 2026", "forensic science courses after 12th"] },
+  { pattern: /forensic science/i, subject: "forensic science", terms: ["forensic science college in Hyderabad", `BSc forensic science admission ${ADMISSIONS_YEAR}`, "forensic science courses after 12th"] },
   { pattern: /clinical psychology/i, subject: "clinical psychology", terms: ["clinical psychology college in Hyderabad", "BSc clinical psychology admission", "MA clinical psychology Hyderabad"] },
   { pattern: /rehabilitation psychology/i, subject: "rehabilitation psychology", terms: ["rehabilitation psychology course", "PG diploma rehabilitation psychology"] },
   { pattern: /psychology/i, subject: "psychology", terms: ["psychology college in Hyderabad", "psychology course eligibility and fees", "psychology career opportunities"] },
-  { pattern: /B\.?Sc\.?\s*Nursing/i, subject: "nursing", terms: ["BSc Nursing college in Hyderabad", "BSc Nursing admission 2026", "nursing courses after 12th", "nursing college with clinical exposure"] },
-  { pattern: /M\.?Sc\.?\s*Nursing/i, subject: "nursing", terms: ["MSc Nursing college in Hyderabad", "MSc Nursing admission 2026", "postgraduate nursing course"] },
+  { pattern: /B\.?Sc\.?\s*Nursing/i, subject: "nursing", terms: ["BSc Nursing college in Hyderabad", `BSc Nursing admission ${ADMISSIONS_YEAR}`, "nursing courses after 12th", "nursing college with clinical exposure"] },
+  { pattern: /M\.?Sc\.?\s*Nursing/i, subject: "nursing", terms: ["MSc Nursing college in Hyderabad", `MSc Nursing admission ${ADMISSIONS_YEAR}`, "postgraduate nursing course"] },
   { pattern: /nursing/i, subject: "nursing", terms: ["nursing college in Hyderabad", "nursing course eligibility and fees", "nursing career opportunities"] },
   { pattern: /cyber security|cyber forensics/i, subject: "cyber security engineering", terms: ["BTech cyber security Hyderabad", "cyber security course after 12th", "cyber forensics course"] },
   { pattern: /AI\s*&\s*ML|artificial intelligence|machine learning/i, subject: "AI and machine learning engineering", terms: ["BTech AI and ML Hyderabad", "artificial intelligence engineering college", "AI courses after 12th"] },
-  { pattern: /AI\s*&\s*DS|data science/i, subject: "AI and data science engineering", terms: ["BTech AI and data science Hyderabad", "data science engineering college", "AI and DS admission 2026"] },
-  { pattern: /computer science|\bCSE\b/i, subject: "computer science engineering", terms: ["BTech CSE college Hyderabad", "computer science engineering admission 2026", "CSE course eligibility and fees"] },
+  { pattern: /AI\s*&\s*DS|data science/i, subject: "AI and data science engineering", terms: ["BTech AI and data science Hyderabad", "data science engineering college", `AI and DS admission ${ADMISSIONS_YEAR}`] },
+  { pattern: /computer science|\bCSE\b/i, subject: "computer science engineering", terms: ["BTech CSE college Hyderabad", `computer science engineering admission ${ADMISSIONS_YEAR}`, "CSE course eligibility and fees"] },
   { pattern: /biomedical.*robotics|robotics/i, subject: "biomedical AI and robotics", terms: ["biomedical AI and robotics course", "robotics engineering college Hyderabad"] },
   { pattern: /rehabilitation engineering|assistive technolog/i, subject: "rehabilitation engineering", terms: ["rehabilitation engineering course", "assistive technology engineering", "BTech rehabilitation engineering"] },
-  { pattern: /\bB\.?A\.?\s*LL\.?B|BA LLB/i, subject: "BA LLB", terms: ["BA LLB college in Hyderabad", "BA LLB admission 2026", "5 year integrated law course"] },
-  { pattern: /\bB\.?B\.?A\.?\s*LL\.?B|BBA LLB/i, subject: "BBA LLB", terms: ["BBA LLB college in Hyderabad", "BBA LLB admission 2026", "business law course after 12th"] },
-  { pattern: /\bB\.?Sc\.?\s*LL\.?B|BSc LLB/i, subject: "BSc LLB", terms: ["BSc LLB college in Hyderabad", "BSc LLB admission 2026", "forensic law course"] },
-  { pattern: /\bLL\.?B/i, subject: "LLB", terms: ["LLB college in Hyderabad", "3 year LLB admission 2026", "LLB eligibility and fees"] },
-  { pattern: /\bLL\.?M/i, subject: "LLM", terms: ["LLM college in Hyderabad", "one year LLM programmes", "LLM admission 2026"] },
-  { pattern: /Ph\.?D/i, subject: "PhD", terms: ["PhD admission 2026 Hyderabad", "doctoral programmes in Hyderabad", "PhD eligibility and fees"] },
+  { pattern: /\bB\.?A\.?\s*LL\.?B|BA LLB/i, subject: "BA LLB", terms: ["BA LLB college in Hyderabad", `BA LLB admission ${ADMISSIONS_YEAR}`, "5 year integrated law course"] },
+  { pattern: /\bB\.?B\.?A\.?\s*LL\.?B|BBA LLB/i, subject: "BBA LLB", terms: ["BBA LLB college in Hyderabad", `BBA LLB admission ${ADMISSIONS_YEAR}`, "business law course after 12th"] },
+  { pattern: /\bB\.?Sc\.?\s*LL\.?B|BSc LLB/i, subject: "BSc LLB", terms: ["BSc LLB college in Hyderabad", `BSc LLB admission ${ADMISSIONS_YEAR}`, "forensic law course"] },
+  { pattern: /\bLL\.?B/i, subject: "LLB", terms: ["LLB college in Hyderabad", `3 year LLB admission ${ADMISSIONS_YEAR}`, "LLB eligibility and fees"] },
+  { pattern: /\bLL\.?M/i, subject: "LLM", terms: ["LLM college in Hyderabad", "one year LLM programmes", `LLM admission ${ADMISSIONS_YEAR}`] },
+  { pattern: /Ph\.?D/i, subject: "PhD", terms: [`PhD admission ${ADMISSIONS_YEAR} Hyderabad`, "doctoral programmes in Hyderabad", "PhD eligibility and fees"] },
 ];
 
 const unique = (values: string[], limit = 36) =>
@@ -141,7 +142,7 @@ const cleanName = (value = "") => value.replace(/\s*\/\s*.*/, "").replace(/\s+/g
 const clusterFor = (schoolSlug = "") =>
   SEARCH_CLUSTERS[schoolSlug] || {
     subject: "professional education",
-    keywords: ["professional courses in Hyderabad", "career focused university courses", "university admissions 2026 Hyderabad"],
+    keywords: ["professional courses in Hyderabad", "career focused university courses", `university admissions ${ADMISSIONS_YEAR} Hyderabad`],
   };
 
 export const getSchoolSearchTerms = (school: AcademicEntity) => {
@@ -150,7 +151,7 @@ export const getSchoolSearchTerms = (school: AcademicEntity) => {
   return unique([
     name,
     `${name} Hyderabad`,
-    `${name} admissions 2026`,
+    `${name} admissions ${ADMISSIONS_YEAR}`,
     `${name} courses`,
     `${name} eligibility and fees`,
     `best ${cluster.subject} college in Hyderabad`,
@@ -166,7 +167,7 @@ export const getDepartmentSearchTerms = (school: AcademicEntity, department: Aca
     name,
     `${name} college in Hyderabad`,
     `${name} courses in Hyderabad`,
-    `${name} admission 2026`,
+    `${name} admission ${ADMISSIONS_YEAR}`,
     `${name} eligibility and fees`,
     `${name} career opportunities`,
     `best ${cluster.subject} college in Hyderabad`,
@@ -211,7 +212,7 @@ export const getProgramSearchTerms = (
     name,
     ...healthAlliedTerms,
     `${name} course in Hyderabad`,
-    `${name} admission 2026`,
+    `${name} admission ${ADMISSIONS_YEAR}`,
     `${name} eligibility`,
     `${name} fees`,
     `${name} duration`,
@@ -272,7 +273,7 @@ export const buildProgramComparisonFaqs = (
     {
       question: `Where can I check ${name} admission, eligibility, duration, and fees?`,
       answer:
-        `This page lists the available ${name} eligibility and duration details. Use the official admissions, fee, and contact links for current 2026 application and fee confirmation.`,
+        `This page lists the available ${name} eligibility and duration details. Use the official admissions, fee, and contact links for current ${ADMISSIONS_YEAR} application and fee confirmation.`,
     },
   ];
 };

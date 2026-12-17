@@ -28,7 +28,7 @@ export const sitemapSectionPath = (section: SitemapSection | "images") => `/site
 
 // Tier 1: conversion & trust pages. Tier 2: catalogue & campus. Tier 3: legal & utility.
 const tier1Routes = ["/smru", "/programmes", "/admissions", "/exam-notification", "/phd-admissions", "/schools", "/about", "/contact"];
-const tier2Routes = ["/academic-structure", "/campus-360", "/explore", "/hostel-360", "/brochure", "/careers", "/partner", "/mandatory-disclosure", "/leadership", "/leadership/all"];
+const tier2Routes = ["/academic-structure", "/campus-360", "/explore", "/hostel-360", "/brochure", "/careers", "/partner", "/mandatory-disclosure", "/mandatory-disclosure/ugc-proforma", "/leadership", "/leadership/all"];
 const tier3Routes = [
   "/privacy-policy",
   "/terms-of-service",

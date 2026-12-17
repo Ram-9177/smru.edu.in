@@ -73,6 +73,7 @@ function LeadershipBoards({ groups }: { groups?: Record<string, any[]> }) {
             <Link href="/leadership/all" className="text-[#0d315c] hover:text-[#25b895]">Leadership</Link>
             <Link href="/approvals-recognitions" className="text-[#0d315c] hover:text-[#25b895]">Approvals &amp; Recognitions</Link>
             <Link href="/mandatory-disclosure" className="text-[#0d315c] hover:text-[#25b895]">Mandatory Disclosure</Link>
+            <a href="#governing-body-minutes" className="text-[#0d315c] hover:text-[#25b895]">Governing Body Minutes</a>
             <Link href="/sponsor-society" className="text-[#0d315c] hover:text-[#25b895]">Sponsor Society</Link>
           </div>
         </div>
@@ -93,6 +94,18 @@ function LeadershipBoards({ groups }: { groups?: Record<string, any[]> }) {
                 {members.map((m, i) => (
                   <Card key={i} m={m} category={title} />
                 ))}
+                {title === "Governing Council" && (
+                  <a
+                    href="#governing-body-minutes"
+                    className="flex items-center justify-between gap-3 cut-corner-panel bg-[#0d315c] px-6 py-5 text-white shadow-lg transition-colors hover:bg-[#017a55]"
+                  >
+                    <span>
+                      <span className="block text-[10px] font-black uppercase tracking-[0.2em] text-[#ffaf3a]">Statutory record</span>
+                      <span className="block text-[15px] font-extrabold">Minutes of the Governing Body meetings</span>
+                    </span>
+                    <span aria-hidden="true" className="text-xl">↓</span>
+                  </a>
+                )}
               </div>
             </div>
           ))}

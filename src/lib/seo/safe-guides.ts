@@ -1,3 +1,4 @@
+import { ADMISSIONS_YEAR } from "@/lib/shared/site-constants";
 import type { InfoPageConfig } from "@/lib/seo/info-pages";
 import { DISCLOSURE_LAST_REVIEWED, DISCLOSURE_NEXT_REVIEW_DUE } from "@/lib/shared/university";
 
@@ -152,7 +153,7 @@ export const SAFE_GUIDE_PAGES: InfoPageConfig[] = [
     targetQuery: "best university in Hyderabad",
     audience: "students comparing universities in Hyderabad",
     angle: "A strong Hyderabad university choice should be based on official recognition, course fit, transparent admissions counselling, eligibility clarity, campus confidence, and student support.",
-    keywords: ["best university in Hyderabad", "top university in Hyderabad", "best university Hyderabad", "top private university in Hyderabad", "private university in Hyderabad", "university admissions 2026 Hyderabad", "career focused university Hyderabad", "St. Mary's University Hyderabad", "St. Mary's University Hyderabad", "St. Mary's University Hyderabad"],
+    keywords: ["best university in Hyderabad", "top university in Hyderabad", "best university Hyderabad", "top private university in Hyderabad", "private university in Hyderabad", `university admissions ${ADMISSIONS_YEAR} Hyderabad`, "career focused university Hyderabad", "St. Mary's University Hyderabad", "St. Mary's University Hyderabad", "St. Mary's University Hyderabad"],
   }),
   makeGuide({
     slug: "best-private-university-in-hyderabad",
@@ -166,11 +167,11 @@ export const SAFE_GUIDE_PAGES: InfoPageConfig[] = [
   makeGuide({
     slug: "top-university-in-hyderabad-for-admissions",
     title: "Top University in Hyderabad for Admissions: Student Checklist",
-    description: "A safe admissions checklist for students comparing universities in Hyderabad for 2026 applications.",
+    description: `A safe admissions checklist for students comparing universities in Hyderabad for ${ADMISSIONS_YEAR} applications.`,
     targetQuery: "top university in Hyderabad for admissions",
-    audience: "students planning 2026 admissions in Hyderabad",
+    audience: `students planning ${ADMISSIONS_YEAR} admissions in Hyderabad`,
     angle: "Admissions decisions should compare official application routes, eligibility, counselling clarity, and programme availability.",
-    keywords: ["top university in Hyderabad admissions", "university admissions 2026 Hyderabad", "UG PG admissions Hyderabad", "best university in Hyderabad", "St. Mary's University admissions"],
+    keywords: ["top university in Hyderabad admissions", `university admissions ${ADMISSIONS_YEAR} Hyderabad`, "UG PG admissions Hyderabad", "best university in Hyderabad", "St. Mary's University admissions"],
   }),
   makeGuide({
     slug: "best-university-in-telangana-for-career-focused-courses",
@@ -218,7 +219,7 @@ export const SAFE_GUIDE_PAGES: InfoPageConfig[] = [
     targetQuery: "best law college in Hyderabad",
     audience: "students comparing BA LLB, BBA LLB, LLB, and LLM options",
     angle: "Law college comparison should include curriculum, legal-skills exposure, internships, research opportunities, admission route, and official programme information.",
-    keywords: ["best law college in Hyderabad", "top law college Hyderabad", "BA LLB college Hyderabad", "LLB admission 2026 Hyderabad"],
+    keywords: ["best law college in Hyderabad", "top law college Hyderabad", "BA LLB college Hyderabad", `LLB admission ${ADMISSIONS_YEAR} Hyderabad`],
     focusLinks: schoolLinks.law,
   }),
   makeGuide({
