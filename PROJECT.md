@@ -293,6 +293,7 @@ Edit the fact in exactly one place. Everything else derives from it.
 | The Ph.D. cycle's own session, notification file and dates (Winter Session 2026–27: apply 24 December 2026 to 23 January 2027, test 13 February 2027). It does not follow the UG/PG admission year; a new notification replaces the six `PHD_*` lines together | `PHD_SESSION_LABEL` … `PHD_ENTRANCE_TEST_DATE` in `src/lib/shared/site-constants.ts` |
 | Everything else in the Ph.D. notification: disciplines, eligibility, documents, selection, duration, research allowance, Ph.D. fees, enquiry contact (copied from the signed notice, never rounded) | `src/data/phd-notice.ts` |
 | UGC proforma submissions (Index of Documents, appendix files, sizes); one entry per year | `src/data/ugc-proforma.ts`, files in `public/assets/ugc-proforma/<year>/` |
+| The UGC proforma year and path the navbar button and phone menu show (newest submission) | `UGC_PROFORMA_YEAR_LABEL`, `UGC_PROFORMA_PATH` in `src/lib/shared/site-constants.ts` |
 | Governing Body minutes (meetings, agenda items and resolutions copied from the signed minutes; shown on `/about#governing-body-minutes`); add each new meeting at the end | `src/data/governance-minutes.ts`, files in `public/assets/governance/` |
 | Programme fees (the only place a figure may be entered) | `src/data/programme-fees.ts` |
 | Health & Allied per-programme SEO profiles (h1, meta title, direct answer, keywords) | `src/lib/seo/health-allied-course-seo.ts` |

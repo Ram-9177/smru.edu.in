@@ -9,6 +9,7 @@ import { ADMISSIONS_YEAR, PARTNER_HIDDEN_STICKY_ROUTES } from "@/lib/shared/site
 import { FaLayerGroup } from "@/components/icons";
 import { useOpenApply } from "../context/ApplyModalContext";
 import { getSeoAuthorityPage } from "@/lib/seo/authority-map";
+import { UGC_PROFORMA_PATH, UGC_PROFORMA_YEAR_LABEL } from "@/lib/shared/site-constants";
 import { predictivePrefetch } from "@/lib/speed/predictive-preloader";
 
 // The Schools menu needs the whole course catalogue and opens only on hover from 1024 px up, so it is a separate
@@ -254,6 +255,19 @@ const Navbar = ({
             <Link prefetch={false} href={authority.campus360} onClick={closeMenu} className="whitespace-nowrap text-[10px] lg:text-[12px] xl:text-[14px] font-black uppercase tracking-[0.08em] lg:tracking-[0.14em] xl:tracking-[0.2em] text-white/90 hover:text-[#ffaf3a] transition-all relative group py-2">
               Campus 360
               <span className="absolute bottom-0 left-0 w-0 h-1 bg-[#ffaf3a] transition-all duration-200 group-hover:w-full" />
+            </Link>
+          </li>
+
+          <li onMouseEnter={() => setActiveMenu(null)}>
+            <Link
+              prefetch={false}
+              href={UGC_PROFORMA_PATH}
+              onClick={closeMenu}
+              aria-label={`UGC Proforma ${UGC_PROFORMA_YEAR_LABEL}, as submitted to the University Grants Commission`}
+              className="whitespace-nowrap inline-flex flex-col items-center leading-none border border-[#ffaf3a] px-2.5 lg:px-3 py-1.5 cut-corner-badge text-[#ffaf3a] hover:bg-[#ffaf3a] hover:text-[#0d315c] transition-colors"
+            >
+              <span className="text-[9px] lg:text-[10px] xl:text-[12px] font-black uppercase tracking-[0.12em]">UGC Proforma</span>
+              <span className="mt-1 text-[9px] lg:text-[10px] font-bold tracking-[0.08em] opacity-90">{UGC_PROFORMA_YEAR_LABEL}</span>
             </Link>
           </li>
         </ul>

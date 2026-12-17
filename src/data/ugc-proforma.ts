@@ -39,12 +39,14 @@ export type ProformaSubmission = {
   documents: ProformaDocument[];
 };
 
+import { UGC_PROFORMA_YEAR_LABEL } from "@/lib/shared/site-constants";
+
 const dir = "/assets/ugc-proforma/2026-27";
 
 export const UGC_PROFORMA_SUBMISSIONS: ProformaSubmission[] = [
   {
     year: "2026-27",
-    yearLabel: "2026–27",
+    yearLabel: UGC_PROFORMA_YEAR_LABEL,
     submittedOn: "17 December 2026",
     submittedOnIso: "2026-12-17",
     addressedTo: "The Joint Secretary (CPP-I/PU), University Grants Commission, New Delhi",

@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ADMISSIONS_YEAR } from "@/lib/shared/site-constants";
+import { ADMISSIONS_YEAR, UGC_PROFORMA_PATH, UGC_PROFORMA_YEAR_LABEL } from "@/lib/shared/site-constants";
 
 const MobileAccordionItem = ({ group, closeMenu }) => {
   const isHeading = !!group.links;
@@ -122,6 +122,7 @@ export default function MobileMenu({ isOpen, closeMenu, openApply }) {
                   { label: "Ph.D Admissions", to: "/phd-admissions" },
                 ] 
               },
+              { title: `UGC Proforma ${UGC_PROFORMA_YEAR_LABEL}`, to: UGC_PROFORMA_PATH },
               { title: "Events", to: "/events" },
               { title: "Search", to: "/search" },
               { title: "Discover", to: "/leadership/all" },
