@@ -123,3 +123,7 @@ export const STICKY_CTA_HIDDEN_ROUTES = [
   "/skilgen",
   "/campus-guide"
 ] as const;
+
+/** The UGC proforma the navbar points to (newest submission). The page's documents live in src/data/ugc-proforma.ts. */
+export const UGC_PROFORMA_YEAR_LABEL = "2026–27";
+export const UGC_PROFORMA_PATH = "/mandatory-disclosure/ugc-proforma";

@@ -4,6 +4,16 @@ Dated record of every implementation batch, newest first. The rules live in `PRO
 history. Each entry: what changed, why, what was verified, what was deliberately left. Entries before
 17 September 2026 are the phase log carried over verbatim from the former `REMEDIATION_SUMMARY.md`.
 
+## 2026-12-17 — Navbar: UGC Proforma 2026–27 button (branch `site/2026-27`)
+
+- Desktop navbar: an amber outlined "UGC Proforma 2026–27" button after Campus 360; phone menu: "UGC Proforma 2026–27"
+  after Admissions. Both go to `/mandatory-disclosure/ugc-proforma/` (the owner, 17 December 2026).
+- The year and path are `UGC_PROFORMA_YEAR_LABEL` and `UGC_PROFORMA_PATH` in `site-constants.ts`, which the proforma
+  data now reads too, so the navbar does not pull the proforma's document list into every page's script.
+- Verified: seo-guard 45/45; tests 97/97; typecheck clean; lint 0; build 277 routes; redirects:check ok;
+  audit:checklist pass; seo:gates pass; seo:facts 29/29. In Chrome at 1024, 1280 and 1440 px the navbar does not
+  overflow and the button opens the page; on a phone the menu entry opens it.
+
 ## 2026-12-17 — Dependency audit: cross-spawn 7.0.6 → 7.1.2 (branch `site/2026-27`)
 
 - A new critical advisory against `cross-spawn` 7.0.0–7.1.0 (command and argument injection on Windows) made
