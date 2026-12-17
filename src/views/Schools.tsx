@@ -14,6 +14,7 @@ import { LOCATION_LINKS, TRUST_LINKS } from "@/lib/seo/info-pages";
 import { SHOW_PUBLIC_SEO_SECTIONS } from "@/lib/seo/visibility";
 import {
   ADMISSIONS_CONTENT_LAST_UPDATED,
+  ADMISSIONS_SESSION,
   PHD_ADMISSIONS_STATUS_MESSAGE,
 } from "@/lib/shared/site-constants";
 import {
@@ -145,7 +146,7 @@ export default function Schools() {
             </div>
             <p className="text-slate-700 text-[14px] font-medium leading-relaxed">
               <strong className="text-[#0d315c] mr-1">Admissions Update:</strong> 
-              Admissions for <span className="font-bold">UG, PG & Diploma programs (2026-27)</span> are now active. <span className="font-bold text-[#0d315c]">{PHD_ADMISSIONS_STATUS_MESSAGE}</span>
+              Admissions for <span className="font-bold">UG, PG & Diploma programs ({ADMISSIONS_SESSION})</span> are now active. <span className="font-bold text-[#0d315c]">{PHD_ADMISSIONS_STATUS_MESSAGE}</span>
               <span className="block mt-1 text-[11px] font-black uppercase tracking-[0.18em] text-slate-400">Last updated: {ADMISSIONS_CONTENT_LAST_UPDATED}</span>
             </p>
           </div>
@@ -303,7 +304,7 @@ export default function Schools() {
             <div className="bg-white/10 backdrop-blur-md p-6 cut-corner-panel border border-white/10">
               <p className="text-xs font-bold text-[#ffaf3a] uppercase tracking-widest mb-4">Admissions Verification</p>
               <p className="text-sm leading-relaxed text-white/80">
-                For the 2026-27 academic session, current intakes, eligibility, and fee guidance are confirmed through admissions counselling and university communication. Prospective students can verify recognition details through the <Link href="/approvals-recognitions" className="text-white underline">Recognition & Verification</Link> page.
+                For the {ADMISSIONS_SESSION} academic session, current intakes, eligibility, and fee guidance are confirmed through admissions counselling and university communication. Prospective students can verify recognition details through the <Link href="/approvals-recognitions" className="text-white underline">Recognition & Verification</Link> page.
               </p>
             </div>
           </div>
@@ -322,7 +323,7 @@ export default function Schools() {
               {[
                 { q: "How many academic schools does St. Mary's University have?", a: `St. Mary's University currently houses ${schoolStats.schoolsCount} specialized schools: Rehabilitation Sciences, Health & Allied Health Sciences, Psychology, Nursing, Engineering & Emerging Technologies, and Law.` },
                 { q: "How are programme-level permissions shown?", a: "Programme-level professional permissions are shown through published university notifications or relevant statutory council documents where required. Applicants should verify current details from the programme page and official disclosure pages." },
-                { q: "What is the admission mode for 2026-27?", a: "Admissions are based on merit and university-led entrance examinations for specific clinical tracks." },
+                { q: `What is the admission mode for ${ADMISSIONS_SESSION}?`, a: "Admissions are based on merit and university-led entrance examinations for specific clinical tracks." },
                 { q: "Does St. Mary's University offer Ph.D. programs?", a: "Yes. Ph.D. admissions cycle status and doctoral information are maintained on the dedicated Ph.D. admissions page." },
               ].map((faq, i) => (
                 <div key={i} className="bg-white p-6 cut-corner-panel border border-slate-100 shadow-sm">
@@ -337,7 +338,7 @@ export default function Schools() {
             title="Institutional Resources"
             items={[
               { href: "/departments", label: "Department Directory", description: "Explore specific clinical and academic departments." },
-              { href: "/admissions", label: "Admissions Portal", description: "Start your application for the 2026-27 academic session." },
+              { href: "/admissions", label: "Admissions Portal", description: `Start your application for the ${ADMISSIONS_SESSION} academic session.` },
               { href: "/university-in-telangana", label: "University in Telangana", description: "Regional authority and state recognition details." },
               { href: "/approvals-recognitions", label: "Recognition & Verification", description: "View establishment, UGC recognition, and programme verification routes." },
               { href: "/contact", label: "Career Guidance", description: "Contact the university for current career support information." },

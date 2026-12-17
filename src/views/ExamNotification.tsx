@@ -8,7 +8,7 @@ import {
   FaEnvelope,
   FaInfoCircle,
 } from "@/components/icons";
-import { ADMISSIONS_CONTENT_LAST_UPDATED } from "@/lib/shared/site-constants";
+import { PAGES_LAST_REVIEWED } from "@/lib/shared/site-constants";
 
 export default function ExamNotification() {
   return (
@@ -57,7 +57,7 @@ export default function ExamNotification() {
               <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">
                 Last reviewed
               </p>
-              <p className="mt-1 text-sm font-bold">{ADMISSIONS_CONTENT_LAST_UPDATED}</p>
+              <p className="mt-1 text-sm font-bold">{PAGES_LAST_REVIEWED}</p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link

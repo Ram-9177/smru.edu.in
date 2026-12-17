@@ -137,7 +137,7 @@ const checks = [
       const file = read("src/lib/shared/dynamic-route-metadata.ts");
       const names = read("src/lib/shared/programme-names.ts");
       return (
-        file.includes("in Hyderabad: Fees, Eligibility 2026") &&
+        file.includes("in Hyderabad: Fees, Eligibility ${ADMISSIONS_YEAR}") &&
         file.includes("pickTitleCandidate") &&
         file.includes("getProgrammeDisplayName") &&
         // The keyword-list description template ("…syllabus, career pathways, and recommended related
@@ -230,7 +230,7 @@ const checks = [
         uniqueCourseKeys.length > 0 &&
         uniqueCourseKeys.every((key) => healthSeo.includes(`"${key}": profile({`)) &&
         healthSeo.includes("buildHighIntentMetaTitle") &&
-        healthSeo.includes("Admission 2026, Fees")
+        healthSeo.includes("Admission ${ADMISSIONS_YEAR}, Fees")
       );
     },
   },

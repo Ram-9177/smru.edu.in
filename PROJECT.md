@@ -245,9 +245,9 @@ How the pieces combine:
 - Names: always read through `getProgrammeDisplayName / getProgrammeTitleName / getProgrammeShortName /
   getProgrammeCredential`; never string-manipulate `name`.
 - Title ladder (`withSuffixes` in `src/lib/shared/dynamic-route-metadata.ts`, resolved by `pickTitleCandidate`):
-  `"{Full name} in Hyderabad: Fees, Eligibility 2026"` → `"… in Hyderabad – Fees 2026"` → `"… in Hyderabad"` →
-  `"…: Fees, Eligibility 2026"` → `"… Fees 2026"` → name; first rung that fits 41 chars wins. The literal
-  `"in Hyderabad: Fees, Eligibility 2026"`, `pickTitleCandidate`, `getProgrammeDisplayName` and the `bpt`
+  `"{Full name} in Hyderabad: Fees, Eligibility {year}"` → `"… in Hyderabad – Fees {year}"` → `"… in Hyderabad"` →
+  `"…: Fees, Eligibility {year}"` → `"… Fees {year}"` → name ({year} is `ADMISSIONS_YEAR`, §4); first rung that fits 41 chars wins. The literal
+  `"in Hyderabad: Fees, Eligibility ${ADMISSIONS_YEAR}"`, `pickTitleCandidate`, `getProgrammeDisplayName` and the `bpt`
   entry in `src/lib/shared/programme-names.ts` are guarded strings. 65 is a character ceiling, not a SERP guarantee: Google
   truncates at ~600 px (≈ 55–60 chars); a title that "looks cut" in Google is pixel truncation, not a bug.
 - Answer-first paragraph: `getProgrammeAnswerFirst` in `src/lib/seo/programme-answer.ts` (health-allied profiles
@@ -288,6 +288,12 @@ Edit the fact in exactly one place. Everything else derives from it.
 | Routable programme register (slug, code, level, duration) | `src/data/official-courses.ts` |
 | University course-code register | `src/data/course-codes.ts` |
 | Programme names and credentials | `src/lib/shared/programme-names.ts` |
+| The admission year and session the site markets (`ADMISSIONS_YEAR` 2027, `ADMISSIONS_SESSION` 2027-28) — one line to change for the next cycle; a year typed by hand fails a test. Records (Acts, notices, events, page addresses) keep their year | `ADMISSIONS_INTAKE` in `src/lib/shared/site-constants.ts` |
+| Whether the Ph.D. cycle takes applications (status line, FAQs, dates panel, buttons); typed by hand it fails a test | `PHD_APPLICATIONS_OPEN` in `src/lib/shared/site-constants.ts` |
+| The Ph.D. cycle's own session, notification file and dates (Winter Session 2026–27: apply 24 December 2026 to 23 January 2027, test 13 February 2027). It does not follow the UG/PG admission year; a new notification replaces the six `PHD_*` lines together | `PHD_SESSION_LABEL` … `PHD_ENTRANCE_TEST_DATE` in `src/lib/shared/site-constants.ts` |
+| Everything else in the Ph.D. notification: disciplines, eligibility, documents, selection, duration, research allowance, Ph.D. fees, enquiry contact (copied from the signed notice, never rounded) | `src/data/phd-notice.ts` |
+| UGC proforma submissions (Index of Documents, appendix files, sizes); one entry per year | `src/data/ugc-proforma.ts`, files in `public/assets/ugc-proforma/<year>/` |
+| Governing Body minutes (meetings, agenda items and resolutions copied from the signed minutes; shown on `/about#governing-body-minutes`); add each new meeting at the end | `src/data/governance-minutes.ts`, files in `public/assets/governance/` |
 | Programme fees (the only place a figure may be entered) | `src/data/programme-fees.ts` |
 | Health & Allied per-programme SEO profiles (h1, meta title, direct answer, keywords) | `src/lib/seo/health-allied-course-seo.ts` |
 | Programme FAQs, breadcrumbs, related links, `ASK_ADMISSIONS` | `src/lib/seo/academic.ts` |
@@ -307,7 +313,7 @@ Edit the fact in exactly one place. Everything else derives from it.
 | International countries, global-career pathways | `src/data/international.ts` |
 | Events, careers, home content, about FAQs, campus tour locations and 360 audio map | `src/data/{events,careers,home-data,about-faqs,campus-tour}.ts` |
 | Home / admissions / contact / Ph.D. FAQs | `src/lib/seo/home-faqs.ts`, `src/lib/seo/static-page-faqs.ts` |
-| Official documents (Act, UGC 2(f) letter, notices, flyer) | `src/lib/shared/official-documents.ts` |
+| Official documents (Act, UGC 2(f) letter, UGC proforma, notices, flyer) | `src/lib/shared/official-documents.ts` |
 | Nav/footer authority pages and anchor text (also emitted into the sitemap) | `src/lib/seo/authority-map.ts` |
 | Sitemap tiers, image sitemap, lastmod | `src/lib/seo/sitemap.ts` |
 | Search index, HTML sitemap, ticker (hand-kept link lists) | `src/components/search/SiteSearchClient.tsx`, `app/html-sitemap/page.tsx`, `src/components/AppShell.tsx` |
@@ -497,7 +503,7 @@ After a live run it checks the home page is this build, `/admissions/`, a 404 an
 |---|---|
 | `scripts/seo-guard.js` (45 named checks) | an architecture invariant is broken: naming standard, bridge sentence, single root `.md` with its required sections, root allowlist, no stray scripts, `app/` holds only route files, no `loading.tsx`, no `redirect()` in pages, JSON-LD only via `<StructuredData>` with `-schema` ids, shells use the lib `buildRedirectMetadata`, sitemap index shape, guarded `.htaccess` rules, Course schema plumbing, programme-page standard, health-allied profiles, AI-crawler robots policy. Change a guarded string → update the guard **in the same commit** and say so. |
 | `tsc --noEmit` | type errors (tsconfig is non-strict). CI runs it before `build` on a fresh checkout, so it must not depend on generated files: image modules are declared in `src/types/images.d.ts`. To reproduce CI locally: `mv next-env.d.ts /tmp && npm run typecheck; mv /tmp/next-env.d.ts .` |
-| `node --test tests/*.test.mjs` | route-collision sets drift, JSON-LD escaping breaks, developer route reappears, crawl gates or visual-audit registries misbehave, a font is fetched from another server or its file is missing, the check name `main` requires changes, the page shell imports heavy data, an icon differs from react-icons, published CMS content is misread, a brochure downloads twice, a partner loading screen never ends |
+| `node --test tests/*.test.mjs` | route-collision sets drift, JSON-LD escaping breaks, developer route reappears, crawl gates or visual-audit registries misbehave, an admission year or the Ph.D. status is typed by hand, a font is fetched from another server or its file is missing, the check name `main` requires changes, the page shell imports heavy data, an icon differs from react-icons, published CMS content is misread, a brochure downloads twice, a partner loading screen never ends |
 | `next lint` | ESLint errors (`next/core-web-vitals`); `<a>` for internal routes is an error |
 | `next build` | any route fails to prerender; also re-runs type and lint checks. It needs no network. |
 | `redirects:check` | `REDIRECT_MAP.csv` stale; Apache row without rule; rule without row; shell without Apache 301; shell targeting `/` |
@@ -618,7 +624,7 @@ Deliberately not fixed yet. Each has an owner decision attached; do not "fix" th
 | Four dynamic routes render a fallback instead of `notFound()` | `app/schools/[schoolSlug]`, `…/[deptSlug]`, `app/leadership/[slug]`, `app/departments/[deptSlug]` | Convert when next touched; rule 3 stays *(convention)* until then. |
 | Fee-awareness of copy | counselling sentence and fee FAQ are hard-coded regardless of `src/data/programme-fees.ts` | Make both read `getProgrammeFee` when the first real fee is published (§3). |
 | `next lint` | deprecated in Next 15, removed in 16 | Migrate to the ESLint CLI before any Next 16 move. |
-| `npm audit`: 10 high, 6 moderate, all in dev tooling | 0 production, 0 critical; CI gate is critical-only | puppeteer 25 (dev tooling only); a newer `@typescript-eslint` with the ESLint CLI move. |
+| `npm audit`: 11 high, 12 moderate, all in dev tooling | 0 production, 0 critical (cross-spawn moved to 7.1.2 on 17 December 2026); CI gate is critical-only | puppeteer 25 (dev tooling only); a newer `@typescript-eslint` with the ESLint CLI move. |
 | Seed-only programmes `bmit`, `bsc-him`, `bsc-public-health` | intentionally unroutable, guarded | Leave as is; do not reuse the slugs. |
 | Fees for 71 programmes, eligibility for 45, per-programme council approvals, GBP/Wikidata/aggregator URLs, Ordinance PDF, square logo | waiting on the university | `docs/seo/needs-input.md` — never closed by guessing. |
 
@@ -630,12 +636,14 @@ Updated by the loop (§8 step 7). Facts a reader needs today; history is in `doc
 
 | | |
 |---|---|
-| Status date | 25 November 2026 |
-| Release Decision | **PASS** — `npm run verify` green at the head of `site/2026-27`; deploy `out/` + `public/.htaccess` |
-| Branches | Three long-lived branches: `main`; `site/2025-26`, the existing 2025-26 site as it is live, kept aside (do not commit to it); `site/2026-27`, where the new 2026-27 website is built from that code (its work starts from this branch, not from `main`, §8 step 1). Every other branch is temporary and deleted after its PR merges. The new site itself is not built yet. |
-| `main` | The university website: the code of the live 2025-26 site, including the landing intro. CI runs on it and publishes it to cPanel once the connection is set up (§7); publishing is off until then. Protected: pull request and green CI required (§8). A build downloads nothing, and a year-branch run has its own check name, so neither Google nor a duplicate run can hold up a pull request (§6, §7). |
-| Open PRs | none. #14 landed through #15. |
-| Gates at head | seo-guard 45/45 · tests 92/92 · typecheck clean · lint 0 errors, 0 warnings · build 276 routes · redirects:check ok (222 Apache rows, 47 shells, 0 without a 301, 0 homepage targets) · audit:checklist pass · seo:gates pass (3 warnings: 50 descriptions under 120 chars, 1 page with `lang` not `en`, 1 page with a keywords meta) · seo:facts 29/29 · `npm audit --audit-level=critical` pass, production 0 vulnerabilities |
+| Status date | 17 December 2026 |
+| Release Decision | **PASS** — `npm run verify` green at the head of `site/2026-27`, merged into `main` on 17 December 2026; deploy `out/` + `public/.htaccess` |
+| Branches | Three long-lived branches: `main`; `site/2025-26`, the existing 2025-26 site as it is live, kept aside (do not commit to it); `site/2026-27`, where the 2026-27 website is built from that code (its work starts from this branch, not from `main`, §8 step 1) and is merged into `main` by pull request (first on 17 December 2026). Every other branch is temporary and deleted after its PR merges. The redesigned 2026-27 site itself is not built yet. |
+| `main` | The university website. Since 17 December 2026 it carries the `site/2026-27` content: Admissions 2027, the Ph.D. Winter Session 2026–27, the UGC proforma page and the Governing Body minutes. CI runs on it and publishes it to cPanel once the connection is set up (§7); publishing is off until then (the deploy job was skipped on the last runs), so the live server still shows what was last uploaded by hand. Protected: pull request and green CI required (§8). A build downloads nothing, and a year-branch run has its own check name, so neither Google nor a duplicate run can hold up a pull request (§6, §7). |
+| Open PRs | none. |
+| UGC proforma | The 2026–27 submission to the UGC (17 December 2026) is published at `/mandatory-disclosure/ugc-proforma/` exactly as filed, personal details included (the owner's decision, 17 December 2026): complete file and 26 parts, with a searchable text layer. |
+| Admission year | `site/2026-27` markets Admissions 2027 and the 2027-28 session, and the Ph.D. Winter Session 2026–27 (January cycle, notification of 16 December 2026), applications open; `main` follows it since 17 December 2026; `site/2025-26` still says 2026. Artwork, partner pages and the apply portal that show an older year are in `docs/seo/needs-input.md`. |
+| Gates at head | seo-guard 45/45 · tests 97/97 · typecheck clean · lint 0 errors, 0 warnings · build 277 routes · redirects:check ok (222 Apache rows, 47 shells, 0 without a 301, 0 homepage targets) · audit:checklist pass · seo:gates pass (3 warnings: 50 descriptions under 120 chars, 1 page with `lang` not `en`, 1 page with a keywords meta) · seo:facts 29/29 · `npm audit --audit-level=critical` pass, production 0 vulnerabilities |
 | Last structural change | A page downloads only what it shows. The shell around every page no longer carries the course catalogue, the CMS seed, the campus tour or SEO tables; the desktop Schools menu, the school views and the tour data load on demand; icons are one file each; the heaviest images were re-encoded. Script on the median page 206 → 134 KB (gzip), of which Next and React are about 100 KB. Rendered text, links, headings, JSON-LD and meta are unchanged on every page. |
 | Previous structural change | The landing intro (`src/components/LandingIntro.tsx`, mounted in `AppShell`) plays once per browser session on `/` only, is skipped for reduced motion and hidden tabs, and always ends within 1.6 s. The home page preloads its hero image per viewport. `/explore` media is no longer fetched in the background. Iframe height messages are accepted only from the frame and origin that own them. This code was already live; it had never been committed. |
 | Deferred, low priority | 4 meta descriptions < 70 chars (`/handbook/`, `/leadership/`, `/privacy-policy/`, `/terms-of-service/`); 25 thin indexable pages under 200 words (handbook, the leadership profiles, privacy/terms, html-sitemap, brochure, exam-notification, campus-360, compliance pages…). |

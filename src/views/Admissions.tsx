@@ -22,7 +22,7 @@ import { BigNumberGrid } from "../components/InfographicSections";
 import { FaqSection, LinkGridSection } from "@/components/seo/PageSections";
 import { ADMISSIONS_FAQS } from "@/lib/seo/static-page-faqs";
 import { SHOW_PUBLIC_SEO_SECTIONS } from "@/lib/seo/visibility";
-import { ADMISSIONS_CONTENT_LAST_UPDATED } from "@/lib/shared/site-constants";
+import { ADMISSIONS_CONTENT_LAST_UPDATED, ADMISSIONS_SESSION } from "@/lib/shared/site-constants";
 
 export default function Admissions() {
   useEffect(() => {
@@ -48,7 +48,7 @@ export default function Admissions() {
         <div className="smru-container relative z-20">
           <div className="inline-flex items-center gap-3 px-5 py-2 cut-corner-badge bg-[#019e6e]/10 border border-[#019e6e]/20 mb-12 animate-in fade-in slide-in-from-top-4 duration-1000">
             <span className="w-2 h-2 rounded-full bg-[#019e6e] animate-pulse" />
-            <span className="text-[10px] font-black uppercase tracking-[0.4em] text-[#019e6e]">Enrollment Cycle 2026-27</span>
+            <span className="text-[10px] font-black uppercase tracking-[0.4em] text-[#019e6e]">Enrollment Cycle {ADMISSIONS_SESSION}</span>
           </div>
  
           <h1 className="smru-h1 mb-8">

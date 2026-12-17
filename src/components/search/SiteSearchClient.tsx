@@ -153,6 +153,7 @@ const staticItems: SearchItem[] = [
   { title: "Schools", description: "Academic schools, departments, and programme pathways.", href: "/schools", type: "Academics", keywords: "schools departments programmes courses" },
   { title: "Departments", description: "Department directory across schools and academic units.", href: "/departments", type: "Academics", keywords: "department directory academic units" },
   { title: "Campus 360", description: "Campus tour, facilities, hostel, and student environment.", href: "/campus-360", type: "Campus", keywords: "campus tour hostel facilities" },
+  { title: "UGC Proforma", description: "The proforma for State Private Universities submitted to the UGC, with the Index of Documents and every appendix.", href: "/mandatory-disclosure/ugc-proforma", type: "Disclosure", keywords: "ugc proforma state private universities norms standards appendix faculty fee minutes itr laboratories disclosure" },
   { title: "Contact", description: "Official phone, email, location, and admissions helpdesk details.", href: "/contact", type: "Contact", keywords: "contact phone email address helpdesk" },
   { title: "School of Law", description: "Law programmes, moot court, legal aid, research, integrated LL.B. and 3-year LL.B. pathways.", href: "/law", type: "School", keywords: "law llb integrated moot court legal aid" },
   { title: "School of Law - Academic Route", description: "School of Law academic directory route under schools.", href: "/schools/law", type: "School", keywords: "school law legal studies" }

@@ -1,5 +1,5 @@
 import type { SeoFaqItem } from "@/lib/seo/schema";
-import { PHD_ADMISSIONS_STATUS_MESSAGE } from "@/lib/shared/site-constants";
+import { ADMISSIONS_SESSION, PHD_ADMISSIONS_STATUS_MESSAGE, PHD_SESSION_LABEL } from "@/lib/shared/site-constants";
 
 // Homepage FAQ, written in the university's own voice. Categories are ordered by
 // reader intent (who we are → what we teach → how to join → cost → campus → outcomes → research)
@@ -89,7 +89,7 @@ export const HOME_FAQ_CATEGORIES: Array<{ label: string; faqs: SeoFaqItem[] }> =
     label: "Research",
     faqs: [
       {
-        question: "What is the status of Ph.D. admissions for 2026-27?",
+        question: `What is the status of Ph.D. admissions for the ${PHD_SESSION_LABEL}?`,
         answer: PHD_ADMISSIONS_STATUS_MESSAGE,
       },
     ],

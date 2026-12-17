@@ -1,8 +1,14 @@
 import type { SeoFaqItem } from "@/lib/seo/schema";
 import {
+  ADMISSIONS_SESSION,
   PHD_ADMISSIONS_STATUS_MESSAGE,
+  PHD_APPLICATIONS_END,
+  PHD_APPLICATIONS_OPEN,
+  PHD_APPLICATIONS_START,
+  PHD_SESSION_LABEL,
   SITE_CONTACT,
 } from "@/lib/shared/site-constants";
+import { PHD_NOTICE } from "@/data/phd-notice";
 
 export const ADMISSIONS_FAQS: SeoFaqItem[] = [
   {
@@ -59,18 +65,22 @@ export const CONTACT_FAQS: SeoFaqItem[] = [
 ];
 
 export const PHD_FAQS: SeoFaqItem[] = [
+  PHD_APPLICATIONS_OPEN
+    ? {
+        question: "How do I apply for a Ph.D. at St. Mary's University?",
+        answer: `Pay the Entrance Exam Application Fee of ${PHD_NOTICE.fees.applicationFee}, then apply online between ${PHD_APPLICATIONS_START} and ${PHD_APPLICATIONS_END}, uploading the fee receipt, SSC and PG marks memos, proof of UGC-NET / GATE / SLET if any, and the certificate for the 5% exemption where claimed. Enquiries: ${PHD_NOTICE.enquiries.phone} (${PHD_NOTICE.enquiries.hours.toLowerCase()}) or ${PHD_NOTICE.enquiries.email}.`,
+      }
+    : {
+        question: "How do I register interest for the next Ph.D. admissions cycle at St. Mary's University?",
+        answer: PHD_ADMISSIONS_STATUS_MESSAGE,
+      },
   {
-    question: "How do I register interest for the next Ph.D. admissions cycle at St. Mary's University?",
+    question: `What is the status of Ph.D. admissions for the ${PHD_SESSION_LABEL}?`,
     answer: PHD_ADMISSIONS_STATUS_MESSAGE,
   },
   {
-    question: "What is the status of Ph.D. admissions for 2026-27?",
-    answer: PHD_ADMISSIONS_STATUS_MESSAGE,
-  },
-  {
-    question: "Are annual Ph.D. fee details shown on the website?",
-    answer:
-      "No public amount is claimed here. Ph.D. fee components should be confirmed through the official research/admissions office until an approved public fee release is published.",
+    question: "What are the Ph.D. fees at St. Mary's University?",
+    answer: `Annual tuition is ${PHD_NOTICE.fees.tuitionPerAnnum.map((row) => `${row.amount} for ${row.discipline}`).join("; ")}. One-time fees: ${PHD_NOTICE.fees.components.map((row) => `${row.label} ${row.amount} (${row.when.toLowerCase()})`).join(", ")}. ${PHD_NOTICE.fees.note}`,
   },
   {
     question: "Where can I verify research support and contact details?",

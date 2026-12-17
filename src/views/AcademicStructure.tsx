@@ -23,7 +23,7 @@ import RelatedLinks from "@/components/seo/RelatedLinks";
 import { resolveAssetSrc } from "@/lib/shared/media";
 import { useCmsState } from "@/lib/developer/useCmsState";
 import { getAcademicSchools } from "@/lib/developer/academic-schools";
-import { ADMISSIONS_CONTENT_LAST_UPDATED } from "@/lib/shared/site-constants";
+import { ADMISSIONS_CONTENT_LAST_UPDATED, ADMISSIONS_SESSION } from "@/lib/shared/site-constants";
 import {
   detectProgramCategory,
   safeSlug,
@@ -136,7 +136,7 @@ export default function AcademicStructure() {
             className="flex flex-wrap justify-center gap-4 pt-6"
           >
             <button onClick={openApply} className="px-10 py-5 bg-[#0d315c] text-white font-black text-[13px] uppercase tracking-widest cut-corner-badge shadow-2xl hover:bg-[#019e6e] transition-all transform hover:-translate-y-1">
-              Apply Now 2026-27
+              Apply Now {ADMISSIONS_SESSION}
             </button>
             <a href="#catalogue" className="px-10 py-5 bg-white/70 backdrop-blur-md border border-[#0d315c]/10 text-[#0d315c] font-black text-[13px] uppercase tracking-widest cut-corner-badge flex items-center gap-2 hover:bg-white transition-all shadow-lg">
               Explore Catalogue <FaArrowRight className="text-[#019e6e]" />
@@ -200,9 +200,9 @@ export default function AcademicStructure() {
             <FaInfoCircle className="text-[#ffaf3a] text-3xl" />
           </div>
           <div className="space-y-1">
-            <h4 className="text-lg font-black uppercase tracking-tight text-[#0d315c]">Admissions Update 2026-27</h4>
+            <h4 className="text-lg font-black uppercase tracking-tight text-[#0d315c]">Admissions Update {ADMISSIONS_SESSION}</h4>
             <p className="text-slate-600 text-sm font-medium leading-relaxed">
-              UG, PG, and diploma programme structures listed below are active for the 2026-27 cycle. Ph.D. cycle status and doctoral information are listed separately on the Ph.D. admissions page.
+              UG, PG, and diploma programme structures listed below are active for the {ADMISSIONS_SESSION} cycle. Ph.D. cycle status and doctoral information are listed separately on the Ph.D. admissions page.
             </p>
             <p className="text-[10px] font-black uppercase tracking-[0.25em] text-slate-400">Last updated: {ADMISSIONS_CONTENT_LAST_UPDATED}</p>
           </div>

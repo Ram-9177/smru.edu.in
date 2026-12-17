@@ -16,6 +16,7 @@ const sections = [
       ["/about", "About"],
       ["/leadership/all", "Leadership"],
       ["/approvals-recognitions", "Approvals & Recognitions"],
+      ["/mandatory-disclosure/ugc-proforma", "UGC Proforma"],
       ["/contact", "Contact"],
     ],
   },

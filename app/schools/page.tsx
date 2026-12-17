@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import StructuredData from "@/components/seo/StructuredData";
 import Schools from "@/views/Schools";
+import { ADMISSIONS_YEAR } from "@/lib/shared/site-constants";
 import { buildMetadata } from "@/lib/metadata";
 import { buildBreadcrumbSchema, buildCollectionPageSchema, buildItemListSchema } from "@/lib/seo/schema";
 import { buildCourseItemListSchema, getAllCourseListItems } from "@/lib/seo/course-list";
@@ -9,7 +10,7 @@ import { safeSlug } from "@/lib/shared/program-utils";
 
 export const metadata: Metadata = buildMetadata({
   title: "Courses Offered at St. Mary's University | UG, PG & Professional Programmes",
-  description: "Explore the schools at St. Mary's University. From nursing to engineering, discover specialized career-focused pathways for 2026.",
+  description: `Explore the schools at St. Mary's University. From nursing to engineering, discover specialized career-focused pathways for ${ADMISSIONS_YEAR}.`,
   pathname: "/schools",
   keywords: [
     "St. Mary's University schools",

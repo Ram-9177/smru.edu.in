@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import { usePathname, useRouter } from "next/navigation";
-import { PARTNER_HIDDEN_STICKY_ROUTES } from "@/lib/shared/site-constants";
+import { ADMISSIONS_YEAR, PARTNER_HIDDEN_STICKY_ROUTES } from "@/lib/shared/site-constants";
 import { FaLayerGroup } from "@/components/icons";
 import { useOpenApply } from "../context/ApplyModalContext";
 import { getSeoAuthorityPage } from "@/lib/seo/authority-map";
@@ -165,7 +165,7 @@ const Navbar = ({
                       className="group block p-4 bg-[#019e6e] text-white rounded-xl shadow-lg hover:bg-[#0fa571] transition-all"
                     >
                       <p className="text-[10px] font-black uppercase tracking-widest mb-1 opacity-80">Apply Now</p>
-                      <p className="text-lg font-black leading-none">Admissions 2026</p>
+                      <p className="text-lg font-black leading-none">Admissions {ADMISSIONS_YEAR}</p>
                     </a>
                     <Link prefetch={false} 
                       href={authority.admissions}

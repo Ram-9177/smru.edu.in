@@ -13,6 +13,7 @@ import UniversitySectionHeader from "@/components/UniversitySectionHeader";
 import StructuredData from "@/components/seo/StructuredData";
 import { buildBreadcrumbSchema, buildWebPageSchema } from "@/lib/seo/schema";
 import { buildMetadata } from "@/lib/metadata";
+import { LATEST_UGC_PROFORMA } from "@/data/ugc-proforma";
 
 export const metadata: Metadata = buildMetadata({
   title: "Mandatory Disclosure | St. Mary's University",
@@ -28,6 +29,7 @@ export default function MandatoryDisclosure() {
       items: [
         { name: "Act & Statutes", status: "Published", link: "/approvals-recognitions" },
         { name: "UGC 2(f) Status", status: "Published", link: "/approvals-recognitions" },
+        { name: `UGC Proforma ${LATEST_UGC_PROFORMA.yearLabel}`, status: "Published", link: "/mandatory-disclosure/ugc-proforma" },
         { name: "Professional Council Approvals", status: "Official verification route", link: "/approvals-recognitions" },
       ]
     },
@@ -38,6 +40,7 @@ export default function MandatoryDisclosure() {
         { name: "Vice-Chancellor", status: "Published", link: "/leadership/vice-chancellor" },
         { name: "Registrar", status: "Published", link: "/contact" },
         { name: "Finance Officer", status: "Published", link: "/contact" },
+        { name: "Governing Body Minutes", status: "Published", link: "/about#governing-body-minutes" },
       ]
     },
     {

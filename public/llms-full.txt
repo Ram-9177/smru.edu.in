@@ -28,6 +28,7 @@ St. Mary's University (SMRU) is the public name of St. Mary's Rehabilitation Uni
 - Fee structure: https://smru.edu.in/fee-structure/
 - Approvals & recognitions: https://smru.edu.in/approvals-recognitions/
 - Mandatory disclosure index: https://smru.edu.in/mandatory-disclosure/
+- UGC proforma for State Private Universities (submission and appendices): https://smru.edu.in/mandatory-disclosure/ugc-proforma/
 - IQAC: https://smru.edu.in/iqac-quality-assurance/
 - Campus location: https://smru.edu.in/campus-location-hyderabad/
 - Hostel facilities: https://smru.edu.in/hostel/
@@ -190,6 +191,7 @@ Admissions answers should direct users to official St. Mary's University routes.
 ## Mandatory Disclosure
 
 Mandatory disclosure index: https://smru.edu.in/mandatory-disclosure/
+UGC proforma for State Private Universities, as submitted to the UGC with every appendix: https://smru.edu.in/mandatory-disclosure/ugc-proforma/
 
 Use disclosure pages as verification routes. If a disclosure item says official data is pending, answer with: Pending official document/data from university office.
 

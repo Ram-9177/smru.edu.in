@@ -17,6 +17,7 @@ import { initPredictiveNavigation } from "@/lib/speed/predictive-preloader";
 
 import { FaPaperPlane, FaPhoneAlt, FaFileDownload, FaWhatsapp, FaHeadset } from "@/components/icons";
 import {
+  ADMISSIONS_SESSION,
   PARTNER_HIDDEN_STICKY_ROUTES,
   PHD_ADMISSIONS_STATUS_MESSAGE,
   STICKY_CTA_HIDDEN_ROUTES,
@@ -35,7 +36,7 @@ const FLASH_UPDATES: FlashUpdate[] = [
   { text: "Admissions and entrance-related updates will be announced through official university notices.", to: "/admissions", isPriority: true },
   { text: "Careers: Applications invited for Vice-Chancellor, Registrar, Asst. Registrar & Faculty across 6 Schools.", to: "/careers", isPriority: true },
   { text: PHD_ADMISSIONS_STATUS_MESSAGE, to: "/phd-admissions" },
-  { text: "Admissions Open: Apply now for UG, PG, and Diploma programmes for the 2026-27 session.", to: "/admissions" },
+  { text: `Admissions Open: Apply now for UG, PG, and Diploma programmes for the ${ADMISSIONS_SESSION} session.`, to: "/admissions" },
   { text: "Scholarships: Merit-based financial assistance available for eligible students (T&C apply).", to: "/admissions" },
   { text: "Campus Tour: Book your campus visit and admission counselling slots today.", to: "/contact" },
 ];

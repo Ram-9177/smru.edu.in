@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ADMISSIONS_SESSION_LABEL, ADMISSIONS_YEAR } from "@/lib/shared/site-constants";
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import {
@@ -260,7 +261,7 @@ export default function EdinboxForensicLandingV2() {
             <span className="bg-[#e8971f] text-white px-4 py-1.5 rounded font-black text-[11px] uppercase tracking-widest flex items-center gap-2">
               <FaBullhorn /> Admissions Open
             </span>
-            <span className="text-[15px] font-black text-[#1a2e28] tracking-tight">Registration Open for B.Sc Forensic Science 2025–26</span>
+            <span className="text-[15px] font-black text-[#1a2e28] tracking-tight">Registration Open for B.Sc Forensic Science {ADMISSIONS_SESSION_LABEL}</span>
           </div>
           <Link
             href="/admissions"
@@ -687,7 +688,7 @@ export default function EdinboxForensicLandingV2() {
                 <li><a href="#about" className="hover:text-[#f5b042] transition-colors">About St. Mary's University</a></li>
                 <li><a href="#aifset" className="hover:text-[#f5b042] transition-colors">AIFSET Entrance</a></li>
                 <li><Link href="/schools" className="hover:text-[#f5b042] transition-colors">Academic Schools</Link></li>
-                <li><Link href="/admissions" className="hover:text-[#f5b042] transition-colors">Admissions 2025</Link></li>
+                <li><Link href="/admissions" className="hover:text-[#f5b042] transition-colors">Admissions {ADMISSIONS_YEAR}</Link></li>
               </ul>
             </div>
 

@@ -14,10 +14,42 @@ export const SITE_CONTACT = {
   corporateOfficeMapsUrl: "https://share.google/0eAqF4CKwBP3xTiHk",
 } as const;
 
-export const ADMISSIONS_CONTENT_LAST_UPDATED = "15 May 2026";
+// The admission year the site markets. For the next cycle change this one line; a test fails on a year typed by hand.
+// Records keep the year they carry: notices, events, Acts and official documents.
+const ADMISSIONS_INTAKE = 2027;
+const SESSION_END = String(ADMISSIONS_INTAKE + 1).slice(-2);
 
-export const PHD_ADMISSIONS_STATUS_MESSAGE =
-  "Ph.D. Admissions 2026–27: Applications closed. Next-cycle updates will be announced through official university notices.";
+/** "2027" */
+export const ADMISSIONS_YEAR = String(ADMISSIONS_INTAKE);
+/** "2027-28" */
+export const ADMISSIONS_SESSION = `${ADMISSIONS_INTAKE}-${SESSION_END}`;
+/** "2027–28", with an en dash, for display text set that way. */
+export const ADMISSIONS_SESSION_LABEL = `${ADMISSIONS_INTAKE}–${SESSION_END}`;
+
+/** When the admissions text on the Admissions, Schools, Academic Structure and Ph.D. pages last changed. */
+export const ADMISSIONS_CONTENT_LAST_UPDATED = "25 November 2026";
+
+/** When the About, examination and fee pages were last reviewed. */
+export const PAGES_LAST_REVIEWED = "15 May 2026";
+
+/**
+ * The Ph.D. cycle the site markets runs on its own calendar, not the UG/PG admission year above. Copied from the
+ * Registrar's notification of 16 December 2026 (the file at PHD_NOTIFICATION_HREF), the primary notice for the
+ * January cycle. A new notification replaces all six lines together.
+ */
+export const PHD_SESSION_LABEL = "Winter Session 2026–27";
+export const PHD_NOTIFICATION_DATE = "16 December 2026";
+export const PHD_NOTIFICATION_HREF = "/assets/Notification_PhD_Admissions_Winter_Session_2026_27.pdf";
+export const PHD_APPLICATIONS_START = "24 December 2026";
+export const PHD_APPLICATIONS_END = "23 January 2027";
+export const PHD_ENTRANCE_TEST_DATE = "13 February 2027";
+
+/** Is the Ph.D. cycle above taking applications? One switch: status line, FAQs, dates panel and buttons. */
+export const PHD_APPLICATIONS_OPEN: boolean = true;
+
+export const PHD_ADMISSIONS_STATUS_MESSAGE = PHD_APPLICATIONS_OPEN
+  ? `Ph.D. Admissions ${PHD_SESSION_LABEL}: Applications open ${PHD_APPLICATIONS_START} and close ${PHD_APPLICATIONS_END}. Entrance test on ${PHD_ENTRANCE_TEST_DATE}.`
+  : `Ph.D. Admissions ${PHD_SESSION_LABEL}: Applications closed. Next-cycle updates will be announced through official university notices.`;
 
 export const PHD_APPLY_URL = "https://apply.smru.edu.in/Smru/phd/";
 

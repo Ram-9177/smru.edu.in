@@ -70,6 +70,7 @@ Verified public routes:
 - Academic structure: https://smru.edu.in/academic-structure/
 - Admissions: https://smru.edu.in/admissions/
 - Mandatory disclosure index: https://smru.edu.in/mandatory-disclosure/
+- UGC proforma for State Private Universities (submission and appendices): https://smru.edu.in/mandatory-disclosure/ugc-proforma/
 - IQAC: https://smru.edu.in/iqac-quality-assurance/
 - Contact: https://smru.edu.in/contact/
 - Fee structure: https://smru.edu.in/fee-structure/

@@ -15,7 +15,7 @@ import Link from "next/link";
 import useOpenApply from "../hooks/useOpenApply";
 import abstractHeroBg from "../assets/abstract-hero-bg.webp";
 import { resolveAssetSrc } from "@/lib/shared/media";
-import { SITE_CONTACT, SITE_CTA_LINKS } from "@/lib/shared/site-constants";
+import { ADMISSIONS_SESSION, SITE_CONTACT, SITE_CTA_LINKS } from "@/lib/shared/site-constants";
 import { FaqSection, LinkGridSection } from "@/components/seo/PageSections";
 import { CONTACT_FAQS } from "@/lib/seo/static-page-faqs";
 import { SHOW_PUBLIC_SEO_SECTIONS } from "@/lib/seo/visibility";
@@ -200,7 +200,7 @@ const Contact = () => {
                 <div>
                   <h2 className="text-2xl font-black text-[#0d315c] tracking-tight">Admissions Enquiry</h2>
                   <p className="mt-2 text-slate-500 font-medium leading-relaxed">
-                    Get personal guidance on programme selection, eligibility, scholarships, and the 2026-27 admission process.
+                    Get personal guidance on programme selection, eligibility, scholarships, and the {ADMISSIONS_SESSION} admission process.
                   </p>
                 </div>
                 <div className="space-y-3">
