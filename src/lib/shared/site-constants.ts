@@ -51,7 +51,9 @@ export const PHD_ADMISSIONS_STATUS_MESSAGE = PHD_APPLICATIONS_OPEN
   ? `Ph.D. Admissions ${PHD_SESSION_LABEL}: Applications open ${PHD_APPLICATIONS_START} and close ${PHD_APPLICATIONS_END}. Entrance test on ${PHD_ENTRANCE_TEST_DATE}.`
   : `Ph.D. Admissions ${PHD_SESSION_LABEL}: Applications closed. Next-cycle updates will be announced through official university notices.`;
 
-export const PHD_APPLY_URL = "https://apply.smru.edu.in/Smru/phd/";
+/** The one Ph.D. apply address: the Ph.D. page with the Desk-built form open. Every Ph.D. Apply on the site lands here. */
+export const PHD_APPLY_URL = "/phd-admissions/#apply";
+export const PHD_APPLY_HASH = "#apply";
 
 export const SITE_CTA_LINKS = {
   apply: "https://apply.smru.edu.in",
@@ -127,3 +129,13 @@ export const STICKY_CTA_HIDDEN_ROUTES = [
 /** The UGC proforma the navbar points to (newest submission). The page's documents live in src/data/ugc-proforma.ts. */
 export const UGC_PROFORMA_YEAR_LABEL = "2026–27";
 export const UGC_PROFORMA_PATH = "/mandatory-disclosure/ugc-proforma";
+
+/**
+ * ONE Desk (desk.smru.edu.in, AWS) owns every lead form shown on this site: its fields, choices, consent text, open or
+ * closed state and thank-you message are built in the Desk's form builder. The site only knows where the Desk is and
+ * which form to ask for (docs/integrations/desk-lead-forms.md). A build for staging can point elsewhere with
+ * NEXT_PUBLIC_DESK_PUBLIC_API, which Next writes into the pages at build time.
+ */
+export const DESK_PUBLIC_API = (process.env.NEXT_PUBLIC_DESK_PUBLIC_API || "https://desk.smru.edu.in/api/v2").replace(/\/+$/, "");
+/** The Desk form (a Leads session) that the Ph.D. page's Apply buttons open. Change it when a new session opens. */
+export const PHD_LEAD_FORM_KEY = "phd-winter-2026-27";

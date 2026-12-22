@@ -294,6 +294,7 @@ Edit the fact in exactly one place. Everything else derives from it.
 | Everything else in the Ph.D. notification: disciplines, eligibility, documents, selection, duration, research allowance, Ph.D. fees, enquiry contact (copied from the signed notice, never rounded) | `src/data/phd-notice.ts` |
 | UGC proforma submissions (Index of Documents, appendix files, sizes); one entry per year | `src/data/ugc-proforma.ts`, files in `public/assets/ugc-proforma/<year>/` |
 | The UGC proforma year and path the navbar button and phone menu show (newest submission) | `UGC_PROFORMA_YEAR_LABEL`, `UGC_PROFORMA_PATH` in `src/lib/shared/site-constants.ts` |
+| Lead forms (fields, choices, consent, open/closed, thank-you): built in ONE Desk, never in this repo. The site knows only the Desk's public API and each form's key; contract in `docs/integrations/desk-lead-forms.md` | `DESK_PUBLIC_API`, `PHD_LEAD_FORM_KEY`, `PHD_APPLY_URL` (`/phd-admissions/#apply`, the one Ph.D. apply address) in `src/lib/shared/site-constants.ts`; `src/lib/leads/lead-form.ts`, `src/components/LeadFormModal.tsx` |
 | Governing Body minutes (meetings, agenda items and resolutions copied from the signed minutes; shown on `/about#governing-body-minutes`); add each new meeting at the end | `src/data/governance-minutes.ts`, files in `public/assets/governance/` |
 | Programme fees (the only place a figure may be entered) | `src/data/programme-fees.ts` |
 | Health & Allied per-programme SEO profiles (h1, meta title, direct answer, keywords) | `src/lib/seo/health-allied-course-seo.ts` |

@@ -1,7 +1,8 @@
 // @ts-nocheck
 "use client";
 import Link from "next/link";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import {
   FaGraduationCap,
   FaFlask,
@@ -47,13 +48,17 @@ import {
   PHD_APPLICATIONS_END,
   PHD_APPLICATIONS_OPEN,
   PHD_APPLICATIONS_START,
-  PHD_APPLY_URL,
+  PHD_LEAD_FORM_KEY,
+  PHD_APPLY_HASH,
   PHD_ENTRANCE_TEST_DATE,
   PHD_NOTIFICATION_DATE,
   PHD_NOTIFICATION_HREF,
   PHD_SESSION_LABEL,
 } from "@/lib/shared/site-constants";
 import { PHD_JULY_NOTICE, PHD_NOTICE } from "@/data/phd-notice";
+
+// The Apply pop-up is built in ONE Desk; its code is only fetched when someone opens it.
+const LeadFormModal = dynamic(() => import("@/components/LeadFormModal"), { ssr: false });
 import TrustBand from "../components/TrustBand";
 import { FaqSection, LinkGridSection } from "@/components/seo/PageSections";
 import { PHD_FAQS } from "@/lib/seo/static-page-faqs";
@@ -61,10 +66,29 @@ import { LOCATION_LINKS, RESEARCH_LINKS, TRUST_LINKS } from "@/lib/seo/info-page
 import { SHOW_PUBLIC_SEO_SECTIONS } from "@/lib/seo/visibility";
 
 const PhdAdmission = () => {
+  const [applyOpen, setApplyOpen] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  // /phd-admissions/#apply opens the form: the one Ph.D. apply address (navbar, sticky bar, notices, campaigns).
+  useEffect(() => {
+    if (!PHD_APPLICATIONS_OPEN) return;
+    const sync = () => {
+      if (window.location.hash === PHD_APPLY_HASH) setApplyOpen(true);
+    };
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+
+  const closeApply = () => {
+    setApplyOpen(false);
+    if (window.location.hash === PHD_APPLY_HASH) {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+  };
 
   const stats = [
     { value: "120-Acre", label: "Purpose-Built Campus" },
@@ -220,14 +244,14 @@ const PhdAdmission = () => {
 
                 <div className="mt-8 grid gap-3">
                   {PHD_APPLICATIONS_OPEN && (
-                    <a
-                      href={PHD_APPLY_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <button
+                      type="button"
+                      onClick={() => setApplyOpen(true)}
+                      aria-haspopup="dialog"
                       className="flex min-h-12 items-center justify-center gap-3 bg-[#019e6e] px-5 text-[10px] font-black uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#0d315c]"
                     >
                       Apply Online <FaPaperPlane />
-                    </a>
+                    </button>
                   )}
                   <a
                     href={PHD_NOTIFICATION_HREF}
@@ -706,9 +730,9 @@ const PhdAdmission = () => {
 
              <div className="mt-32 text-center">
                 {PHD_APPLICATIONS_OPEN ? (
-                   <a href={PHD_APPLY_URL} target="_blank" rel="noopener noreferrer" className="inline-block px-14 py-7 bg-[#ffaf3a] text-[#0d315c] font-black text-xl uppercase tracking-widest cut-corner-badge shadow-2xl hover:bg-white transition-all transform hover:-translate-y-1">
+                   <button type="button" onClick={() => setApplyOpen(true)} aria-haspopup="dialog" className="inline-block px-14 py-7 bg-[#ffaf3a] text-[#0d315c] font-black text-xl uppercase tracking-widest cut-corner-badge shadow-2xl hover:bg-white transition-all transform hover:-translate-y-1">
                       Apply for Ph.D. {PHD_SESSION_LABEL}
-                   </a>
+                   </button>
                 ) : (
                    <Link href="/contact" className="inline-block px-14 py-7 bg-[#ffaf3a] text-[#0d315c] font-black text-xl uppercase tracking-widest cut-corner-badge shadow-2xl hover:bg-white transition-all transform hover:-translate-y-1">
                       Register Interest for Next Ph.D. Cycle
@@ -776,6 +800,21 @@ const PhdAdmission = () => {
              </div>
           </div>
        </section>
+
+      {PHD_APPLICATIONS_OPEN && (
+        <LeadFormModal
+          open={applyOpen}
+          onClose={closeApply}
+          formKey={PHD_LEAD_FORM_KEY}
+          heading={`Ph.D. Admissions · ${PHD_SESSION_LABEL}`}
+          facts={[
+            { label: "Last date to apply", value: PHD_APPLICATIONS_END },
+            { label: "Entrance test", value: PHD_ENTRANCE_TEST_DATE },
+            { label: "Application fee", value: PHD_NOTICE.fees.applicationFee },
+          ]}
+          contact={{ ...PHD_NOTICE.enquiries }}
+        />
+      )}
     </div>
   );
 };

@@ -4,6 +4,34 @@ Dated record of every implementation batch, newest first. The rules live in `PRO
 history. Each entry: what changed, why, what was verified, what was deliberately left. Entries before
 17 September 2026 are the phase log carried over verbatim from the former `REMEDIATION_SUMMARY.md`.
 
+## 2026-12-22 — Ph.D. Apply opens a pop-up form built in ONE Desk (branch `feat/desk-lead-forms`)
+
+- Both Ph.D. Apply buttons open a pop-up instead of apply.smru.edu.in (the owner, 22 December 2026). The form, its
+  choices, consent line, open/closed state and thank-you message come from ONE Desk (desk.smru.edu.in); leads go to the
+  Desk's Leads module, to the counsellors of that session. Contract: `docs/integrations/desk-lead-forms.md` (v1).
+- `src/lib/leads/lead-form.ts`: reads the Desk's form defensively (unknown field types, choice fields without choices
+  and repeated ids are dropped), checks answers as the Desk does (Indian mobile, email, 0–100 %, listed options,
+  consent), sends only the form's fields, and reads every Desk answer (201, 422 invalid / form changed, 409 closed,
+  429, failure). `src/components/LeadFormModal.tsx`: loading, form, errors by field, the Desk's thank-you with the
+  reference, closed and unreachable states with the research office's phone and email; focus kept inside, Escape
+  closes, focus returns; a bottom sheet on phones; loaded only when Apply is pressed.
+- `DESK_PUBLIC_API` (`https://desk.smru.edu.in/api/v2`; override with `NEXT_PUBLIC_DESK_PUBLIC_API` for staging) and `PHD_LEAD_FORM_KEY`
+  (`phd-winter-2026-27`) in `site-constants.ts`. The Ph.D. form of 22 December 2026 is section 5 of the contract,
+  to be loaded into the Desk ("Law" listed once; "PH" shown as "PwD (PH)").
+- Tests: `lead-form.test.mjs` (5); `phd-status` now expects Apply to open the form. Checked end to end in Chrome
+  against a stand-in Desk built to the contract: form loads (7 fields + consent), blank submit flags 8, a lead arrives
+  with clean answers, consent and source, thank-you and reference shown, Escape and focus, a form changed mid-fill
+  reloads keeping answers, closed and unreachable Desk show the contact, phone layout.
+- One Ph.D. apply address: `PHD_APPLY_URL` is now `/phd-admissions/#apply` (was apply.smru.edu.in/Smru/phd/). That
+  link, the hero and bottom Apply buttons, the green ribbon's Apply, the navbar and phone-menu Apply on Ph.D. pages
+  (`resolveApplyLink`) and the sticky side and bottom Apply (`AppShell`, same tab) all open the same pop-up; closing
+  it drops `#apply` from the address. Other pages keep apply.smru.edu.in. Checked in Chrome: direct link, ribbon,
+  sticky on desktop and phone (twice), admissions page unchanged.
+- The Desk side is built (desk repo, Leads → Sessions; contract `docs/LEAD-FORMS.md` there). Checked end to end against
+  the real Desk API on a test database. Not merged to `main` until the Desk serves
+  `/api/v2/lead-forms/phd-winter-2026-27` live; until then Apply would show
+  "could not be loaded" with the phone and email.
+
 ## 2026-12-17 — Navbar: UGC Proforma 2026–27 button (branch `site/2026-27`)
 
 - Desktop navbar: an amber outlined "UGC Proforma 2026–27" button after Campus 360; phone menu: "UGC Proforma 2026–27"

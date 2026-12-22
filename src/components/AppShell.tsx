@@ -23,6 +23,7 @@ import {
   STICKY_CTA_HIDDEN_ROUTES,
   SITE_CONTACT,
   SITE_CTA_LINKS,
+  resolveApplyLink,
 } from "@/lib/shared/site-constants";
 import MobileMenu from "./MobileMenu";
 
@@ -62,6 +63,9 @@ function AppShellContent({
   const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
   const normalizedPathname = pathname?.replace(/\/+$/, "") || "/";
+  // On Ph.D. pages the sticky Apply opens the Desk-built Ph.D. form; elsewhere the admissions portal in a new tab.
+  const stickyApplyHref = resolveApplyLink({ pathname: normalizedPathname });
+  const stickyApplyNewTab = !stickyApplyHref.startsWith("/");
   const isDeveloperPage = normalizedPathname.startsWith("/developer");
   const isPartnerPage = (() => {
     const segments = normalizedPathname.split("/").filter(Boolean);
@@ -285,9 +289,9 @@ function AppShellContent({
                 </a>
 
                  <a
-                  href={SITE_CTA_LINKS.apply}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={stickyApplyHref}
+                  target={stickyApplyNewTab ? "_blank" : undefined}
+                  rel={stickyApplyNewTab ? "noopener noreferrer" : undefined}
                   className="relative flex flex-col items-center justify-center w-[52px] py-2.5 cut-corner-badge border border-black/5 transition-all duration-300 hover:w-[68px] hover:translate-x-[-5px] active:scale-95 group/btn shadow-[0_4px_15px_rgba(0,0,0,0.08)] bg-gradient-to-br from-[#dbeafe] to-[#bfdbfe]"
                 >
                   <FaPaperPlane className="text-[14px] text-[#1e3a8a] drop-shadow-sm group-hover/btn:scale-110 transition-transform" />
@@ -337,9 +341,9 @@ function AppShellContent({
               </a>
 
               <a
-                href={SITE_CTA_LINKS.apply}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={stickyApplyHref}
+                target={stickyApplyNewTab ? "_blank" : undefined}
+                rel={stickyApplyNewTab ? "noopener noreferrer" : undefined}
                 className="min-w-0 flex flex-col items-center justify-center cut-corner-badge bg-gradient-to-br from-[#eff6ff] to-[#dbeafe] py-1.5 sm:py-2 transition-all active:scale-90"
             >
                 <FaPaperPlane className="text-[13px] text-[#1e3a8a]" />
