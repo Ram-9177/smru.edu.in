@@ -7,7 +7,8 @@ history. Each entry: what changed, why, what was verified, what was deliberately
 ## 2026-12-25 — Pop-up scrolls; departments locked too (branch `fix/popup-and-school-lock`)
 
 - On phones and laptops with a short screen the pop-up cut the form off: it did not scroll, the page behind it did, and the
-  send button could not be reached. Now only the form scrolls, under a fixed heading, and the page behind stays still.
+  send button could not be reached. Now only the questions scroll; the heading and the send button are always in view, and
+  the page behind stays still.
 - Asked for by the owner: departments are locked with the courses (school pages, department pages, `/departments/`, search),
   and only a sent form opens them. When no form is open in the Desk they now stay locked; before, they opened.
 - Includes #25: in a Desk form a list can follow an earlier answer, so the Ph.D. form can show only the programmes of the

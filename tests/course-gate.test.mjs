@@ -166,3 +166,11 @@ test("departments are locked with the courses", () => {
   assert.match(read("src/views/School.tsx"), /<CourseLock\b[^>]*>[\s\S]*id="programs"[\s\S]*id="departments"[\s\S]*<\/CourseLock>/);
   assert.match(read("src/components/search/SiteSearchClient.tsx"), /new Set\(\["Department", "Programme", "Law Programme"\]\)/);
 });
+
+test("the pop-up's send button is always in view: it stays under the questions, which scroll by themselves", () => {
+  const modal = read("src/components/LeadFormModal.tsx");
+  const scrollArea = modal.slice(modal.indexOf("lead-form-scroll"), modal.indexOf("<footer"));
+  assert.match(scrollArea, /<form id=\{formId\}/);
+  assert.doesNotMatch(scrollArea, /type="submit"/);
+  assert.match(modal, /<footer[^>]*shrink-0[\s\S]*type="submit" form=\{formId\}[\s\S]*<\/footer>/);
+});

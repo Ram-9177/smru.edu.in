@@ -141,6 +141,7 @@ export default function LeadFormModal({ open, onClose, formKey, heading, facts =
   const dialogRef = useRef<HTMLDivElement>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
   const titleId = useId();
+  const formId = useId();
 
   const load = useCallback(async (fresh = false) => {
     setPhase({ name: "loading" });
@@ -293,7 +294,7 @@ export default function LeadFormModal({ open, onClose, formKey, heading, facts =
           </div>
         </aside>
 
-        {/* The heading stays; only the form below it scrolls, so the send button can always be reached. */}
+        {/* Three parts: the heading and the send button stay in place; only the questions between them scroll. */}
         <div className="flex min-w-0 flex-1 flex-col">
           <header className="flex shrink-0 items-start justify-between gap-4 border-b border-[#eef4fb] px-6 py-5 sm:px-8">
             <div>
@@ -307,7 +308,7 @@ export default function LeadFormModal({ open, onClose, formKey, heading, facts =
             </button>
           </header>
 
-          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 py-6 sm:px-8">
+          <div className="lead-form-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 py-6 sm:px-8">
             {phase.name === "loading" && (
               <div aria-busy="true" aria-live="polite" className="space-y-5">
                 <span className="sr-only">Loading the form</span>
@@ -339,9 +340,8 @@ export default function LeadFormModal({ open, onClose, formKey, heading, facts =
             )}
 
             {(phase.name === "form" || phase.name === "sending") && form && (
-              <form onSubmit={submit} noValidate>
+              <form id={formId} onSubmit={submit} noValidate>
                 {form.intro && <p className="mb-6 text-sm font-medium leading-relaxed text-slate-600">{form.intro}</p>}
-                {notice && <p role="alert" className="mb-5 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-bold text-amber-900">{notice}</p>}
                 <fieldset disabled={sending} className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   {form.fields.map((field) => (
                     <Field
@@ -368,12 +368,6 @@ export default function LeadFormModal({ open, onClose, formKey, heading, facts =
                     </div>
                   )}
                 </fieldset>
-                <div className="mt-7 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="text-xs font-medium text-slate-500">Fields marked <span className="text-[#c2410c]">*</span> are required.</p>
-                  <button type="submit" disabled={sending} className="inline-flex items-center justify-center gap-3 rounded-lg bg-[#019e6e] px-8 py-4 text-sm font-black uppercase tracking-[0.14em] text-white shadow-lg shadow-[#019e6e]/25 transition-colors hover:bg-[#0d315c] disabled:cursor-wait disabled:opacity-70">
-                    {sending ? "Sending…" : form.submitLabel} {!sending && <FaPaperPlane aria-hidden="true" />}
-                  </button>
-                </div>
               </form>
             )}
 
@@ -395,6 +389,19 @@ export default function LeadFormModal({ open, onClose, formKey, heading, facts =
               </div>
             )}
           </div>
+
+          {(phase.name === "form" || phase.name === "sending") && form && (
+            <footer className="shrink-0 border-t border-[#dbe7f5] bg-white px-6 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 shadow-[0_-8px_24px_-16px_rgba(13,49,92,0.35)] sm:px-8">
+              {notice && <p role="alert" className="mb-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-bold text-amber-900">{notice}</p>}
+              <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-center text-xs font-medium text-slate-500 sm:text-left">Fields marked <span className="text-[#c2410c]">*</span> are required.</p>
+                {/* The button is outside the <form>, so `form` tells it which form to send. */}
+                <button type="submit" form={formId} disabled={sending} className="inline-flex items-center justify-center gap-3 rounded-lg bg-[#019e6e] px-8 py-3.5 text-sm font-black uppercase tracking-[0.14em] text-white shadow-lg shadow-[#019e6e]/25 transition-colors hover:bg-[#0d315c] disabled:cursor-wait disabled:opacity-70">
+                  {sending ? "Sending…" : form.submitLabel} {!sending && <FaPaperPlane aria-hidden="true" />}
+                </button>
+              </div>
+            </footer>
+          )}
         </div>
       </div>
     </div>
