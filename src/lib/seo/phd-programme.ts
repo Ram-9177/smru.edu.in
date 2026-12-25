@@ -61,7 +61,7 @@ export const phdAdmissionRoute = (program: Programme) => {
 export const PHD_STUDY = "Coursework comes first, followed by doctoral research and a thesis. The minimum duration includes the coursework.";
 
 export const PHD_EXPERIENCE =
-  "Your research proposal shapes your work from the start: shortlisted candidates are interviewed on it and on their academic background.";
+  "Your research proposal is part of the selection: shortlisted candidates are interviewed on it and on their academic background.";
 
 const enquiries = `Ph.D. enquiries: ${PHD_NOTICE.enquiries.phone} or ${PHD_NOTICE.enquiries.email}.`;
 
