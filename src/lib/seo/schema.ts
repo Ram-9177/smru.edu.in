@@ -119,6 +119,13 @@ export const buildWebPageSchema = ({
   ...(keywords.length ? { keywords: keywords.join(", ") } : {}),
 });
 
+/** A page whose courses open after a short form. Search engines read the hidden part; this says so openly. */
+export const buildGatedPageSchema = (page: Parameters<typeof buildWebPageSchema>[0]) => ({
+  ...buildWebPageSchema(page),
+  isAccessibleForFree: false,
+  hasPart: { "@type": "WebPageElement", isAccessibleForFree: false, cssSelector: ".course-lock-content" },
+});
+
 const governanceBodyIds: Record<string, string> = {
   "Governing Council": "https://smru.edu.in/about/#governing-council",
   "Board of Management": "https://smru.edu.in/about/#board-of-management",

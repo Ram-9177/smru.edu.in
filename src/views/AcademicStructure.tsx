@@ -1,6 +1,7 @@
 "use client";
 import React, { useMemo, useState, useEffect } from "react";
 import Link from "next/link";
+import CourseLock from "@/components/CourseLock";
 import {
   FaSearch,
   FaFilter,
@@ -214,6 +215,7 @@ export default function AcademicStructure() {
           ------------------------------------------------------------------- */}
       <section id="catalogue" className="py-16 scroll-mt-40">
         <div className="container mx-auto px-6 max-w-7xl">
+          <CourseLock>
           <div className="flex flex-col md:flex-row gap-8 items-end justify-between mb-12">
             <div className="space-y-4 max-w-2xl">
               <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tighter">Program <span className="text-[#019e6e]">Catalogue</span></h2>
@@ -337,6 +339,7 @@ export default function AcademicStructure() {
               </div>
             </div>
           </div>
+          </CourseLock>
         </div>
       </section>
 

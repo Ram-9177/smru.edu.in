@@ -150,3 +150,7 @@ export const UGC_PROFORMA_PATH = "/mandatory-disclosure/ugc-proforma";
 export const DESK_PUBLIC_API = (process.env.NEXT_PUBLIC_DESK_PUBLIC_API || "https://desk.smru.edu.in/api/v2").replace(/\/+$/, "");
 /** The Desk form (a Leads session) that the Ph.D. page's Apply buttons open. Change it when a new session opens. */
 export const PHD_LEAD_FORM_KEY = "phd-winter-2026-27";
+/** Courses are shown after one short form. false shows every course to everyone, as before. */
+export const COURSE_GATE_ON = true;
+/** The Desk form (a Leads session) that opens the courses. Until it is open in the Desk, courses open without it. */
+export const COURSE_LEAD_FORM_KEY = "course-enquiry";

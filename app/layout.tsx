@@ -10,6 +10,8 @@ import { STATIC_PAGE_CONTENT } from "../src/data/developer/static-seed";
 import { absoluteUrl } from "../src/lib/metadata";
 import { UNIVERSITY_INFO } from "../src/lib/shared/university";
 import { SITE_IDENTITY } from "../src/lib/seo/site";
+import { COURSE_GATE_ON } from "../src/lib/shared/site-constants";
+import { COURSE_GATE_SCRIPT } from "../src/lib/leads/course-gate";
 
 import { buildUniversitySchema, buildWebSiteSchema } from "../src/lib/seo/schema";
 
@@ -139,6 +141,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head suppressHydrationWarning>
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://connect.facebook.net" />
+        {COURSE_GATE_ON && <script id="smru-course-gate" dangerouslySetInnerHTML={{ __html: COURSE_GATE_SCRIPT }} />}
         <script
           id="smru-extension-guard"
           suppressHydrationWarning

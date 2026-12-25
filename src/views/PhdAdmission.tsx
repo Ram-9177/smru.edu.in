@@ -59,6 +59,8 @@ import { PHD_JULY_NOTICE, PHD_NOTICE, PHD_PROGRAMME_COUNT, PHD_PROGRAMMES } from
 
 // The Apply pop-up is built in ONE Desk; its code is only fetched when someone opens it.
 const LeadFormModal = dynamic(() => import("@/components/LeadFormModal"), { ssr: false });
+import { openCourses } from "@/lib/leads/course-gate";
+import CourseLock from "@/components/CourseLock";
 import TrustBand from "../components/TrustBand";
 import { FaqSection, LinkGridSection } from "@/components/seo/PageSections";
 import { PHD_FAQS } from "@/lib/seo/static-page-faqs";
@@ -464,6 +466,7 @@ const PhdAdmission = () => {
                <div className="w-32 h-[3px] bg-[#ffaf3a] mx-auto mt-6" />
                <p className="text-white/40 text-[10px] font-black uppercase tracking-[0.5em] mt-8 italic">{PHD_PROGRAMME_COUNT} programmes on offer · {PHD_SESSION_LABEL}</p>
             </div>
+            <CourseLock title="See the Ph.D. programmes" className="mx-auto max-w-2xl">
             <div className="space-y-4">
                {PHD_PROGRAMMES.map((group) => (
                   <div key={group.school} className="group overflow-hidden cut-corner-panel border border-slate-200 hover:border-[#019e6e]/40 transition-all bg-white shadow-2xl">
@@ -480,6 +483,7 @@ const PhdAdmission = () => {
                   </div>
                ))}
             </div>
+            </CourseLock>
          </div>
       </section>
 
@@ -772,6 +776,7 @@ const PhdAdmission = () => {
         <LeadFormModal
           open={applyOpen}
           onClose={closeApply}
+          onSaved={openCourses}
           formKey={PHD_LEAD_FORM_KEY}
           heading={`Ph.D. Admissions · ${PHD_SESSION_LABEL}`}
           facts={[

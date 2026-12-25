@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo } from "react";
 import Link from "next/link";
+import CourseLock from "@/components/CourseLock";
 import { FaLayerGroup } from "@/components/icons";
 import { getAcademicSchools } from "@/lib/developer/academic-schools";
 import { useCmsState } from "@/lib/developer/useCmsState";
@@ -117,6 +118,7 @@ export default function SchoolsMegaMenu({
           <h2 className="text-[24px] font-black text-[#0d315c] tracking-tight leading-none">Programs by Level</h2>
         </div>
 
+        <CourseLock title="See the courses in this school">
         <div className="grid grid-cols-2 gap-x-8 gap-y-6">
           {["ug", "pg", "diploma", "phd"].map((cat) => {
             const titles = {
@@ -152,6 +154,7 @@ export default function SchoolsMegaMenu({
             );
           })}
         </div>
+        </CourseLock>
 
         <div className="mt-8 pt-5 border-t border-slate-200 flex justify-end">
           <Link prefetch={false} 

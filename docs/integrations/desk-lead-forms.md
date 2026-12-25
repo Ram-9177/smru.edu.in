@@ -94,3 +94,23 @@ on Ph.D. pages, and the sticky Apply all open the same form. No Ph.D. link goes 
 5. From then on change fields, choices, words, thank-you and open/closed only in the Desk; the website needs no change.
    To test the website against Desk staging, build it with `NEXT_PUBLIC_DESK_PUBLIC_API=https://<desk-staging>/api/v2`
    and add the staging site's address to the Desk's `LEAD_FORM_ORIGINS`.
+
+## 8. The course enquiry form (opens the courses)
+
+Schools list, school, department and course pages show a "View courses" card until the visitor sends one short form.
+Create a second session in Leads → Sessions with the public key `course-enquiry` (`COURSE_LEAD_FORM_KEY`) and open it.
+Suggested fields, all required:
+
+| id | Label | Type |
+|---|---|---|
+| `name` | Name | text |
+| `mobile` | Mobile number | tel |
+| `email` | Email ID | email |
+| `level` | Interested in | select: UG, PG, Diploma, Ph.D. |
+
+Consent on, thank-you title for example "Courses are open".
+
+- The site stores one word (`open`) in the browser and none of the answers (`src/lib/leads/course-gate.ts`).
+- If the form is missing, closed or the Desk is unreachable, courses open for that visit. Nobody is locked out, and
+  no enquiry is collected, so check the form after any Desk change.
+- The courses are in the page's HTML. This collects enquiries; it does not protect secret information.

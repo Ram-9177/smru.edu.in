@@ -24,6 +24,7 @@ import {
   FaUsers,
   FaWhatsapp,
 } from "@/components/icons";
+import CourseLock from "@/components/CourseLock";
 import MerittoWidget from "@/components/MerittoWidget";
 import { ADMISSIONS_SESSION_LABEL } from "@/lib/shared/site-constants";
 
@@ -279,7 +280,7 @@ export default function NursingLanding() {
 
         <section className="pattern-dark bg-[#071a32] px-4 py-20 text-white sm:px-6 lg:py-28">
           <div className="relative mx-auto max-w-7xl">
-            <SectionHeading dark centered description="The credential is Indian. The standard is global. St. Mary’s B.Sc Nursing is structured against NCLEX-RN—the benchmark for registered nurse practice worldwide.">
+            <SectionHeading dark centered description="The credential is Indian. The standard is global. St. Mary’s nursing programme is structured against NCLEX-RN—the benchmark for registered nurse practice worldwide.">
               An Indian Degree. <span className="text-[#ffaf3a]">Built to International Standards.</span>
             </SectionHeading>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-5">
@@ -432,6 +433,7 @@ export default function NursingLanding() {
             <div>
               <SectionHeading dark>Admissions {ADMISSIONS_SESSION_LABEL}</SectionHeading>
               <div className="space-y-6">
+                <CourseLock title="See the nursing course">
                 <div className="rounded-lg border border-white/20 bg-white/10 p-6">
                   <h3 className="mb-3 text-xl font-bold text-[#ffaf3a]">B.Sc Nursing Overview</h3>
                   <ul className="space-y-3 text-white/90">
@@ -441,6 +443,7 @@ export default function NursingLanding() {
                     <li><strong>Medium:</strong> English</li>
                   </ul>
                 </div>
+                </CourseLock>
                 <div className="rounded-lg border border-[#ffaf3a]/30 bg-[#ffaf3a]/10 p-6">
                   <h3 className="mb-2 text-xl font-bold text-[#ffaf3a]">The Founding-Batch Advantage</h3>
                   <p className="text-sm leading-relaxed text-white/80">Students admitted in {ADMISSIONS_SESSION_LABEL} join a small founding cohort, with close attention, direct access to faculty, and a distinctive identity.</p>

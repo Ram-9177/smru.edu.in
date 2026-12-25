@@ -20,6 +20,7 @@ import {
   FaUsers,
 } from "@/components/icons";
 import Link from "next/link";
+import CourseLock from "@/components/CourseLock";
 import useOpenApply from "../hooks/useOpenApply";
 import UniversitySectionHeader from "../components/UniversitySectionHeader";
 import CtplFormWidget from "../components/CtplFormWidget";
@@ -190,7 +191,7 @@ const entranceTabs = {
   "3-Year LL.B. Programmes": ["CLAT UG", "AILET UG", "LSAT India", "LAW CET Telangana / Andhra Pradesh", "CUET Law Domain", "St. Mary's University-LAT"],
 };
 const admissionFlow = [
-  ["01", "Choose Programme", "Select integrated law or LL.B. pathways."],
+  ["01", "Choose Programme", "Select the law pathway that suits you."],
   ["02", "Entrance Test", "Submit valid national, state, or St. Mary's University-LAT score."],
   ["03", "Documents", "Upload academic records and required certificates."],
   ["04", "Admission Review", "Complete counselling, verification, and final confirmation."],
@@ -582,6 +583,7 @@ export default function SchoolOfLaw() {
             </p>
           </div>
 
+          <CourseLock title="See the law courses" className="mx-auto mt-14 max-w-2xl">
           <div className="mt-14 grid gap-6 sm:grid-cols-2 xl:grid-cols-4 items-stretch">
             {lawProgrammeCards.map((row) => {
               const isExpanded = expandedProg === row.programme;
@@ -652,6 +654,7 @@ export default function SchoolOfLaw() {
               );
             })}
           </div>
+          </CourseLock>
 
         </div>
       </section>
@@ -975,8 +978,10 @@ export default function SchoolOfLaw() {
               </article>
             ))}
           </div>
+          <div className="course-lock-content">
           <div className="mt-6 flex flex-wrap justify-center gap-2 sm:gap-3 sm:mt-8">{Object.keys(entranceTabs).map((tab) => <button key={tab} onClick={() => setEntranceTab(tab)} className={`cut-corner-badge px-3 py-2 text-xs font-black uppercase tracking-[0.12em] sm:px-4 sm:py-3 ${entranceTab === tab ? "bg-[#019e6e] text-white" : "border border-[#dbe8f8] bg-white text-[#0d315c]"}`}>{tab}</button>)}</div>
           <div className="cut-corner-panel mt-6 border border-[#dbe8f8] bg-white p-4 sm:p-6"><CheckList items={entranceTabs[entranceTab]} /></div>
+          </div>
           {/* Removed duplicate Eligibility Summary table as requested */}
           <div className="mt-8 grid gap-4 sm:gap-6 sm:mt-10 lg:grid-cols-2">
             <article>

@@ -1,0 +1,110 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import test from "node:test";
+import { runInNewContext } from "node:vm";
+import { loadTs } from "./helpers/load-ts.mjs";
+
+// Courses open after one short form (PROJECT.md §3). School names stay visible; nobody is locked out when the form
+// itself cannot be shown; and the browser keeps no personal data.
+const root = fileURLToPath(new URL("..", import.meta.url));
+const read = (file) => readFileSync(path.join(root, file), "utf8");
+
+const storage = (broken = false) => {
+  const items = new Map();
+  const guard = () => { if (broken) throw new Error("storage is blocked"); };
+  return {
+    items,
+    getItem: (key) => { guard(); return items.get(key) ?? null; },
+    setItem: (key, value) => { guard(); items.set(key, String(value)); },
+  };
+};
+
+function browser({ broken = false } = {}) {
+  const attributes = new Map();
+  const documentElement = {
+    getAttribute: (name) => attributes.get(name) ?? null,
+    setAttribute: (name, value) => void attributes.set(name, value),
+    removeAttribute: (name) => void attributes.delete(name),
+  };
+  return { document: { documentElement }, localStorage: storage(broken), sessionStorage: storage(broken) };
+}
+
+// A page load: the head script, then the site's own code, in the same browser.
+function visit(env) {
+  env.document.documentElement.removeAttribute("data-courses");
+  const gate = loadTs("src/lib/leads/course-gate.ts");
+  runInNewContext(gate.COURSE_GATE_SCRIPT, env);
+  Object.assign(globalThis, env);
+  return gate;
+}
+
+test("a first visit is locked, and one form opens the courses on every later visit", () => {
+  const env = browser();
+  const gate = visit(env);
+  assert.equal(gate.coursesOpen(), false);
+  let told = 0;
+  const stop = gate.onCoursesChange(() => told++);
+  gate.openCourses();
+  stop();
+  assert.equal(gate.coursesOpen(), true);
+  assert.equal(told, 1, "what is on screen is told to change at once");
+  assert.equal(visit(env).coursesOpen(), true);
+});
+
+test("the browser remembers only that the form was filled, no personal data", () => {
+  const env = browser();
+  visit(env).openCourses();
+  assert.deepEqual([...env.localStorage.items.values()], ["open"]);
+});
+
+test("when the form cannot be shown, courses open for this visit only", () => {
+  const env = browser();
+  visit(env).openCourses({ thisVisitOnly: true });
+  assert.equal(visit(env).coursesOpen(), true);
+  env.sessionStorage = storage();
+  assert.equal(visit(env).coursesOpen(), false, "the next visit asks again");
+});
+
+test("a browser that blocks storage can still open the courses", () => {
+  const gate = visit(browser({ broken: true }));
+  assert.equal(gate.coursesOpen(), false);
+  gate.openCourses();
+  assert.equal(gate.coursesOpen(), true);
+});
+
+test("without the script nothing is hidden: the lock is only ever added by it", () => {
+  const css = read("src/styles/globals.css");
+  assert.match(css, /html\[data-courses="locked"\] \.course-lock-content\s*{\s*display: none/);
+  assert.match(css, /html:not\(\[data-courses="locked"\]\) \.course-lock-card\s*{\s*display: none/);
+});
+
+test("every place that lists courses is behind the lock", () => {
+  for (const file of [
+    "src/components/SchoolsMegaMenu.tsx",
+    "src/views/Schools.tsx",
+    "src/views/School.tsx",
+    "src/views/Department.tsx",
+    "src/views/Programmes.tsx",
+    "src/views/AcademicStructure.tsx",
+    "src/views/SchoolOfLaw.tsx",
+    "src/views/NursingLandingClient.tsx",
+    "src/views/Explore.tsx",
+    "app/schools/[schoolSlug]/[deptSlug]/[programSlug]/page.tsx",
+  ]) assert.match(read(file), /<CourseLock\b/, file);
+  assert.match(read("src/components/search/SiteSearchClient.tsx"), /useCoursesOpen\(\)/);
+});
+
+test("the Ph.D. page's list is locked too, and its own form opens the courses", () => {
+  const phd = read("src/views/PhdAdmission.tsx");
+  assert.match(phd, /<CourseLock\b[^>]*>\s*<div[^>]*>\s*{PHD_PROGRAMMES\.map/);
+  assert.match(phd, /onSaved=\{openCourses\}/);
+});
+
+test("a course page tells search engines that part of it is behind a form", () => {
+  const { buildGatedPageSchema } = loadTs("src/lib/seo/schema.ts");
+  const schema = buildGatedPageSchema({ title: "BPT", description: "d", pathname: "/schools/a/b/bpt" });
+  assert.equal(schema.isAccessibleForFree, false);
+  assert.equal(schema.hasPart.cssSelector, ".course-lock-content");
+});

@@ -4,6 +4,20 @@ Dated record of every implementation batch, newest first. The rules live in `PRO
 history. Each entry: what changed, why, what was verified, what was deliberately left. Entries before
 17 September 2026 are the phase log carried over verbatim from the former `REMEDIATION_SUMMARY.md`.
 
+## 2026-12-25 — Courses open after one short form (branch `feat/course-gate`)
+
+- Asked for by the owner: school and department names stay visible; every list of courses, every course page and course
+  search results ask for one short form first. Sending it (or the Ph.D. form) opens all courses on that browser.
+- The form is a second ONE Desk session, key `course-enquiry`. If the Desk cannot show it, courses open for that visit.
+- The owner chose to lock every list, including the one on `/phd-admissions/`, with no open list on the disclosure page.
+  The UGC's public self-disclosure guidelines (June 2024, para 4) ask for access without login or registration;
+  reopening a plain list there is a small change if the Registrar asks for it.
+- Not locked: student guides and location pages (articles whose titles name a course) and partner and campaign landing
+  pages, which have their own forms.
+- Course pages keep their full text in the HTML and carry `isAccessibleForFree: false` for the locked part. Watch
+  Search Console after release: visitors from Google now meet the form first.
+- `COURSE_GATE_ON = false` in `site-constants.ts` turns the lock off everywhere.
+
 ## 2026-12-25 — Every Ph.D. Apply opens the Desk's form; Ph.D. number (branch `feat/phd-page-desk-form`)
 
 - The owner's Ph.D. enquiry number, 9010455591, replaces 9640554060 in `PHD_NOTICE.enquiries`: the pop-up, the Ph.D. page,

@@ -11,6 +11,7 @@ const EnquiryModal = dynamic(() => import("./ApplyModal"));
 const MerittoApplyModal = dynamic(() => import("./MerittoApplyModal"));
 import LandingIntro from "./LandingIntro";
 import ReactDomSafetyPatch from "./ReactDomSafetyPatch";
+import CourseFormHost from "./CourseFormHost";
 import { ApplyModalContext } from "../context/ApplyModalContext";
 import type { MerittoModalPayload } from "../context/ApplyModalContext";
 import { initPredictiveNavigation } from "@/lib/speed/predictive-preloader";
@@ -473,6 +474,7 @@ export default function AppShell({ children, footer }: { children: ReactNode; fo
         {children}
       </AppShellContent>
       <MerittoApplyModal open={showMerittoModal} onClose={closeMerittoModal} payload={merittoModalPayload} />
+      <CourseFormHost />
 
     </ApplyModalContext.Provider>
   );

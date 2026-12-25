@@ -27,6 +27,12 @@ type Props = {
   facts?: { label: string; value: string }[];
   /** Shown whenever the Desk cannot be reached or the form is closed, so a lead is never lost. */
   contact: Contact;
+  /** The Desk has saved the answers. */
+  onSaved?: () => void;
+  /** The form cannot be shown (Desk unreachable, or the session is closed). */
+  onUnavailable?: () => void;
+  /** The last button, after sending. */
+  doneLabel?: string;
 };
 
 type Phase =
@@ -120,7 +126,7 @@ function Field({ field, value, error, onChange, describedBy }: { field: LeadFiel
   );
 }
 
-export default function LeadFormModal({ open, onClose, formKey, heading, facts = [], contact }: Props) {
+export default function LeadFormModal({ open, onClose, formKey, heading, facts = [], contact, onSaved, onUnavailable, doneLabel = "Close" }: Props) {
   const [phase, setPhase] = useState<Phase>({ name: "loading" });
   const [form, setForm] = useState<LeadForm | null>(null);
   const [answers, setAnswers] = useState<LeadAnswers>({});
@@ -136,11 +142,15 @@ export default function LeadFormModal({ open, onClose, formKey, heading, facts =
     setPhase({ name: "loading" });
     const cached = fresh ? undefined : formCache.get(formKey);
     const loaded = cached ?? (await fetchLeadForm(DESK_PUBLIC_API, formKey));
-    if (!loaded) return setPhase({ name: "unavailable" });
+    if (!loaded) {
+      onUnavailable?.();
+      return setPhase({ name: "unavailable" });
+    }
     formCache.set(formKey, loaded);
     setForm(loaded);
+    if (loaded.status === "closed") onUnavailable?.();
     setPhase(loaded.status === "closed" ? { name: "closed", message: loaded.closedMessage } : { name: "form" });
-  }, [formKey]);
+  }, [formKey, onUnavailable]);
 
   // Open: remember where focus was, lock the page behind, load the form. Close: give everything back.
   useEffect(() => {
@@ -202,7 +212,10 @@ export default function LeadFormModal({ open, onClose, formKey, heading, facts =
     }
     setPhase({ name: "sending" });
     const result = await submitLead(DESK_PUBLIC_API, form, answers, { consent, honeypot, ...leadSource(window.location, document.referrer) });
-    if (result.kind === "saved") return setPhase({ name: "done", reference: result.reference, thankYou: result.thankYou });
+    if (result.kind === "saved") {
+      onSaved?.();
+      return setPhase({ name: "done", reference: result.reference, thankYou: result.thankYou });
+    }
     if (result.kind === "invalid") {
       setErrors(result.fieldErrors);
       setNotice(result.message || "Please check the highlighted answers.");
@@ -213,7 +226,10 @@ export default function LeadFormModal({ open, onClose, formKey, heading, facts =
       await load(true);
       return setNotice(result.message || "This form was just updated. Please check your answers and submit again.");
     }
-    if (result.kind === "closed") return setPhase({ name: "closed", message: result.message });
+    if (result.kind === "closed") {
+      onUnavailable?.();
+      return setPhase({ name: "closed", message: result.message });
+    }
     setNotice(
       result.kind === "rate_limited"
         ? result.message || "Too many attempts from this connection. Please try again later, or call us."
@@ -362,7 +378,7 @@ export default function LeadFormModal({ open, onClose, formKey, heading, facts =
                     <p key={i}>{lines.map((line, j) => <React.Fragment key={j}>{j > 0 && <br />}{line}</React.Fragment>)}</p>
                   ))}
                 </div>
-                <button type="button" data-autofocus onClick={onClose} className="mt-8 rounded-lg bg-[#0d315c] px-8 py-3 text-sm font-black uppercase tracking-[0.14em] text-white hover:bg-[#017a55]">Close</button>
+                <button type="button" data-autofocus onClick={onClose} className="mt-8 rounded-lg bg-[#0d315c] px-8 py-3 text-sm font-black uppercase tracking-[0.14em] text-white hover:bg-[#017a55]">{doneLabel}</button>
               </div>
             )}
           </div>
