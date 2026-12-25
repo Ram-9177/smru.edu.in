@@ -98,15 +98,15 @@ const Navbar = ({
           />
         </Link>
 
-        <ul className="hidden flex-wrap items-center justify-end gap-x-6 gap-y-1 overflow-visible font-outfit [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>li]:shrink-0 h-full lg:flex lg:flex-nowrap lg:gap-4 xl:gap-7 pr-4">
+        <ul className="hidden flex-wrap items-center justify-end gap-x-6 gap-y-1 overflow-visible font-outfit [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>li]:shrink-0 h-full lg:flex lg:flex-nowrap lg:gap-4 xl:gap-6 2xl:gap-7 lg:pl-4 xl:pr-4">
           <li onMouseEnter={() => setActiveMenu(null)}>
-            <Link prefetch={false} href="/" onClick={closeMenu} className="whitespace-nowrap text-[10px] lg:text-[12px] xl:text-[14px] font-black uppercase tracking-[0.08em] lg:tracking-[0.14em] xl:tracking-[0.2em] text-white/90 hover:text-[#ffaf3a] transition-all relative group py-2">
+            <Link prefetch={false} href="/" onClick={closeMenu} className="whitespace-nowrap text-[10px] lg:text-[12px] xl:text-[14px] font-black uppercase tracking-[0.08em] lg:tracking-[0.08em] xl:tracking-[0.2em] text-white/90 hover:text-[#ffaf3a] transition-all relative group py-2">
               Home
               <span className="absolute bottom-0 left-0 w-0 h-1 bg-[#ffaf3a] transition-all duration-200 group-hover:w-full" />
             </Link>
           </li>
           <li onMouseEnter={() => setActiveMenu(null)}>
-            <Link prefetch={false} href={authority.about} onClick={closeMenu} className="whitespace-nowrap text-[10px] lg:text-[12px] xl:text-[14px] font-black uppercase tracking-[0.08em] lg:tracking-[0.14em] xl:tracking-[0.2em] text-white/90 hover:text-[#ffaf3a] transition-all relative group py-2">
+            <Link prefetch={false} href={authority.about} onClick={closeMenu} className="whitespace-nowrap text-[10px] lg:text-[12px] xl:text-[14px] font-black uppercase tracking-[0.08em] lg:tracking-[0.08em] xl:tracking-[0.2em] text-white/90 hover:text-[#ffaf3a] transition-all relative group py-2">
               About
               <span className="absolute bottom-0 left-0 w-0 h-1 bg-[#ffaf3a] transition-all duration-200 group-hover:w-full" />
             </Link>
@@ -120,7 +120,7 @@ const Navbar = ({
               href={authority.schools}
               onClick={closeMenu}
               aria-label="Academic Schools Mega Menu"
-              className={`whitespace-nowrap text-[10px] lg:text-[12px] xl:text-[14px] font-black uppercase tracking-[0.08em] lg:tracking-[0.14em] xl:tracking-[0.2em] cursor-pointer transition-all flex items-center gap-1.5 py-2 md:gap-2 md:py-4 ${isSchoolsOpen ? "text-[#ffaf3a]" : "text-white/90 hover:text-[#ffaf3a]"}`}
+              className={`whitespace-nowrap text-[10px] lg:text-[12px] xl:text-[14px] font-black uppercase tracking-[0.08em] lg:tracking-[0.08em] xl:tracking-[0.2em] cursor-pointer transition-all flex items-center gap-1.5 py-2 md:gap-2 md:py-4 ${isSchoolsOpen ? "text-[#ffaf3a]" : "text-white/90 hover:text-[#ffaf3a]"}`}
             >
               Schools
               <span className={`text-[10px] transition-transform duration-300 ${isSchoolsOpen ? "rotate-180" : ""}`}>▼</span>
@@ -146,7 +146,7 @@ const Navbar = ({
               href={authority.admissions}
               onClick={closeMenu}
               aria-label="Official University Admissions Mega Menu"
-              className={`whitespace-nowrap text-[10px] lg:text-[12px] xl:text-[14px] font-black uppercase tracking-[0.08em] lg:tracking-[0.14em] xl:tracking-[0.2em] cursor-pointer transition-all flex items-center gap-1.5 py-2 md:gap-2 md:py-4 ${isAdmissionsOpen ? "text-[#ffaf3a]" : "text-white/90 hover:text-[#ffaf3a]"}`}
+              className={`whitespace-nowrap text-[10px] lg:text-[12px] xl:text-[14px] font-black uppercase tracking-[0.08em] lg:tracking-[0.08em] xl:tracking-[0.2em] cursor-pointer transition-all flex items-center gap-1.5 py-2 md:gap-2 md:py-4 ${isAdmissionsOpen ? "text-[#ffaf3a]" : "text-white/90 hover:text-[#ffaf3a]"}`}
             >
               Admissions
               <span className={`text-[10px] transition-transform duration-300 ${isAdmissionsOpen ? "rotate-180" : ""}`}>▼</span>
@@ -154,10 +154,10 @@ const Navbar = ({
 
             {isAdmissionsOpen && (
               <div 
-                className="fixed top-[104px] lg:top-[116px] left-1/2 -translate-x-1/2 w-[95vw] max-w-[1000px] bg-white shadow-[0_20px_50px_rgba(0,0,0,0.3)] border border-slate-200 cut-corner-panel overflow-hidden flex animate-in fade-in slide-in-from-top-2 duration-200"
+                className="fixed top-[104px] lg:top-[116px] left-1/2 -translate-x-1/2 w-[95vw] max-w-[1000px] max-h-[calc(100dvh-132px)] bg-white shadow-[0_20px_50px_rgba(0,0,0,0.3)] border border-slate-200 cut-corner-panel overflow-hidden flex animate-in fade-in slide-in-from-top-2 duration-200"
                 onMouseLeave={() => setActiveMenu(null)}
               >
-                <div className="w-[280px] shrink-0 bg-slate-50 border-r border-slate-100 p-8 flex flex-col">
+                <div className="w-[280px] shrink-0 overflow-y-auto bg-slate-50 border-r border-slate-100 p-6 xl:p-8 flex flex-col">
                   <h3 className="text-[10px] font-black uppercase tracking-[0.3em] mb-8 text-slate-400 border-b border-slate-100 pb-2">Enrollment Hub</h3>
                   <div className="space-y-4">
                     <a 
@@ -183,7 +183,7 @@ const Navbar = ({
                   </div>
                 </div>
 
-                <div className="flex-grow p-8 bg-white grid grid-cols-2 gap-10">
+                <div className="flex-grow overflow-y-auto p-6 xl:p-8 bg-white grid grid-cols-2 gap-10">
                   <div>
                     <h4 className="text-[12px] font-black text-[#019e6e] uppercase tracking-[0.2em] mb-6">Degree Programs</h4>
                     <ul className="space-y-5">
@@ -235,26 +235,26 @@ const Navbar = ({
           </li>
 
           <li onMouseEnter={() => setActiveMenu(null)}>
-            <Link prefetch={false} href="/careers" onClick={closeMenu} className="whitespace-nowrap text-[10px] lg:text-[12px] xl:text-[14px] font-black uppercase tracking-[0.08em] lg:tracking-[0.14em] xl:tracking-[0.2em] text-white/90 hover:text-[#ffaf3a] transition-all relative group py-2">
+            <Link prefetch={false} href="/careers" onClick={closeMenu} className="whitespace-nowrap text-[10px] lg:text-[12px] xl:text-[14px] font-black uppercase tracking-[0.08em] lg:tracking-[0.08em] xl:tracking-[0.2em] text-white/90 hover:text-[#ffaf3a] transition-all relative group py-2">
               Careers
               <span className="absolute bottom-0 left-0 w-0 h-1 bg-[#ffaf3a] transition-all duration-200 group-hover:w-full" />
             </Link>
           </li>
           <li onMouseEnter={() => setActiveMenu(null)}>
-            <Link prefetch={false} href="/search" onClick={closeMenu} className="whitespace-nowrap text-[10px] lg:text-[12px] xl:text-[14px] font-black uppercase tracking-[0.08em] lg:tracking-[0.14em] xl:tracking-[0.2em] text-white/90 hover:text-[#ffaf3a] transition-all relative group py-2">
+            <Link prefetch={false} href="/search" onClick={closeMenu} className="whitespace-nowrap text-[10px] lg:text-[12px] xl:text-[14px] font-black uppercase tracking-[0.08em] lg:tracking-[0.08em] xl:tracking-[0.2em] text-white/90 hover:text-[#ffaf3a] transition-all relative group py-2">
               Search
               <span className="absolute bottom-0 left-0 w-0 h-1 bg-[#ffaf3a] transition-all duration-200 group-hover:w-full" />
             </Link>
           </li>
           <li onMouseEnter={() => setActiveMenu(null)}>
-            <Link prefetch={false} href={authority.contact} onClick={closeMenu} className="whitespace-nowrap text-[10px] lg:text-[12px] xl:text-[14px] font-black uppercase tracking-[0.08em] lg:tracking-[0.14em] xl:tracking-[0.2em] text-white/90 hover:text-[#ffaf3a] transition-all relative group py-2">
+            <Link prefetch={false} href={authority.contact} onClick={closeMenu} className="whitespace-nowrap text-[10px] lg:text-[12px] xl:text-[14px] font-black uppercase tracking-[0.08em] lg:tracking-[0.08em] xl:tracking-[0.2em] text-white/90 hover:text-[#ffaf3a] transition-all relative group py-2">
               Contact
               <span className="absolute bottom-0 left-0 w-0 h-1 bg-[#ffaf3a] transition-all duration-200 group-hover:w-full" />
             </Link>
           </li>
 
           <li onMouseEnter={() => setActiveMenu(null)}>
-            <Link prefetch={false} href={authority.campus360} onClick={closeMenu} className="whitespace-nowrap text-[10px] lg:text-[12px] xl:text-[14px] font-black uppercase tracking-[0.08em] lg:tracking-[0.14em] xl:tracking-[0.2em] text-white/90 hover:text-[#ffaf3a] transition-all relative group py-2">
+            <Link prefetch={false} href={authority.campus360} onClick={closeMenu} className="whitespace-nowrap text-[10px] lg:text-[12px] xl:text-[14px] font-black uppercase tracking-[0.08em] lg:tracking-[0.08em] xl:tracking-[0.2em] text-white/90 hover:text-[#ffaf3a] transition-all relative group py-2">
               Campus 360
               <span className="absolute bottom-0 left-0 w-0 h-1 bg-[#ffaf3a] transition-all duration-200 group-hover:w-full" />
             </Link>

@@ -62,7 +62,7 @@ function LeadershipBoards({ groups }: { groups?: Record<string, any[]> }) {
       <div className="absolute inset-0 z-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]" />
       
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="relative mb-6 overflow-hidden px-2 pt-2 text-center md:mb-12 md:px-4 md:pt-4">
+        <div className="relative mb-6 overflow-hidden px-2 pt-2 text-center md:mb-12 md:px-4 md:pt-6">
           <h3 className="pointer-events-none mx-auto w-full text-center text-[clamp(2.2rem,8.5vw,7rem)] font-black uppercase leading-[0.82] tracking-[-0.05em] text-[#25b895]/30 sm:whitespace-nowrap">
             GOVERNING BODIES
           </h3>

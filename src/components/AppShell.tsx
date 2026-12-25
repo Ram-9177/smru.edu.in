@@ -101,9 +101,7 @@ function AppShellContent({
     ];
     return partnerBases.includes(segments[0]);
   })();
-  const [scrollDir, setScrollDir] = useState("up");
-  const [lastScrollY, setLastScrollY] = useState(0);
-  const [isTop, setIsTop] = useState(true);
+  const [isCompact, setIsCompact] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const isNavLoading = false;
   const isLandingPage = normalizedPathname.startsWith("/landing/");
@@ -127,26 +125,22 @@ function AppShellContent({
     return () => { document.body.style.overflow = ""; };
   }, [isMenuOpen]);
 
+  // Reading down hides the ticker; scrolling up brings it back.
   useEffect(() => {
+    let last = window.scrollY;
     const handleScroll = () => {
-      // Don't hide header if mobile menu is open (body scroll is locked)
-      if (document.body.style.overflow === 'hidden') return;
-
-      const currentScrollY = window.scrollY;
-      
-      // Determine scroll direction
-      if (currentScrollY > lastScrollY && currentScrollY > 100) {
-        setScrollDir("down");
-      } else {
-        setScrollDir("up");
-      }
-      
-      setLastScrollY(currentScrollY);
-      setIsTop(currentScrollY < 40);
+      // The page is locked while the phone menu or a pop-up is open.
+      if (document.body.style.overflow === "hidden") return;
+      const end = document.documentElement.scrollHeight - window.innerHeight;
+      const now = Math.min(Math.max(window.scrollY, 0), end); // iPhones bounce past both ends of the page
+      // A few pixels are a trembling finger, not a change of direction.
+      if (now > 100 && Math.abs(now - last) < 8) return;
+      setIsCompact(now > last && now > 100);
+      last = now;
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [lastScrollY]);
+  }, []);
 
   const shouldHideLayoutChrome =
     isDeveloperPage ||
@@ -154,6 +148,11 @@ function AppShellContent({
     normalizedPathname === "/campus-360" ||
     normalizedPathname === "/nursing-sciences" ||
     PARTNER_HIDDEN_STICKY_ROUTES.some((route) => normalizedPathname === route || normalizedPathname.startsWith(`${route}/`));
+
+  // Tells globals.css how tall the header is now, for the bars that stick under it.
+  useEffect(() => {
+    document.documentElement.dataset.siteHeader = shouldHideLayoutChrome ? "none" : isCompact ? "bar" : "full";
+  }, [shouldHideLayoutChrome, isCompact]);
 
   const isStickyHiddenRoute =
     STICKY_CTA_HIDDEN_ROUTES.some((route) => normalizedPathname === route || normalizedPathname.startsWith(`${route}/`));
@@ -189,12 +188,12 @@ function AppShellContent({
 
       {!isDeveloperPage && !shouldHideLayoutChrome && (
         <div 
-          className={`fixed top-0 left-0 right-0 z-[2200] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-            scrollDir === "down" && !isTop ? "-translate-y-full" : "translate-y-0"
+          className={`site-header fixed top-0 left-0 right-0 z-[2200] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            isCompact ? "-translate-y-full" : "translate-y-0"
           }`}
         >
           <section className="h-10 bg-[#082244] border-b border-white/10">
-            <div className="max-w-[1440px] mx-auto h-full px-3 sm:px-4 flex items-center gap-1.5 sm:gap-3">
+            <div className="h-full px-3 sm:px-4 flex items-center gap-1.5 sm:gap-3">
               <span className="shrink-0 hidden md:inline-flex items-center cut-corner-badge bg-[#ffaf3a] px-2.5 py-1 text-[9px] font-black uppercase tracking-[0.12em] text-[#0d315c]">
                 Flash
               </span>
@@ -268,7 +267,7 @@ function AppShellContent({
         className={`flex-1 outline-none ${
           isDeveloperPage
             ? ""
-            : `${shouldHideLayoutChrome ? "" : "pt-[104px] lg:pt-[116px]"}`
+            : `${shouldHideLayoutChrome ? "" : "pt-[var(--site-header-full)]"}`
         }`}
       >
         {children}
@@ -332,7 +331,7 @@ function AppShellContent({
 
           <div className="lg:hidden fixed left-2 right-2 sm:left-3 sm:right-3 z-[1200] pointer-events-none pb-[env(safe-area-inset-bottom)] bottom-2">
             <div 
-              className={`grid ${showPortalForms ? "grid-cols-5" : "grid-cols-3"} gap-1 overflow-hidden cut-corner-panel border border-white/40 bg-white/88 p-1 shadow-[0_12px_28px_rgba(0,0,0,0.14)] backdrop-blur-xl pointer-events-auto`}
+              className={`site-actions grid ${showPortalForms ? "grid-cols-5" : "grid-cols-3"} gap-1 overflow-hidden cut-corner-panel border border-white/40 bg-white/88 p-1 shadow-[0_12px_28px_rgba(0,0,0,0.14)] backdrop-blur-xl pointer-events-auto`}
             >
               <a
                 href={SITE_CTA_LINKS.whatsapp}
@@ -341,7 +340,7 @@ function AppShellContent({
                 className="min-w-0 flex flex-col items-center justify-center cut-corner-badge bg-gradient-to-br from-[#dcfce7] to-[#bbf7d0] py-1.5 sm:py-2 transition-all active:scale-90"
               >
                 <FaWhatsapp className="text-sm text-[#166534]" />
-                <span className="mt-1 max-w-full truncate text-center text-[clamp(6px,1.55vw,7px)] font-black uppercase tracking-tight leading-none text-[#166534]">WhatsApp</span>
+                <span className="mt-1 max-w-full truncate text-center text-[clamp(8px,2.5vw,10px)] font-black uppercase tracking-tighter sm:tracking-tight leading-none text-[#166534]">WhatsApp</span>
               </a>
 
               <a
@@ -349,7 +348,7 @@ function AppShellContent({
                 className="min-w-0 flex flex-col items-center justify-center cut-corner-badge bg-gradient-to-br from-[#fefce8] to-[#fef3c7] py-1.5 sm:py-2 transition-all active:scale-90"
               >
                 <FaPhoneAlt className="text-[13px] text-[#854d0e]" />
-                <span className="mt-1 max-w-full truncate text-center text-[clamp(6px,1.55vw,7px)] font-black uppercase tracking-tight leading-none text-[#854d0e]">Call Us</span>
+                <span className="mt-1 max-w-full truncate text-center text-[clamp(8px,2.5vw,10px)] font-black uppercase tracking-tighter sm:tracking-tight leading-none text-[#854d0e]">Call Us</span>
               </a>
 
               <a
@@ -359,7 +358,7 @@ function AppShellContent({
                 className="min-w-0 flex flex-col items-center justify-center cut-corner-badge bg-gradient-to-br from-[#eff6ff] to-[#dbeafe] py-1.5 sm:py-2 transition-all active:scale-90"
             >
                 <FaPaperPlane className="text-[13px] text-[#1e3a8a]" />
-                <span className="mt-1 max-w-full truncate text-center text-[clamp(6px,1.55vw,7px)] font-black uppercase tracking-tight leading-none text-[#1e3a8a]">Apply</span>
+                <span className="mt-1 max-w-full truncate text-center text-[clamp(8px,2.5vw,10px)] font-black uppercase tracking-tighter sm:tracking-tight leading-none text-[#1e3a8a]">Apply</span>
               </a>
 
               {showPortalForms && (
@@ -369,7 +368,7 @@ function AppShellContent({
                   className="min-w-0 flex flex-col items-center justify-center cut-corner-badge bg-gradient-to-br from-[#fff7ed] to-[#ffedd5] py-1.5 sm:py-2 transition-all active:scale-90"
                 >
                   <FaHeadset className="text-[13px] text-[#9a3412]" />
-                  <span className="mt-1 max-w-full truncate text-center text-[clamp(6px,1.55vw,7px)] font-black uppercase tracking-tight leading-none text-[#9a3412]">Enquiry</span>
+                  <span className="mt-1 max-w-full truncate text-center text-[clamp(8px,2.5vw,10px)] font-black uppercase tracking-tighter sm:tracking-tight leading-none text-[#9a3412]">Enquiry</span>
                 </button>
               )}
 
@@ -380,7 +379,7 @@ function AppShellContent({
                   className="min-w-0 flex flex-col items-center justify-center cut-corner-badge bg-gradient-to-br from-[#fef2f2] to-[#fee2e2] py-1.5 sm:py-2 transition-all active:scale-90"
                 >
                   <FaFileDownload className="text-[13px] text-[#991b1b]" />
-                  <span className="mt-1 max-w-full truncate text-center text-[clamp(6px,1.55vw,7px)] font-black uppercase tracking-tight leading-none text-[#991b1b]">Brochure</span>
+                  <span className="mt-1 max-w-full truncate text-center text-[clamp(8px,2.5vw,10px)] font-black uppercase tracking-tighter sm:tracking-tight leading-none text-[#991b1b]">Brochure</span>
                 </button>
               )}
             </div>

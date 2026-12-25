@@ -31,7 +31,7 @@ export default function GrievanceRedressalPage() {
         })}
       />
       <div className="min-h-screen bg-[#f8fbff] selection:bg-[#019e6e] selection:text-white">
-        <section className="relative pt-24 pb-16 md:pt-32 px-6 overflow-hidden">
+        <section className="relative pt-12 pb-16 md:pt-20 px-6 overflow-hidden">
           <div className="smru-container relative z-10 text-center">
             <div className="mb-8 inline-flex items-center gap-3 border border-[#0d315c]/10 bg-white/80 backdrop-blur-md px-5 py-2.5 cut-corner-badge shadow-sm">
               <FaUserShield className="text-[#019e6e]" size={16} />

@@ -108,17 +108,35 @@ test('predictive navigation does not load tour media without intent and cancels 
 
 test('shared scroll handler ignores malformed fragments and preserves valid encoded anchors', async () => {
   const t = timers(), h = hooks(), listeners = new Map(), ids = [];
-  const window = { location: { hash: '#%E0%A4%A' }, addEventListener: (type, fn) => listeners.set(type, fn), removeEventListener() {}, scrollTo() {} };
+  const window = { location: { hash: '#%E0%A4%A', pathname: '/' }, addEventListener: (type, fn) => listeners.set(type, fn), removeEventListener() {}, scrollTo() {} };
   const document = { getElementById: id => { ids.push(id); return { scrollIntoView() {} }; } };
   const { default: ScrollToTop } = await load('src/components/ScrollToTop.tsx', { window, document, setTimeout: t.setTimeout, clearTimeout: t.clearTimeout }, { react: h.react, 'next/navigation': { usePathname: () => '/' } });
   ScrollToTop({});
-  let cleanup;
-  assert.doesNotThrow(() => { cleanup = h.effects[0](); });
+  const [listen, onPage] = h.effects;
+  listen();
+  assert.doesNotThrow(onPage);
   assert.equal(t.pending.size, 0);
   window.location.hash = '#campus%20life';
-  listeners.get('hashchange')(); t.flush();
+  onPage(); t.flush();
   assert.deepEqual(ids, ['campus life']);
-  cleanup();
+});
+
+test('a new page starts at the top; the first page and Back or Forward keep the place', async () => {
+  const t = timers(), h = hooks(), listeners = new Map(), scrolls = [];
+  const window = { location: { hash: '', pathname: '/' }, addEventListener: (type, fn) => listeners.set(type, fn), removeEventListener() {}, scrollTo: options => scrolls.push(options) };
+  const { default: ScrollToTop } = await load('src/components/ScrollToTop.tsx', { window, document: {}, setTimeout: t.setTimeout, clearTimeout: t.clearTimeout }, { react: h.react, 'next/navigation': { usePathname: () => '/' } });
+  ScrollToTop({});
+  const [listen, onPage] = h.effects;
+  listen(); onPage();
+  assert.equal(scrolls.length, 0); // a reload: the browser restores the place
+  window.location.pathname = '/about/'; onPage();
+  assert.equal(scrolls.length, 1);
+  assert.equal(scrolls[0].top, 0);
+  assert.equal(scrolls[0].behavior, 'instant');
+  window.location.pathname = '/'; listeners.get('popstate')(); onPage();
+  assert.equal(scrolls.length, 1); // Back
+  window.location.pathname = '/contact/'; onPage();
+  assert.equal(scrolls.length, 2);
 });
 
 test('homepage hash retries ignore malformed fragments and retain valid anchor offset', async () => {

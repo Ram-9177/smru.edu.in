@@ -230,7 +230,7 @@ export default function InformationPage({ config }: { config: InfoPageConfig }) 
                   {table.note && <p className="mt-2 text-xs font-bold leading-6 text-slate-500">{table.note}</p>}
                 </div>
                 <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={`${table.heading} table`}>
-                  <table className="w-full min-w-[820px] border-collapse text-left">
+                  <table className="table-stack w-full md:min-w-[820px] border-collapse text-left">
                     <thead className="bg-[#0d315c] text-white">
                       <tr>
                         {table.columns.map((column) => (
@@ -244,7 +244,7 @@ export default function InformationPage({ config }: { config: InfoPageConfig }) 
                       {table.rows.map((row, rowIndex) => (
                         <tr key={`${table.heading}-${rowIndex}`} className="odd:bg-white even:bg-[#f8fbff]">
                           {row.map((cell, cellIndex) => (
-                            <td key={`${table.heading}-${rowIndex}-${cellIndex}`} className="px-5 py-4 text-sm font-medium leading-6 text-slate-600">
+                            <td key={`${table.heading}-${rowIndex}-${cellIndex}`} data-label={table.columns[cellIndex]} className="px-5 py-4 text-sm font-medium leading-6 text-slate-600">
                               {cell}
                             </td>
                           ))}

@@ -26,7 +26,7 @@ export default function InternationalPage({
   relatedLinks?: IntlLink[];
 }) {
   return (
-    <div className="min-h-screen bg-[linear-gradient(180deg,#f4f9ff_0%,#f9fbff_100%)] pt-[120px] lg:pt-[136px] pb-20">
+    <div className="min-h-screen bg-[linear-gradient(180deg,#f4f9ff_0%,#f9fbff_100%)] pt-10 lg:pt-14 pb-20">
       <section className="px-4">
         <div className="mx-auto max-w-4xl">
           <p className="text-[11px] font-black uppercase tracking-[0.35em] text-[#019e6e]">{eyebrow}</p>
@@ -69,7 +69,7 @@ export default function InternationalPage({
                   <div key={index}>
                     <h2 className="text-2xl font-black text-[#0d315c]">{block.heading}</h2>
                     <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label={`${block.heading} table`}>
-                      <table className="w-full min-w-[560px] border-collapse text-left text-sm">
+                      <table className="table-stack w-full md:min-w-[560px] border-collapse text-left text-sm">
                         <thead>
                           <tr className="bg-[#0d315c] text-white">
                             {block.columns.map((column) => (
@@ -83,7 +83,7 @@ export default function InternationalPage({
                           {block.rows.map((row, r) => (
                             <tr key={r} className="border-b border-[#e3edf8] bg-white">
                               {row.map((cell, c) => (
-                                <td key={c} className="px-4 py-3 text-slate-700">
+                                <td key={c} data-label={block.columns[c]} className="px-4 py-3 text-slate-700">
                                   {cell}
                                 </td>
                               ))}

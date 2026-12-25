@@ -1,6 +1,6 @@
 // @ts-nocheck
 "use client";
-import React, { useEffect } from "react";
+import React from "react";
 import Link from "next/link";
 import {
   FaUserGraduate,
@@ -25,10 +25,6 @@ import { SHOW_PUBLIC_SEO_SECTIONS } from "@/lib/seo/visibility";
 import { ADMISSIONS_CONTENT_LAST_UPDATED, ADMISSIONS_SESSION, PHD_APPLICATIONS_OPEN, PHD_APPLY_URL } from "@/lib/shared/site-constants";
 
 export default function Admissions() {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
   return (
     <div className="min-h-screen bg-[#f8fafc] font-outfit text-[#0d315c] overflow-x-hidden">
       

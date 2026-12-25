@@ -481,7 +481,7 @@ export default function Careers() {
                       src={RECRUITMENT_NOTICE_META.posterThumb}
                       alt="Employment Notification Poster"
                       loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                      className="w-full h-full object-contain group-hover:scale-105 transition duration-300"
                     />
                     <div className="absolute inset-0 bg-[#0d315c]/60 opacity-0 group-hover:opacity-100 transition flex flex-col items-center justify-center text-white p-4">
                       <FiMaximize2 className="text-3xl mb-2 text-[#ffaf3a]" />
@@ -646,7 +646,7 @@ export default function Careers() {
                   <FiUsers className="text-[#019e6e]" />
                   5. Search-cum-Selection Committee Process
                 </h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   {VC_NOTIFICATION_DATA.selectionProcess.map((step, i) => (
                     <div
                       key={i}
@@ -807,7 +807,7 @@ export default function Careers() {
                       src={RECRUITMENT_NOTICE_META.posterThumb}
                       alt="Employment Notification Poster"
                       loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                      className="w-full h-full object-contain group-hover:scale-105 transition duration-300"
                     />
                     <div className="absolute inset-0 bg-[#0d315c]/60 opacity-0 group-hover:opacity-100 transition flex flex-col items-center justify-center text-white p-4">
                       <FiMaximize2 className="text-3xl mb-2 text-[#ffaf3a]" />
@@ -1296,8 +1296,8 @@ export default function Careers() {
       </section>
 
       {/* ===== WHY JOIN US ===== */}
-      <section id="why-join-careers" className="scroll-mt-24 max-w-5xl mx-auto px-4 pb-16">
-        <div className="relative overflow-hidden cut-corner-panel shadow-lg ring-1 ring-black/5 p-10 text-[#0f1736]">
+      <section id="why-join-careers" className="scroll-mt-24 max-w-6xl mx-auto px-4 pb-16">
+        <div className="relative overflow-hidden cut-corner-panel shadow-lg ring-1 ring-black/5 p-6 md:p-10 text-[#0f1736]">
           <div
             aria-hidden="true"
             className="absolute inset-0 bg-center bg-cover"
@@ -1347,7 +1347,7 @@ export default function Careers() {
               ].map((item, i) => (
                 <article
                   key={i}
-                  className="bg-white cut-corner-card p-8 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all text-center flex flex-col items-center border border-[#e6f2ff]"
+                  className="bg-white cut-corner-card p-6 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all text-center flex flex-col items-center border border-[#e6f2ff]"
                   data-reveal="fade-up"
                   style={{ "--delay": `${0.08 + i * 0.06}s` }}
                 >

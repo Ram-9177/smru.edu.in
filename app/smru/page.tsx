@@ -116,7 +116,7 @@ export default function SmruIdentityPage() {
       />
       <StructuredData id="smru-identity-faq-schema" data={buildFaqSchema(FAQS)} />
 
-      <div className="min-h-screen bg-[linear-gradient(180deg,#f4f9ff_0%,#f9fbff_100%)] pt-[120px] lg:pt-[136px] pb-20">
+      <div className="min-h-screen bg-[linear-gradient(180deg,#f4f9ff_0%,#f9fbff_100%)] pt-10 lg:pt-14 pb-20">
         <section className="px-4">
           <div className="mx-auto max-w-4xl">
             <p className="text-[11px] font-black uppercase tracking-[0.35em] text-[#019e6e]">Official identity</p>
@@ -135,7 +135,7 @@ export default function SmruIdentityPage() {
 
             <h2 className="mt-14 text-2xl font-black text-[#0d315c]">The three names, and when each is used</h2>
             <div className="mt-6 overflow-x-auto" tabIndex={0} role="region" aria-label="The three names and when each is used">
-              <table className="w-full min-w-[620px] border-collapse text-left text-sm">
+              <table className="table-stack w-full md:min-w-[620px] border-collapse text-left text-sm">
                 <thead>
                   <tr className="bg-[#0d315c] text-white">
                     <th className="px-4 py-3 font-bold">Context</th>
@@ -146,9 +146,9 @@ export default function SmruIdentityPage() {
                 <tbody>
                   {NAMES.map((n) => (
                     <tr key={n.label} className="border-b border-[#e3edf8] bg-white">
-                      <td className="px-4 py-3 font-semibold text-[#0d315c]">{n.label}</td>
-                      <td className="px-4 py-3 text-slate-700">{n.value}</td>
-                      <td className="px-4 py-3 text-slate-600">{n.use}</td>
+                      <td data-label="Context" className="px-4 py-3 font-semibold text-[#0d315c]">{n.label}</td>
+                      <td data-label="Name" className="px-4 py-3 text-slate-700">{n.value}</td>
+                      <td data-label="Used for" className="px-4 py-3 text-slate-600">{n.use}</td>
                     </tr>
                   ))}
                 </tbody>

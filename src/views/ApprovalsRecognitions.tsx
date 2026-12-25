@@ -33,7 +33,7 @@ export default function ApprovalsRecognitions() {
   return (
     <div className="min-h-screen bg-[#f8fbff] selection:bg-[#019e6e] selection:text-white">
       {/* ================= HERO SECTION ================= */}
-      <section className="relative pt-24 pb-16 md:pt-32 md:pb-24 px-6 overflow-hidden">
+      <section className="relative pt-12 pb-16 md:pt-20 md:pb-24 px-6 overflow-hidden">
         {/* Background Aesthetics */}
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-white" />
@@ -228,7 +228,7 @@ export default function ApprovalsRecognitions() {
               <div className="p-8 bg-white border border-[#d8e8fb] cut-corner-panel shadow-sm">
                 <h4 className="text-[13px] font-black uppercase tracking-[0.2em] text-[#0d315c] mb-5">Professional Permission Status</h4>
                 <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Professional permission status table">
-                  <table className="w-full min-w-[560px] border-collapse text-left text-sm">
+                  <table className="table-stack w-full md:min-w-[560px] border-collapse text-left text-sm">
                     <thead>
                       <tr className="border-b border-[#d8e8fb] text-[10px] font-black uppercase tracking-widest text-slate-500">
                         <th className="py-3 pr-4">Area</th>
@@ -244,8 +244,8 @@ export default function ApprovalsRecognitions() {
                         ["RCI / AICTE / BCI / other council-linked status, where required", "Official verification route", "Published with university or council documentation"],
                       ].map((row) => (
                         <tr key={row[0]}>
-                          {row.map((cell) => (
-                            <td key={cell} className="py-4 pr-4 align-top">{cell}</td>
+                          {row.map((cell, i) => (
+                            <td key={cell} data-label={["Area", "Public Status", "Website Claim"][i]} className="py-4 pr-4 align-top">{cell}</td>
                           ))}
                         </tr>
                       ))}

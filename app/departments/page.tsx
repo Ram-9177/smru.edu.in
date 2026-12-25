@@ -45,7 +45,7 @@ export default function Page() {
           pathname: "/departments",
         })}
       />
-      <main className="min-h-screen bg-[linear-gradient(180deg,#f4f9ff_0%,#fbfdff_100%)] pt-[120px] lg:pt-[136px] pb-16">
+      <main className="min-h-screen bg-[linear-gradient(180deg,#f4f9ff_0%,#fbfdff_100%)] pt-10 lg:pt-14 pb-16">
         <section className="px-4">
           <div className="mx-auto max-w-6xl rounded-[2.5rem] border border-[#dce7f3] bg-white px-6 py-12 shadow-[0_24px_44px_rgba(13,49,92,0.08)] md:px-12">
             <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-[11px] font-black uppercase tracking-[0.28em] text-slate-400">

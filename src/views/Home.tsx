@@ -187,7 +187,14 @@ export default function Home({ schoolIntroductions }: HomeProps) {
 
     scrollToHash();
     const timers = [100, 700, 1600, 2600].map((delay) => window.setTimeout(scrollToHash, delay));
-    return () => timers.forEach((timer) => window.clearTimeout(timer));
+    // The visitor started scrolling: leave the page where they put it.
+    const stop = () => timers.forEach((timer) => window.clearTimeout(timer));
+    const gestures = ["wheel", "touchmove", "keydown", "pointerdown"] as const;
+    gestures.forEach((name) => window.addEventListener(name, stop, { passive: true, once: true }));
+    return () => {
+      stop();
+      gestures.forEach((name) => window.removeEventListener(name, stop));
+    };
   }, []);
 
   const [index, setIndex] = useState(0);
@@ -201,7 +208,7 @@ export default function Home({ schoolIntroductions }: HomeProps) {
     <>
       <StructuredData id="home-faq-schema" data={buildFaqSchema(HOME_FAQ_CATEGORIES.flatMap(c => c.faqs))} />
       {/* ========================= HERO ======================== */}
-      <section id="hero" className="relative w-full h-[calc(100svh-112px)] md:h-[90svh] min-h-[560px] md:min-h-[620px] overflow-hidden">
+      <section id="hero" className="relative w-full h-[calc(100svh-112px)] md:h-[90svh] min-h-[560px] md:min-h-[620px] [@media(max-width:1023px)_and_(max-height:500px)]:min-h-[420px] overflow-hidden">
         {/* Campus Drone View Static Hero */}
         <div className="absolute inset-0 z-0 overflow-hidden">
           <div className="absolute inset-0 h-full w-full">
@@ -226,7 +233,7 @@ export default function Home({ schoolIntroductions }: HomeProps) {
         <div className="absolute inset-x-0 bottom-0 h-[36svh] z-10 bg-gradient-to-t from-[#0d315c]/85 via-[#0d315c]/35 to-transparent pointer-events-none md:hidden" />
 
         {/* Floating Institutional Mission Ribbon — Pure 1305 Style Elevation */}
-        <div className="absolute inset-0 z-20 pointer-events-none flex flex-col items-center justify-start p-6 md:p-12 pt-[96px] sm:pt-[104px] md:pt-[112px] lg:pt-[120px] xl:pt-[128px]">
+        <div className="absolute inset-0 z-20 pointer-events-none flex flex-col items-center justify-start p-6 md:p-12 pt-[96px] sm:pt-[104px] md:pt-[112px] lg:pt-[120px] xl:pt-[128px] [@media(max-width:1023px)_and_(max-height:500px)]:pt-10">
           <div className="smru-container pointer-events-auto text-center space-y-8 animate-in fade-in slide-in-from-bottom-8 duration-1000">
             
             {/* Tier-1 Institutional Header Cluster — Brand Identity Primary Highlight */}
@@ -401,22 +408,26 @@ export default function Home({ schoolIntroductions }: HomeProps) {
               <Link
                 key={i}
                 href={getSchoolLandingPath(school.slug)}
-                className="group relative min-h-[220px] sm:min-h-[240px] md:min-h-[280px] overflow-hidden cut-corner-panel shadow-[0_15px_40px_rgba(13,49,92,0.12)] hover:shadow-[0_25px_60px_rgba(13,49,92,0.25)] transition-all duration-700 hover:-translate-y-2 flex flex-col border border-slate-200/50 bg-[#0d315c]"
+                className="group relative overflow-hidden cut-corner-panel shadow-[0_15px_40px_rgba(13,49,92,0.12)] hover:shadow-[0_25px_60px_rgba(13,49,92,0.25)] transition-all duration-700 hover:-translate-y-2 flex flex-col border border-slate-200/50 bg-[#0d315c]"
               >
-                {/* ── BACKGROUND IMAGE (Shifted left to prevent text cutting) ── */}
-                <div
-                  className="absolute inset-0 bg-cover bg-[position:0%_50%] transition-transform duration-1000 ease-out group-hover:scale-105 origin-left"
-                  style={{ backgroundImage: `url(${school.image})` }}
-                />
-
-                {/* ── INNER DEPTH SHADOW ── */}
-                <div className="absolute inset-0 shadow-[inset_0_0_120px_rgba(0,0,0,0.3)] pointer-events-none group-hover:shadow-[inset_0_0_150px_rgba(0,0,0,0.45)] transition-all duration-700" />
+                {/* The pictures carry the school's name, so the whole picture shows, above the bar and never under it. */}
+                <div className="relative aspect-[1020/440] w-full overflow-hidden">
+                  <div
+                    className="absolute inset-0 bg-cover bg-[position:50%_12%] transition-transform duration-1000 ease-out group-hover:scale-105"
+                    style={{ backgroundImage: `url(${school.image})` }}
+                  />
+                  {introduction && (
+                    <p className="absolute inset-0 flex items-center bg-[#0d315c]/90 p-6 text-sm font-medium leading-relaxed text-white opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+                      {introduction}
+                    </p>
+                  )}
+                </div>
 
                 {/* ── HOVER GLIMMER EFFECT ── */}
                 <div className="absolute inset-0 opacity-0 group-hover:opacity-20 transition-opacity duration-700 bg-gradient-to-tr from-transparent via-white to-transparent -translate-x-full group-hover:translate-x-full rotate-45" />
 
                 {/* ── BOTTOM FROSTED BAR ── */}
-                <div className="mt-auto relative z-10 w-full bg-black/40 backdrop-blur-md border-t border-white/20 p-5 transform group-hover:translate-y-0 transition-all duration-500 ease-in-out">
+                <div className="relative z-10 flex w-full flex-1 flex-col justify-center border-t border-white/20 bg-black/40 p-5">
                   <div className="flex items-center justify-between">
                     <h3 className="max-w-[calc(100%-3rem)] text-sm font-black uppercase leading-tight tracking-[0.08em] text-white/90 transition-colors duration-300 group-hover:text-white sm:text-base">
                       {school.name}
@@ -425,11 +436,6 @@ export default function Home({ schoolIntroductions }: HomeProps) {
                       <FaArrowRight className="text-[12px] transform group-hover:translate-x-0.5 transition-transform" />
                     </div>
                   </div>
-                  {introduction && (
-                    <p className="mt-3 text-white/80 text-xs font-medium leading-relaxed max-h-0 opacity-0 overflow-hidden group-hover:max-h-32 group-hover:opacity-100 transition-all duration-700 delay-75">
-                      {introduction}
-                    </p>
-                  )}
                 </div>
 
               </Link>

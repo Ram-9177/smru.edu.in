@@ -65,14 +65,21 @@ import TrustBand from "../components/TrustBand";
 import { FaqSection, LinkGridSection } from "@/components/seo/PageSections";
 import { PHD_FAQS } from "@/lib/seo/static-page-faqs";
 import { LOCATION_LINKS, RESEARCH_LINKS, TRUST_LINKS } from "@/lib/seo/info-pages";
+import SectionNav from "@/components/SectionNav";
 import { SHOW_PUBLIC_SEO_SECTIONS } from "@/lib/seo/visibility";
+
+const PHD_SECTIONS = [
+  { label: "Vision", id: "vision" },
+  { label: "Promise", id: "promise" },
+  { label: "Programmes", id: "programmes" },
+  { label: "Eligibility", id: "eligibility" },
+  { label: "Duration", id: "duration" },
+  { label: "Fees", id: "fees" },
+  { label: "Apply", id: "apply" },
+];
 
 const PhdAdmission = () => {
   const [applyOpen, setApplyOpen] = useState(false);
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
 
   // /phd-admissions/#apply opens the form: the one Ph.D. apply address (navbar, sticky bar, notices, campaigns).
   useEffect(() => {
@@ -186,12 +193,12 @@ const PhdAdmission = () => {
         />
 
         <div className="smru-container relative z-20 py-12 sm:py-16 lg:py-20 xl:py-24">
-          <div className="grid items-center gap-10 lg:min-h-[670px] lg:grid-cols-[minmax(0,1fr)_minmax(360px,470px)] lg:gap-14 xl:gap-20">
+          <div className="grid items-center gap-10 lg:min-h-[min(670px,80svh)] lg:grid-cols-[minmax(0,1fr)_minmax(340px,470px)] lg:gap-10 xl:gap-20">
             <div className="animate-fade-in-up">
               <p className="text-[10px] font-black uppercase tracking-[0.28em] text-[#61dbb4] sm:text-xs">
                 Ph.D. Admissions · {PHD_SESSION_LABEL}
               </p>
-              <h1 className="mt-5 max-w-3xl font-outfit text-[clamp(3.25rem,9vw,7rem)] font-black uppercase leading-[0.82] tracking-[-0.055em] text-white">
+              <h1 className="mt-5 max-w-3xl font-outfit text-[clamp(2.6rem,13vw,3.25rem)] sm:text-[clamp(3.25rem,9vw,5.5rem)] lg:text-[clamp(4rem,6.6vw,7rem)] font-black uppercase leading-[0.82] tracking-[-0.055em] text-white">
                 Doctoral
                 <span className="block text-[#ffaf3a]">Programme</span>
               </h1>
@@ -205,7 +212,7 @@ const PhdAdmission = () => {
                     <dt className="text-[8px] font-black uppercase leading-3 tracking-[0.12em] text-white/55 sm:text-[10px] sm:leading-4">
                       {stat.label}
                     </dt>
-                    <dd className="mt-2 text-xl font-black leading-none tracking-tight text-[#61dbb4] sm:text-3xl">
+                    <dd className="mt-2 text-xl font-black leading-none tracking-tight text-[#61dbb4] sm:text-3xl lg:text-2xl xl:text-3xl">
                       {stat.value}
                     </dd>
                   </div>
@@ -285,13 +292,13 @@ const PhdAdmission = () => {
                  { label: "Last date to apply", value: PHD_APPLICATIONS_END, icon: FaCalendarAlt, tone: "bg-[#0d315c] text-white", accent: "text-[#ffaf3a]", sub: "text-white/60" },
                  { label: "Entrance test", value: PHD_ENTRANCE_TEST_DATE, icon: FaClipboardCheck, tone: "bg-white text-[#0d315c] border-t md:border-t-0 md:border-l border-gray-100", accent: "text-[#019e6e]", sub: "text-slate-500" },
                ].map((item) => (
-                 <div key={item.label} className={`${item.tone} p-8 md:p-10 flex items-center gap-6`}>
-                    <div className="w-16 h-16 shrink-0 bg-white/10 cut-corner-badge flex items-center justify-center">
+                 <div key={item.label} className={`${item.tone} p-6 sm:p-8 md:p-5 lg:p-6 xl:p-10 flex items-center gap-5 md:gap-4 xl:gap-6`}>
+                    <div className="w-14 h-14 md:w-11 md:h-11 xl:w-16 xl:h-16 shrink-0 bg-white/10 cut-corner-badge flex items-center justify-center">
                        <item.icon size={26} className={item.accent} />
                     </div>
                     <div>
                        <p className={`text-[11px] font-black uppercase tracking-[0.3em] mb-2 ${item.sub}`}>{item.label}</p>
-                       <p className={`text-2xl md:text-3xl font-black uppercase leading-tight tracking-tight ${item.accent}`}>
+                       <p className={`text-2xl md:text-xl lg:text-2xl xl:text-3xl font-black uppercase leading-tight tracking-tight ${item.accent}`}>
                           {PHD_APPLICATIONS_OPEN ? item.value : "Cycle complete"}
                        </p>
                     </div>
@@ -303,7 +310,7 @@ const PhdAdmission = () => {
             <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
 
                {/* Card 1: the current notification */}
-               <div className="bg-white p-12 cut-corner-panel shadow-xl border border-gray-50 h-full flex flex-col items-center text-center group hover:-translate-y-2 transition-all duration-500">
+               <div className="bg-white p-6 sm:p-10 xl:p-12 cut-corner-panel shadow-xl border border-gray-50 h-full flex flex-col items-center text-center group hover:-translate-y-2 transition-all duration-500">
                   <div className="w-16 h-16 bg-[#f8faff] cut-corner-badge flex items-center justify-center shadow-inner mb-10">
                      <FaBookOpen className="text-[#019e6e]" size={24} />
                   </div>
@@ -323,7 +330,7 @@ const PhdAdmission = () => {
                </div>
 
                {/* Card 2: the July session notice of the same year, kept as a record */}
-               <div className="bg-[#fffcf7] p-12 cut-corner-panel shadow-xl border border-[#ffaf3a]/10 h-full flex flex-col items-center text-center group hover:-translate-y-2 transition-all duration-500">
+               <div className="bg-[#fffcf7] p-6 sm:p-10 xl:p-12 cut-corner-panel shadow-xl border border-[#ffaf3a]/10 h-full flex flex-col items-center text-center group hover:-translate-y-2 transition-all duration-500">
                   <div className="w-16 h-16 bg-white cut-corner-badge flex items-center justify-center shadow-lg mb-10">
                      <FaLightbulb className="text-[#ffaf3a]" size={24} />
                   </div>
@@ -359,21 +366,7 @@ const PhdAdmission = () => {
       {/* -------------------------------------------------------------------
           SUB NAVIGATION (Green Ribbon)
           ------------------------------------------------------------------- */}
-      <nav className="sticky top-20 z-50 bg-[#019e6e] border-y border-[#019e6e]/20 py-5 hidden md:block shadow-xl">
-         <div className="smru-container flex justify-center gap-14 text-[11px] font-black uppercase tracking-[0.3em] overflow-x-auto no-scrollbar">
-            {[
-              { label: "Vision", id: "vision" },
-              { label: "Promise", id: "promise" },
-              { label: "Programmes", id: "programmes" },
-              { label: "Eligibility", id: "eligibility" },
-              { label: "Duration", id: "duration" },
-              { label: "Fees", id: "fees" },
-              { label: "Apply", id: "apply" }
-            ].map((item) => (
-               <a key={item.label} href={`#${item.id}`} className="text-white hover:text-[#ffaf3a] transition-all transform hover:scale-105 whitespace-nowrap">{item.label}</a>
-            ))}
-         </div>
-      </nav>
+      <SectionNav label="Ph.D. admissions sections" tone="green" items={PHD_SECTIONS} />
 
       {/* -------------------------------------------------------------------
           VISION & WHY St. Mary's University (Textured Background)
@@ -585,31 +578,31 @@ const PhdAdmission = () => {
                <h3 className="text-4xl font-black uppercase tracking-tighter">Fees & <span className="text-[#019e6e]">Financial Structure</span></h3>
                <p className="text-white/60 font-medium text-[11px] uppercase mt-2 tracking-widest">As notified on {PHD_NOTIFICATION_DATE} · {PHD_SESSION_LABEL}</p>
             </div>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 xl:gap-16 items-start">
                <div className="bg-white border border-slate-200 cut-corner-panel shadow-2xl overflow-hidden">
                   <div className="p-8 bg-slate-50 border-b border-slate-200 text-center">
                      <h4 className="text-[11px] font-black uppercase text-slate-500 tracking-[0.4em]">Tuition Fee per Annum</h4>
                   </div>
                   <div className="divide-y divide-slate-100">
                      {feeStructure.map((item, i) => (
-                        <div key={i} className="p-8 flex justify-between items-center hover:bg-slate-50 transition-colors">
+                        <div key={i} className="p-5 sm:p-8 lg:p-6 xl:p-8 flex justify-between items-center gap-4 hover:bg-slate-50 transition-colors">
                            <span className="text-[13px] font-bold text-slate-600 uppercase tracking-tight max-w-[280px]">{item.category}</span>
-                           <span className="text-2xl font-black text-[#0d315c] whitespace-nowrap">{item.fee}</span>
+                           <span className="shrink-0 text-xl sm:text-2xl font-black text-[#0d315c] whitespace-nowrap">{item.fee}</span>
                         </div>
                      ))}
                   </div>
                </div>
                <div className="space-y-8">
-                  <div className="bg-[#0d315c] text-white p-12 cut-corner-panel shadow-2xl border border-white/5">
+                  <div className="bg-[#0d315c] text-white p-6 sm:p-12 lg:p-8 xl:p-12 cut-corner-panel shadow-2xl border border-white/5">
                      <h4 className="text-[13px] font-black uppercase tracking-[0.4em] mb-12 text-[#ffaf3a]">Component Fees</h4>
                      <ul className="space-y-8">
                         {PHD_NOTICE.fees.components.map((row) => ({ l: row.label, f: row.amount, s: row.when })).map((fee, i) => (
-                           <li key={i} className="flex justify-between items-center pb-5 border-b border-white/5">
+                           <li key={i} className="flex justify-between items-center gap-4 pb-5 border-b border-white/5">
                               <div>
                                  <p className="text-[15px] font-bold text-white/80">{fee.l}</p>
                                  <p className="text-[10px] text-white/50 uppercase tracking-widest">{fee.s}</p>
                                </div>
-                               <span className="text-2xl font-black text-[#ffaf3a]">{fee.f}</span>
+                               <span className="shrink-0 whitespace-nowrap text-xl sm:text-2xl font-black text-[#ffaf3a]">{fee.f}</span>
                             </li>
                          ))}
                       </ul>

@@ -1,5 +1,5 @@
 "use client";
-import React, { useMemo, useState, useEffect } from "react";
+import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import CourseLock from "@/components/CourseLock";
 import {
@@ -46,9 +46,6 @@ export default function AcademicStructure() {
   const schoolSource = useMemo(() => getAcademicSchools(state), [state]);
   const [searchTerm, setSearchTerm] = useState("");
   const [filterLevel, setFilterLevel] = useState("All");
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
 
   const flattenedPrograms = useMemo(() => {
     let list = [];
@@ -99,7 +96,7 @@ export default function AcademicStructure() {
       {/* -------------------------------------------------------------------
           CINEMATIC HERO SECTION
           ------------------------------------------------------------------- */}
-      <section className="relative min-h-[70vh] pt-36 pb-20 overflow-hidden flex flex-col items-center justify-center bg-[#f8fafc]">
+      <section className="relative min-h-[60vh] pt-14 pb-14 md:pt-20 md:pb-20 overflow-hidden flex flex-col items-center justify-center bg-[#f8fafc]">
         {/* Cinematic Atmospheric Background */}
         <div className="absolute inset-0 bg-[radial-gradient(at_0%_0%,rgba(37,184,149,0.15)_0,transparent_50%),radial-gradient(at_100%_0%,rgba(13,49,92,0.1)_0,transparent_50%),radial-gradient(at_50%_50%,rgba(245,249,255,0.6)_0,transparent_100%)]" />
 
@@ -247,7 +244,7 @@ export default function AcademicStructure() {
             <input
               type="text"
               placeholder="Search by program name, department or school..."
-              className="w-full pl-16 pr-8 py-7 cut-corner-panel bg-white border-2 border-[#f0f7ff] shadow-[0_20px_50px_rgba(13,49,92,0.08)] focus:border-[#019e6e] outline-none text-xl font-medium transition-all"
+              className="w-full pl-14 pr-4 py-5 md:pl-16 md:pr-8 md:py-7 cut-corner-panel bg-white border-2 border-[#f0f7ff] shadow-[0_20px_50px_rgba(13,49,92,0.08)] focus:border-[#019e6e] outline-none text-base md:text-xl font-medium transition-all"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
@@ -256,13 +253,13 @@ export default function AcademicStructure() {
           {/* Table Container */}
           <div className="bg-white cut-corner-panel shadow-2xl border border-slate-100 overflow-hidden group">
             <div className="overflow-x-auto overflow-y-hidden">
-              <table className="w-full text-left border-collapse min-w-[1000px]">
+              <table className="w-full table-stack text-left border-collapse md:min-w-[680px]">
                 <thead>
                   <tr className="bg-[#0d315c] text-white">
-                    <th className="px-10 py-8 text-[11px] font-black uppercase tracking-[0.2em] opacity-60">School / Department</th>
-                    <th className="px-10 py-8 text-[11px] font-black uppercase tracking-[0.2em] opacity-60">Program Level</th>
-                    <th className="px-10 py-8 text-[11px] font-black uppercase tracking-[0.2em] opacity-60">Catalogue Details</th>
-                    <th className="px-10 py-8 text-[11px] font-black uppercase tracking-[0.2em] opacity-60 text-right">Action</th>
+                    <th className="px-4 py-6 lg:px-6 xl:px-10 text-[11px] font-black uppercase tracking-[0.2em] opacity-60">School / Department</th>
+                    <th className="px-4 py-6 lg:px-6 xl:px-10 text-[11px] font-black uppercase tracking-[0.2em] opacity-60">Program Level</th>
+                    <th className="px-4 py-6 lg:px-6 xl:px-10 text-[11px] font-black uppercase tracking-[0.2em] opacity-60">Catalogue Details</th>
+                    <th className="px-4 py-6 lg:px-6 xl:px-10 text-[11px] font-black uppercase tracking-[0.2em] opacity-60 text-right">Action</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
@@ -277,7 +274,7 @@ export default function AcademicStructure() {
                           exit={{ opacity: 0 }}
                           className="hover:bg-[#f8faff] transition-colors group/row"
                         >
-                          <td className="px-10 py-8">
+                          <td className="px-4 py-6 lg:px-6 xl:px-10">
                             <div className="space-y-1">
                               <Link href={`/schools/${item.schoolSlug}`} className="text-[10px] font-black text-[#019e6e] uppercase tracking-widest hover:underline block">
                                 {item.schoolName}
@@ -287,7 +284,7 @@ export default function AcademicStructure() {
                               </Link>
                             </div>
                           </td>
-                          <td className="px-10 py-8">
+                          <td className="px-4 py-6 lg:px-6 xl:px-10">
                             <span className={`inline-flex items-center gap-2 px-4 py-2 cut-corner-badge text-[10px] font-black uppercase tracking-widest ${
                               item.category === "UG" ? "bg-emerald-50 text-emerald-600 border border-emerald-100" :
                               item.category === "PG" ? "bg-blue-50 text-blue-600 border border-blue-100" :
@@ -298,7 +295,7 @@ export default function AcademicStructure() {
                               {item.level || item.category}
                             </span>
                           </td>
-                          <td className="px-10 py-8">
+                          <td className="px-4 py-6 lg:px-6 xl:px-10">
                             <Link 
                               href={`/schools/${item.schoolSlug}/${item.deptSlug}/${item.progSlug}`}
                               className="text-base font-bold text-[#0d315c] group-hover/row:text-[#019e6e] transition-colors flex items-center gap-2"
@@ -307,7 +304,7 @@ export default function AcademicStructure() {
                               <FaArrowRight className="text-[10px] opacity-0 -translate-x-2 group-hover/row:opacity-100 group-hover/row:translate-x-0 transition-all" />
                             </Link>
                           </td>
-                          <td className="px-10 py-8 text-right">
+                          <td className="px-4 py-6 lg:px-6 xl:px-10 md:text-right">
                             <button 
                               onClick={() => openApply(item.category === "PhD" ? "phd" : "auto")}
                               className="px-6 py-2.5 bg-[#f0f7ff] text-[#0d315c] text-[10px] font-black uppercase tracking-widest cut-corner-badge hover:bg-[#0d315c] hover:text-white transition-all shadow-sm"
@@ -329,7 +326,7 @@ export default function AcademicStructure() {
               </table>
             </div>
             
-            <div className="bg-[#fcfdfd] px-10 py-8 border-t border-slate-100 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div className="bg-[#fcfdfd] px-5 py-6 md:px-10 md:py-8 border-t border-slate-100 flex flex-col md:flex-row justify-between items-center gap-4">
               <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest">
                 Showing {filtered.length} of {stats.total} professional programs
               </p>
