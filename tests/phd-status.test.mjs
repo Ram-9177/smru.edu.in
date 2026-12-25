@@ -84,3 +84,15 @@ test("the Ph.D. page lists exactly the programmes on the admission form", () => 
   assert.equal(mod.exports.PHD_PROGRAMME_COUNT, form.length);
   assert.match(readFileSync(path.join(root, "src/views/PhdAdmission.tsx"), "utf8"), /PHD_PROGRAMMES\.map/);
 });
+
+test("Call Us dials the Ph.D. enquiry number on Ph.D. pages only", () => {
+  const { PHD_PHONE, SITE_CONTACT, callUsNumber } = constants(true);
+  const notice = readFileSync(path.join(root, "src/data/phd-notice.ts"), "utf8");
+  assert.ok(notice.includes(`phone: "${PHD_PHONE}"`) && notice.includes(`phoneHref: "tel:+91${PHD_PHONE}"`));
+  for (const page of ["/phd-admissions", "/phd-admissions/", "/schools/law/legal-studies/phd-law/"]) {
+    assert.equal(callUsNumber(page), PHD_PHONE, page);
+  }
+  for (const page of ["/", "/contact/", "/schools/law/legal-studies/llm/"]) {
+    assert.equal(callUsNumber(page), SITE_CONTACT.primaryPhone, page);
+  }
+});

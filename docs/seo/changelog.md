@@ -4,6 +4,12 @@ Dated record of every implementation batch, newest first. The rules live in `PRO
 history. Each entry: what changed, why, what was verified, what was deliberately left. Entries before
 17 September 2026 are the phase log carried over verbatim from the former `REMEDIATION_SUMMARY.md`.
 
+## 2026-12-25 — Ph.D. enquiry number is 9640554060 (branch `content/phd-programmes`)
+
+- The owner's instruction, for Ph.D. pages only: the Ph.D. page, its FAQ and the "Call Us" button on `/phd-admissions/`
+  and the Ph.D. course pages. Other pages keep the admissions helpdesk. It is `PHD_PHONE` in
+  `site-constants.ts` and `PHD_NOTICE.enquiries`; a test keeps the two equal.
+
 ## 2026-12-25 — Home hero wording (branch `content/phd-programmes`)
 
 - The owner's wording: heading "St. Mary's University, Hyderabad", line below "St. Mary's Rehabilitation University (SMRU) ·

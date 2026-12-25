@@ -51,6 +51,12 @@ export const PHD_ADMISSIONS_STATUS_MESSAGE = PHD_APPLICATIONS_OPEN
   ? `Ph.D. Admissions ${PHD_SESSION_LABEL}: Applications open ${PHD_APPLICATIONS_START} and close ${PHD_APPLICATIONS_END}. Entrance test on ${PHD_ENTRANCE_TEST_DATE}.`
   : `Ph.D. Admissions ${PHD_SESSION_LABEL}: Applications closed. Next-cycle updates will be announced through official university notices.`;
 
+/** The phone number for Ph.D. enquiries, used on Ph.D. pages only (the owner, 25 December 2026).
+ * PHD_NOTICE.enquiries in src/data/phd-notice.ts prints the same number; a test fails if only one is changed. */
+export const PHD_PHONE = "9640554060";
+/** What "Call Us" dials: the Ph.D. number on /phd-admissions and the Ph.D. course pages, the helpdesk elsewhere. */
+export const callUsNumber = (pathname: string) => (/\/phd-[^/]+\/?$/.test(pathname) ? PHD_PHONE : SITE_CONTACT.primaryPhone);
+
 export const PHD_APPLY_URL = "https://apply.smru.edu.in/Smru/phd/";
 
 export const SITE_CTA_LINKS = {
