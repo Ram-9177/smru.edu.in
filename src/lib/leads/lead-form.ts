@@ -6,7 +6,8 @@
 export const LEAD_FORM_FIELD_TYPES = ["text", "textarea", "email", "tel", "number", "date", "select", "radio", "checkbox"] as const;
 export type LeadFieldType = (typeof LEAD_FORM_FIELD_TYPES)[number];
 
-export type LeadFieldOption = { value: string; label: string };
+/** `when`: offered only when the question this one follows (LeadField.dependsOn) has this answer. */
+export type LeadFieldOption = { value: string; label: string; when?: string };
 
 export type LeadField = {
   id: string;
@@ -16,6 +17,8 @@ export type LeadField = {
   placeholder?: string;
   help?: string;
   options?: LeadFieldOption[];
+  /** The id of an earlier choice question whose answer decides which of these choices are offered. */
+  dependsOn?: string;
   min?: number;
   max?: number;
   step?: number;
@@ -67,9 +70,14 @@ export function parseLeadForm(raw: unknown): LeadForm | null {
     if (!id || seen.has(id) || !/^[A-Za-z][\w-]*$/.test(id) || !isType(f.type)) continue;
     const options = Array.isArray(f.options)
       ? (f.options as unknown[])
-          .map((o) => (typeof o === "string" ? { value: o, label: o } : { value: asText((o as { value?: unknown })?.value, 200), label: asText((o as { label?: unknown })?.label, 200) }))
+          .map((o): LeadFieldOption => {
+            if (typeof o === "string") return { value: o, label: o };
+            const x = o as { value?: unknown; label?: unknown; when?: unknown };
+            const when = asText(x?.when, 200);
+            return { value: asText(x?.value, 200), label: asText(x?.label, 200), ...(when ? { when } : {}) };
+          })
           .filter((o) => o.value && o.label)
-          .filter((o, i, all) => all.findIndex((x) => x.value === o.value) === i)
+          .filter((o, i, all) => all.findIndex((x) => x.value === o.value && x.when === o.when) === i)
       : undefined;
     if ((f.type === "select" || f.type === "radio") && !options?.length) continue;
     seen.add(id);
@@ -81,6 +89,8 @@ export function parseLeadForm(raw: unknown): LeadForm | null {
       placeholder: asText(f.placeholder, 200) || undefined,
       help: asText(f.help, 500) || undefined,
       options,
+      // only a question already read above can decide this one's list
+      dependsOn: seen.has(asText(f.dependsOn, 64)) && asText(f.dependsOn, 64) !== id ? asText(f.dependsOn, 64) : undefined,
       min: asNumber(f.min),
       max: asNumber(f.max),
       step: asNumber(f.step),
@@ -109,6 +119,22 @@ export function parseLeadForm(raw: unknown): LeadForm | null {
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 /** An Indian mobile number: 10 digits starting 6-9, with an optional +91 or 0 in front and spaces or dashes inside. */
 const MOBILE = /^(?:\+?91|0)?[6-9]\d{9}$/;
+/** The choices of a question offered for these answers: all of them, or those of the answer it follows. */
+export function optionsFor(field: LeadField, answers: LeadAnswers): LeadFieldOption[] {
+  const picked = field.dependsOn ? answers[field.dependsOn] : undefined;
+  return (field.options || []).filter((o) => !o.when || o.when === picked);
+}
+
+/** The answers without a choice that is no longer in its list (the school was changed after the programme was picked). */
+export function dropStaleAnswers(form: LeadForm, answers: LeadAnswers): LeadAnswers {
+  const next = { ...answers };
+  for (const field of form.fields) {
+    if (!field.dependsOn || typeof next[field.id] !== "string" || !next[field.id]) continue;
+    if (!optionsFor(field, next).some((o) => o.value === next[field.id])) delete next[field.id];
+  }
+  return next;
+}
+
 export const normaliseMobile = (value: string) => value.replace(/[\s-]/g, "");
 
 /** The same checks the Desk repeats on its side. Returns a message per field that is wrong; empty when all is well. */
@@ -134,7 +160,7 @@ export function validateLeadAnswers(form: LeadForm, answers: LeadAnswers, consen
       if (!Number.isFinite(n)) errors[field.id] = "Please enter a number.";
       else if (field.min !== undefined && n < field.min) errors[field.id] = `Please enter ${field.min} or more.`;
       else if (field.max !== undefined && n > field.max) errors[field.id] = `Please enter ${field.max} or less.`;
-    } else if ((field.type === "select" || field.type === "radio") && !field.options?.some((o) => o.value === value)) {
+    } else if ((field.type === "select" || field.type === "radio") && !optionsFor(field, answers).some((o) => o.value === value)) {
       errors[field.id] = "Please choose one of the options.";
     } else if (field.type === "date" && Number.isNaN(Date.parse(value))) errors[field.id] = "Please enter a valid date.";
     if (!errors[field.id] && field.pattern) {
