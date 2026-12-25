@@ -257,8 +257,8 @@ export default function EdinboxForensicLandingV2() {
       ══════════════════════ */}
       <div className="bg-white border-b-4 border-[#e8971f] py-4 shadow-xl relative z-40">
         <div className="container mx-auto px-4 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <span className="bg-[#e8971f] text-white px-4 py-1.5 rounded font-black text-[11px] uppercase tracking-widest flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <span className="bg-[#e8971f] text-white shrink-0 whitespace-nowrap px-4 py-1.5 rounded font-black text-[11px] uppercase tracking-widest flex items-center gap-2">
               <FaBullhorn /> Admissions Open
             </span>
             <span className="text-[15px] font-black text-[#1a2e28] tracking-tight">Registration Open for B.Sc Forensic Science {ADMISSIONS_SESSION_LABEL}</span>
@@ -287,7 +287,7 @@ export default function EdinboxForensicLandingV2() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
             {[
               { icon: <FaBookOpen />, title: "Rehab-Focused Curriculum", desc: "Specialised expertise across the world of health sciences and forensics." },
               { icon: <FaHandsHelping />, title: "Clinical Training & Outreach", desc: "Real-world facility training backed by a 100-bedded hospital on campus." },
@@ -298,7 +298,7 @@ export default function EdinboxForensicLandingV2() {
               { icon: <FaUsers />, title: "Multisensory Learning", desc: "All types of learners supported across diverse, inclusive pathways." },
               { icon: <FaComments />, title: "Peer-Led Discussions", desc: "Collaborative case study groups fostering teamwork and critical thinking." },
             ].map((item, idx) => (
-              <div key={idx} className="reveal group p-8 rounded-xl bg-[#f4f7f5] border border-[#d0ddd8] hover:bg-white hover:shadow-[0_20px_50px_rgba(27,92,72,0.12)] hover:-translate-y-2 transition-all duration-500">
+              <div key={idx} className="reveal group p-5 md:p-8 rounded-xl bg-[#f4f7f5] border border-[#d0ddd8] hover:bg-white hover:shadow-[0_20px_50px_rgba(27,92,72,0.12)] hover:-translate-y-2 transition-all duration-500">
                 <div className="w-16 h-16 rounded-full bg-[#1b5c48]/10 group-hover:bg-[#1b5c48] group-hover:text-white flex items-center justify-center text-[#1b5c48] text-2xl mb-6 transition-all duration-300">
                   {item.icon}
                 </div>
@@ -340,7 +340,7 @@ export default function EdinboxForensicLandingV2() {
               { icon: <FaRedo />, title: "3 Attempts / Year", desc: "Multiple attempts remove single-chance pressure and maximise your score." },
               { icon: <FaMedal />, title: "Early-Bird Scholarship", desc: "Merit-based scholarship seats available for early AIFSET applicants." },
             ].map((item, idx) => (
-              <div key={idx} className="reveal p-10 bg-white/10 border border-white/20 rounded-xl text-center hover:bg-white/15 transition-all group">
+              <div key={idx} className="reveal p-8 md:p-5 lg:p-10 bg-white/10 border border-white/20 rounded-xl text-center hover:bg-white/15 transition-all group">
                 <div className="text-4xl text-[#f5b042] mb-6 flex justify-center transform group-hover:scale-110 transition-transform">
                   {item.icon}
                 </div>
@@ -618,7 +618,7 @@ export default function EdinboxForensicLandingV2() {
       {/* ══════════════════════
            FINAL CTA BANNER
       ══════════════════════ */}
-      <section className="py-24 relative overflow-hidden text-center text-white" id="register">
+      <section className="py-24 bg-[#133d30] relative overflow-hidden text-center text-white" id="register">
         <div className="absolute inset-0">
           <Image src={CTA_BG} alt="Forensic Science" fill className="object-cover" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0f2d23]/98 via-[#1b5c48]/95 to-[#1b5c48]/80" />

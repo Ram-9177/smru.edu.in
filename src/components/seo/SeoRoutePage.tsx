@@ -24,7 +24,7 @@ export default function SeoRoutePage({ page }: { page: SeoPage }) {
         })}
       />
 
-      <main className="min-h-screen bg-[#f8fafc] pt-[120px] pb-16">
+      <main className="min-h-screen bg-[#f8fafc] pt-10 lg:pt-14 pb-16">
         <div className="mx-auto max-w-6xl px-4">
           <section className="border border-slate-200 bg-white p-6 shadow-sm md:p-10">
             <p className="text-xs font-black uppercase tracking-[0.28em] text-[#019e6e]">{page.bucket}</p>

@@ -38,7 +38,7 @@ export default function GoverningBodyMinutes() {
 
         <div className="grid grid-cols-1 lg:grid-cols-[17rem_1fr] gap-6 lg:gap-8 items-start">
           {/* Meeting tabs: the spine of the minute book */}
-          <div role="tablist" aria-label="Governing Body meetings" aria-orientation="vertical" className="flex lg:flex-col gap-3 overflow-x-auto pb-2 lg:pb-0 lg:sticky lg:top-28">
+          <div role="tablist" aria-label="Governing Body meetings" aria-orientation="vertical" className="flex lg:flex-col gap-3 overflow-x-auto pb-2 lg:pb-0 lg:sticky lg:top-32">
             {newestFirst.map((m) => {
               const active = m.number === meeting.number;
               const d = shortDate(m);

@@ -248,7 +248,7 @@ export default function Program() {
         {isMptOrMot && <MandatoryAttendanceNoticeButton />}
 
         {/* 1. Overview & Quick Facts */}
-        <section className="flex flex-col lg:flex-row gap-10">
+        <section className="flex flex-col xl:flex-row gap-10">
           <div className="flex-1 space-y-8">
             <div>
               <h3 className="text-2xl font-black text-[#0d315c] mb-4">Programme Overview</h3>
@@ -292,7 +292,7 @@ export default function Program() {
             </div>
           </div>
 
-          <div className="relative overflow-hidden w-full lg:w-[340px] bg-gradient-to-b from-white to-[#f8fbff] border border-slate-200 shadow-sm cut-corner-panel p-8 space-y-6 shrink-0">
+          <div className="relative overflow-hidden w-full xl:w-[320px] bg-gradient-to-b from-white to-[#f8fbff] border border-slate-200 shadow-sm cut-corner-panel p-6 sm:p-8 space-y-6 shrink-0">
              <div className="relative z-10 space-y-6">
                <h4 className="text-[14px] font-black text-[#0d315c] uppercase tracking-widest border-b border-slate-100 pb-4">Key Information</h4>
                <div className="space-y-5">
@@ -350,9 +350,9 @@ export default function Program() {
         {/* ================= CURRICULUM & ADMISSIONS ================= */}
         {(prog.curriculum || prog.admissionProcess) && (
           <section id="curriculum-admissions" className="space-y-12">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
               {prog.curriculum && (
-                <article className="space-y-6 p-8 cut-corner-panel bg-white border border-slate-100 shadow-sm">
+                <article className="space-y-6 p-6 sm:p-8 cut-corner-panel bg-white border border-slate-100 shadow-sm">
                   <div className="flex items-center gap-4 mb-6">
                     <div className="h-0.5 w-12 bg-[#0d315c] cut-corner-badge" />
                     <h3 className="text-xl font-black text-[#0d315c] uppercase tracking-tight">Curriculum Structure</h3>
@@ -385,7 +385,7 @@ export default function Program() {
                 </article>
               )}
               {prog.admissionProcess && (
-                <article className="space-y-6 p-8 cut-corner-panel bg-[#f8fbff] border border-[#d8e8fb] shadow-sm">
+                <article className="space-y-6 p-6 sm:p-8 cut-corner-panel bg-[#f8fbff] border border-[#d8e8fb] shadow-sm">
                   <div className="flex items-center gap-4 mb-6">
                     <div className="h-0.5 w-12 bg-[#ffaf3a] cut-corner-badge" />
                     <h3 className="text-xl font-black text-[#0d315c] uppercase tracking-tight">Admission Process</h3>
@@ -405,8 +405,8 @@ export default function Program() {
         )}
 
         {/* 2. Career Pathways */}
-        <section className="relative bg-[#1b2d55] cut-corner-panel p-10 md:p-14 text-white shadow-md">
-          <div className="flex flex-col md:flex-row justify-between gap-12">
+        <section className="relative bg-[#1b2d55] cut-corner-panel p-6 sm:p-10 xl:p-14 text-white shadow-md">
+          <div className="flex flex-col xl:flex-row justify-between gap-10">
             <div className="flex-1 space-y-6">
               <div className="flex items-center gap-3">
                 <FaBriefcase className="text-[#ffaf3a]" size={24} />
@@ -425,7 +425,7 @@ export default function Program() {
                 </div>
               )}
             </div>
-            <div className="w-full md:w-[300px] shrink-0 flex flex-col gap-4">
+            <div className="w-full max-w-md xl:w-[300px] shrink-0 flex flex-col gap-4">
                <button onClick={handleApplyClick} className="bg-[#ffaf3a] hover:bg-[#e09930] text-[#0d315c] px-6 py-4 cut-corner-badge font-black text-[12px] uppercase tracking-widest shadow-md transition-all flex items-center justify-center gap-3">
                  Apply for this programme <FaArrowRight />
                </button>
@@ -444,14 +444,14 @@ export default function Program() {
 
         {/* 5. Industry Partners (Existing) */}
         {partners.length > 0 && !isPhd && (
-          <section className="p-8 cut-corner-panel bg-[#fefefe] border-2 border-[#eadcc3] shadow-[0_12px_28px_rgba(13,49,92,0.08)] relative overflow-hidden group">
+          <section className="p-5 sm:p-8 cut-corner-panel bg-[#fefefe] border-2 border-[#eadcc3] shadow-[0_12px_28px_rgba(13,49,92,0.08)] relative overflow-hidden group">
             <div className="absolute top-0 right-0 w-32 h-32 bg-[#e9d5b5]/30 cut-corner-badge -mr-16 -mt-16 transition-transform group-hover:scale-110" />
             <div className="relative z-10">
               <div className="flex items-center gap-3 mb-6">
                 <div className="h-2 w-10 cut-corner-underline bg-[#ffaf3a]" />
                 <h4 className="text-[13px] font-black text-[#0d315c] uppercase tracking-[0.3em]">Industry Specializations</h4>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
                 {partners.map((partner: any, idx: number) => (
                   <button
                     key={idx}

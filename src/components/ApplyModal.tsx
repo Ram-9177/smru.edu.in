@@ -74,7 +74,7 @@ export default function ApplyModal({ open, onClose }) {
       onClick={onClose}
     >
       <div
-        className="relative min-h-screen w-full flex items-center justify-center p-3 sm:p-6 animate-[modal-in_0.2s_ease-out]"
+        className="relative min-h-[100dvh] w-full flex items-center justify-center p-3 sm:p-6 animate-[modal-in_0.2s_ease-out]"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -90,7 +90,7 @@ export default function ApplyModal({ open, onClose }) {
             <div
               id={CTPL_CONTAINER_ID}
               form-id={ENQUIRY_CTPL_FORM_ID}
-              className="min-h-[180px] flex items-center justify-center p-4 sm:p-0 max-h-[calc(100vh-7rem)] overflow-y-auto overflow-x-hidden"
+              className="min-h-[180px] flex items-center justify-center p-4 sm:p-0 max-h-[calc(100dvh-7rem)] overflow-y-auto overflow-x-hidden"
             />
           </div>
         </div>

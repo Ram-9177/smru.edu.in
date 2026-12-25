@@ -4,6 +4,23 @@ Dated record of every implementation batch, newest first. The rules live in `PRO
 history. Each entry: what changed, why, what was verified, what was deliberately left. Entries before
 17 September 2026 are the phase log carried over verbatim from the former `REMEDIATION_SUMMARY.md`.
 
+## 2026-12-25 — Layout, scrolling and section bar on every screen size (branch `fix/responsive-layout`)
+
+- Asked for by the owner: the site did not fit every device, scrolling misbehaved and the section bar was not right.
+- Section bar: the Ph.D. page and the School of Law page now share one component, `src/components/SectionNav.tsx`. It sits
+  right under the header at every size, marks the section being read, and slides sideways on phones, where the Ph.D. page
+  had none.
+- Scrolling: a new page starts at the top at once; Back, Forward and Reload keep the place; `#section` links stop below the
+  header and the section bar; the page behind an open menu or pop-up stays still. Pages no longer scroll on their own.
+- Header: its height lives in one place (`--site-header-full`, `--site-header` in `globals.css`; `AppShell` sets
+  `data-site-header`). Anything that sticks under the header uses it. Doubled space under the header is gone, landscape phones get a
+  shorter header, and the Schools and Admissions menus scroll inside short windows.
+- Fit: words no longer break letter by letter; tables read as cards on phones (`.table-stack` with `data-label`); the side column of
+  course and school pages moves beside the text from 1280px, not 1024px; Ph.D. dates and fees are no longer cut; the home
+  page's school pictures show whole; the careers poster shows whole.
+- Wording, links, headings and structured data were not changed on purpose. `ScrollToTop` tests follow the new rules, with one new test.
+- Not checked: a real iPhone or Safari (Chrome at phone and tablet sizes was used).
+
 ## 2026-12-25 — Pop-up scrolls; departments locked too (branch `fix/popup-and-school-lock`)
 
 - On phones and laptops with a short screen the pop-up cut the form off: it did not scroll, the page behind it did, and the

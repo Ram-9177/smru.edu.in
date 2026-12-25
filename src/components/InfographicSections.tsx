@@ -388,7 +388,7 @@ export function WindingRoadTimeline({ items, className = "" }: { items: StepItem
                       {item.icon || idx + 1}
                     </span>
                     <div>
-                      <h3 className="text-[1.05rem] md:text-[1.15rem] font-extrabold uppercase tracking-tight text-[#0d315c] leading-[1.2]">
+                      <h3 className="text-[clamp(0.78rem,4.1vw,1.05rem)] md:text-[1.15rem] font-extrabold uppercase tracking-tight text-[#0d315c] leading-[1.2]">
                         {item.title}
                       </h3>
                       {item.desc ? <p className="mt-2 text-[13.5px] md:text-[14px] leading-relaxed text-slate-600">{item.desc}</p> : null}

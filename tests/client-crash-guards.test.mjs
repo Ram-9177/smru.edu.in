@@ -112,17 +112,17 @@ test('closing enquiry cancels delayed widget initialization', async () => {
 
 test('shared scroll handler ignores malformed fragments and preserves valid encoded anchors', async () => {
   const t = timers(), h = hooks(), listeners = new Map(), ids = [];
-  const window = { location: { hash: '#%E0%A4%A' }, addEventListener: (type, fn) => listeners.set(type, fn), removeEventListener() {}, scrollTo() {} };
+  const window = { location: { hash: '#%E0%A4%A', pathname: '/' }, addEventListener: (type, fn) => listeners.set(type, fn), removeEventListener() {}, scrollTo() {} };
   const document = { getElementById: id => { ids.push(id); return { scrollIntoView() {} }; } };
   const { default: ScrollToTop } = await load('src/components/ScrollToTop.tsx', { window, document, setTimeout: t.setTimeout, clearTimeout: t.clearTimeout }, { react: h.react, 'next/navigation': { usePathname: () => '/' } });
   ScrollToTop({});
-  let cleanup;
-  assert.doesNotThrow(() => { cleanup = h.effects[0](); });
+  const [listen, onPage] = h.effects;
+  listen();
+  assert.doesNotThrow(onPage);
   assert.equal(t.pending.size, 0);
   window.location.hash = '#campus%20life';
-  listeners.get('hashchange')(); t.flush();
+  onPage(); t.flush();
   assert.deepEqual(ids, ['campus life']);
-  cleanup();
 });
 
 test('homepage hash retries ignore malformed fragments and retain valid anchor offset', async () => {

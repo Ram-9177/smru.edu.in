@@ -67,12 +67,12 @@ export default function SchoolsMegaMenu({
 
   return (
     <div 
-      className="fixed top-[104px] lg:top-[116px] left-1/2 -translate-x-1/2 w-[95vw] max-w-[1100px] bg-white shadow-[0_20px_50px_rgba(0,0,0,0.3)] border border-slate-200 cut-corner-panel overflow-hidden flex animate-in fade-in slide-in-from-top-2 duration-200"
+      className="fixed top-[104px] lg:top-[116px] left-1/2 -translate-x-1/2 w-[95vw] max-w-[1100px] max-h-[calc(100dvh-132px)] bg-white shadow-[0_20px_50px_rgba(0,0,0,0.3)] border border-slate-200 cut-corner-panel overflow-hidden flex animate-in fade-in slide-in-from-top-2 duration-200"
       onMouseLeave={onMouseLeave}
     >
-      <div className="w-[300px] shrink-0 bg-slate-50 border-r border-slate-100 p-8 flex flex-col">
-        <h3 className="text-[10px] font-black uppercase tracking-[0.3em] mb-8 text-slate-400 border-b border-slate-100 pb-2">Academic Units</h3>
-        <div className="flex flex-col gap-1 flex-grow overflow-y-auto pr-2 custom-scrollbar">
+      <div className="w-[300px] shrink-0 overflow-y-auto bg-slate-50 border-r border-slate-100 px-8 py-6 flex flex-col">
+        <h3 className="text-[10px] font-black uppercase tracking-[0.3em] mb-4 text-slate-400 border-b border-slate-100 pb-2">Academic Units</h3>
+        <div className="flex flex-col gap-1 flex-grow pr-2">
           {schools.map((s) => {
               const sSlug = safeSlug(s.slug, s.name);
               const isActive = activeSlug === sSlug;
@@ -84,7 +84,7 @@ export default function SchoolsMegaMenu({
                     setActiveSchoolSlug(sSlug);
                   }}
                   onClick={closeMenu}
-                  className={`text-left px-5 py-3.5 rounded-lg font-black text-[11px] uppercase tracking-wider transition-all flex items-center justify-between group ${
+                  className={`text-left px-5 py-3 rounded-lg font-black text-[11px] uppercase tracking-wider transition-all flex items-center justify-between group ${
                     isActive ? "bg-[#0d315c] text-white shadow-md translate-x-2" : "text-slate-500 hover:bg-slate-100 hover:text-[#0d315c]"
                   }`}
                 >
@@ -95,7 +95,7 @@ export default function SchoolsMegaMenu({
             })}
         </div>
 
-        <div className="mt-8 pt-6 border-t border-white/20">
+        <div className="mt-4 pt-4 border-t border-slate-200">
           <Link prefetch={false} 
             href={academicStructureHref}
             onClick={closeMenu}
@@ -112,7 +112,7 @@ export default function SchoolsMegaMenu({
         </div>
       </div>
 
-      <div className="flex-grow p-6 overflow-y-auto max-h-[70vh] bg-slate-50/20">
+      <div className="flex-grow p-6 overflow-y-auto bg-slate-50/20">
         <div className="mb-5">
           <p className="text-[#019e6e] text-[9px] font-black uppercase tracking-[0.2em] mb-1.5">{activeSchool?.name}</p>
           <h2 className="text-[24px] font-black text-[#0d315c] tracking-tight leading-none">Programs by Level</h2>

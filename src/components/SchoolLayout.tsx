@@ -41,7 +41,7 @@ export default function SchoolLayout({
   return (
     <div className="min-h-screen bg-[linear-gradient(180deg,#f3f7fc_0%,#eef3f9_100%)]">
       {/* ================= HERO ================= */}
-      <section className="relative text-[#0d315c] pt-[130px] pb-12 md:pt-[160px] md:pb-20 px-4 sm:px-6 md:px-8 text-center overflow-hidden bg-[#f3f8ff]">
+      <section className="relative text-[#0d315c] pt-8 pb-10 md:pt-14 md:pb-16 px-4 sm:px-6 md:px-8 text-center overflow-hidden bg-[#f3f8ff]">
         {/* Subtle grid and glows texture */}
         <div className="absolute inset-0 opacity-[0.12] [background-image:linear-gradient(to_right,rgba(13,49,92,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(13,49,92,0.08)_1px,transparent_1px)] [background-size:40px_40px] pointer-events-none" />
         <div className="absolute inset-0 opacity-[0.16] [background-image:radial-gradient(rgba(13,49,92,0.1)_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
@@ -53,7 +53,7 @@ export default function SchoolLayout({
         {/* Gradient line integration with content area */}
         <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#0d315c]/10 to-transparent" />
         
-        <div className="max-w-5xl mx-auto relative z-20 px-4">
+        <div className="max-w-5xl mx-auto relative z-20 sm:px-4">
           <div className="mx-auto cut-corner-panel p-[1.5px] bg-gradient-to-br from-[#dbe8f8] via-[#e2eaf4] to-[#c4d7ec] shadow-[0_20px_50px_rgba(13,49,92,0.05)] hover:shadow-[0_24px_60px_rgba(13,49,92,0.09)] hover:scale-[1.01] transition-all duration-300">
             <div className="cut-corner-panel bg-white/85 backdrop-blur-md p-6 sm:p-8 md:p-12">
               {/* Breadcrumbs */}
@@ -83,10 +83,10 @@ export default function SchoolLayout({
 
               <h1 className={`font-black font-outfit mb-3 tracking-tight leading-[0.95] uppercase mx-auto max-w-[98%] text-[#0d315c] ${
                 title.length > 40 
-                  ? "text-[clamp(1.5rem,4.5vw,3rem)]" 
+                  ? "text-[clamp(1.25rem,5.6vw,1.5rem)] sm:text-[clamp(1.5rem,4.5vw,3rem)]" 
                   : title.length > 28
-                    ? "text-[clamp(1.85rem,5.5vw,3.8rem)]"
-                    : "text-[clamp(2.2rem,6.5vw,4.8rem)]"
+                    ? "text-[clamp(1.35rem,7vw,1.85rem)] sm:text-[clamp(1.85rem,5.5vw,3.8rem)]"
+                    : "text-[clamp(1.65rem,8.4vw,2.2rem)] sm:text-[clamp(2.2rem,6.5vw,4.8rem)]"
               }`}>
                 {title}
               </h1>
@@ -106,11 +106,11 @@ export default function SchoolLayout({
       </section>
 
       {/* Main Grid */}
-      <div className="max-w-7xl mx-auto px-5 md:px-8 lg:px-16 py-10 md:py-12">
-        <div className="bg-[#fdfefe] cut-corner-panel shadow-[0_20px_44px_rgba(13,49,92,0.12)] border border-[#dbe6f3] overflow-hidden grid grid-cols-1 lg:grid-cols-[280px,1fr]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-5 md:px-8 xl:px-16 py-10 md:py-12">
+        <div className="bg-[#fdfefe] cut-corner-panel shadow-[0_20px_44px_rgba(13,49,92,0.12)] border border-[#dbe6f3] overflow-hidden grid grid-cols-1 lg:grid-cols-[240px,minmax(0,1fr)] xl:grid-cols-[280px,minmax(0,1fr)]">
           
           {/* Sidebar */}
-          <aside className="relative overflow-hidden bg-[linear-gradient(180deg,#123d72_0%,#0d315c_100%)] p-8 text-white">
+          <aside className="relative overflow-hidden bg-[linear-gradient(180deg,#123d72_0%,#0d315c_100%)] p-6 xl:p-8 text-white">
             {/* Sidebar premium textures */}
             <div className="absolute inset-0 opacity-[0.05] [background-image:linear-gradient(to_right,rgba(255,255,255,0.1)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.1)_1px,transparent_1px)] [background-size:20px_20px] pointer-events-none" />
             <div className="absolute inset-0 opacity-[0.08] [background-image:radial-gradient(rgba(255,255,255,0.1)_1px,transparent_1px)] [background-size:12px_12px] pointer-events-none" />
@@ -134,7 +134,7 @@ export default function SchoolLayout({
           </aside>
 
           {/* Body */}
-          <main className="relative p-5 sm:p-8 md:p-12 flex flex-col justify-between min-h-[420px] md:min-h-[500px] bg-[linear-gradient(180deg,#fbfdff_0%,#f7fbff_100%)] overflow-hidden">
+          <main className="relative p-5 sm:p-8 xl:p-12 flex flex-col justify-between min-h-[420px] md:min-h-[500px] bg-[linear-gradient(180deg,#fbfdff_0%,#f7fbff_100%)] overflow-hidden">
             {/* Body subtle grid pattern */}
             <div className="absolute inset-0 opacity-[0.03] [background-image:linear-gradient(to_right,rgba(13,49,92,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(13,49,92,0.06)_1px,transparent_1px)] [background-size:30px_30px] pointer-events-none" />
             <div className="absolute inset-0 opacity-[0.05] [background-image:radial-gradient(rgba(13,49,92,0.08)_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none" />

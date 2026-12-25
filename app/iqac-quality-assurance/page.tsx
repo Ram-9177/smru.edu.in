@@ -30,7 +30,7 @@ export default function IQACPage() {
         })}
       />
       <div className="min-h-screen bg-[#f8fbff] selection:bg-[#019e6e] selection:text-white">
-        <section className="relative pt-24 pb-16 md:pt-32 md:pb-24 px-6 overflow-hidden">
+        <section className="relative pt-12 pb-16 md:pt-20 md:pb-24 px-6 overflow-hidden">
           <div className="absolute inset-0 z-0">
             <div className="absolute inset-0 bg-white" />
             <div className="absolute inset-0 bg-[radial-gradient(at_0%_0%,rgba(1,158,110,0.08)_0,transparent_50%),radial-gradient(at_100%_0%,rgba(13,49,92,0.1)_0,transparent_50%)]" />

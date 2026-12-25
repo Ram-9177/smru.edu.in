@@ -74,7 +74,7 @@ function Field({ field, value, error, onChange, describedBy }: { field: LeadFiel
     return (
       <div className="sm:col-span-2">
         <label htmlFor={id} className="flex items-start gap-3 cursor-pointer">
-          <input type="checkbox" {...common} checked={value === true} onChange={(e) => onChange(e.target.checked)} className="mt-1 h-4 w-4 accent-[#019e6e]" />
+          <input type="checkbox" {...common} checked={value === true} onChange={(e) => onChange(e.target.checked)} className="mt-1 h-4 w-4 shrink-0 accent-[#019e6e]" />
           <span className="text-sm font-semibold text-[#0d315c]">{field.label}{field.required && <span className="ml-1 text-[#c2410c]" aria-hidden="true">*</span>}</span>
         </label>
         {help}{err}
@@ -272,7 +272,7 @@ export default function LeadFormModal({ open, onClose, formKey, heading, facts =
         className="relative flex w-full max-w-4xl max-h-[94vh] supports-[height:1dvh]:max-h-[94dvh] overflow-hidden bg-white shadow-[0_40px_120px_-20px_rgba(0,0,0,0.55)] rounded-t-2xl sm:rounded-2xl"
       >
         {/* Side panel: what this is, and a human to call */}
-        <aside className="relative hidden w-[17rem] shrink-0 md:flex flex-col justify-between bg-[#0d315c] p-7 text-white overflow-hidden">
+        <aside className="relative hidden w-[17rem] shrink-0 md:flex flex-col justify-between bg-[#0d315c] p-7 text-white overflow-x-hidden overflow-y-auto [@media(max-height:500px)]:p-5">
           <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#019e6e]/25 blur-2xl" aria-hidden="true" />
           <div className="relative">
             <p className="text-[10px] font-black uppercase tracking-[0.3em] text-[#ffaf3a]">St. Mary&apos;s University</p>
@@ -288,7 +288,7 @@ export default function LeadFormModal({ open, onClose, formKey, heading, facts =
               </dl>
             )}
           </div>
-          <div className="relative mt-8 border-t border-white/15 pt-5">
+          <div className="relative mt-8 border-t border-white/15 pt-5 [@media(max-height:500px)]:mt-4 [@media(max-height:500px)]:pt-3">
             <p className="mb-2 text-[10px] font-black uppercase tracking-[0.2em] text-white/55">Talk to a counsellor</p>
             {contactBlock}
           </div>
@@ -298,7 +298,7 @@ export default function LeadFormModal({ open, onClose, formKey, heading, facts =
         <div className="flex min-w-0 flex-1 flex-col">
           <header className="flex shrink-0 items-start justify-between gap-4 border-b border-[#eef4fb] px-6 py-5 sm:px-8">
             <div>
-              <p className="text-[10px] font-black uppercase tracking-[0.25em] text-[#017a55] md:hidden">{keepRanges(heading)}</p>
+              {heading !== title && <p className="text-[10px] font-black uppercase tracking-[0.25em] text-[#017a55] md:hidden">{keepRanges(heading)}</p>}
               <h2 id={titleId} className="text-xl sm:text-2xl font-black tracking-tight text-[#0d315c]">
                 {phase.name === "done" ? phase.thankYou.title : title}
               </h2>
@@ -361,7 +361,7 @@ export default function LeadFormModal({ open, onClose, formKey, heading, facts =
                   {form.consent && (
                     <div className="sm:col-span-2">
                       <label htmlFor="lead-consent" className="flex cursor-pointer items-start gap-3 rounded-lg border border-[#eef4fb] bg-[#f8fbff] p-4">
-                        <input id="lead-consent" type="checkbox" checked={consent} onChange={(e) => { setConsent(e.target.checked); setErrors((p) => { const n = { ...p }; delete n.__consent; return n; }); }} className="mt-1 h-4 w-4 accent-[#019e6e]" aria-invalid={Boolean(errors.__consent)} />
+                        <input id="lead-consent" type="checkbox" checked={consent} onChange={(e) => { setConsent(e.target.checked); setErrors((p) => { const n = { ...p }; delete n.__consent; return n; }); }} className="mt-1 h-4 w-4 shrink-0 accent-[#019e6e]" aria-invalid={Boolean(errors.__consent)} />
                         <span className="text-sm font-medium leading-relaxed text-slate-700">{form.consent.text}{form.consent.required && <span className="ml-1 text-[#c2410c]" aria-hidden="true">*</span>}</span>
                       </label>
                       {errors.__consent && <span role="alert" className="mt-1.5 block text-xs font-bold text-red-600">{errors.__consent}</span>}

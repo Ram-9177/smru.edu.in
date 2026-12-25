@@ -105,7 +105,7 @@ export default function UgcProforma() {
   return (
     <div className="min-h-screen bg-[#f8fbff] selection:bg-[#019e6e] selection:text-white">
       {/* ================= HERO: the file as submitted ================= */}
-      <section className="relative pt-24 pb-14 md:pt-32 md:pb-20 px-6 overflow-hidden">
+      <section className="relative pt-12 pb-14 md:pt-20 md:pb-20 px-6 overflow-hidden">
         <div className="absolute inset-0 z-0" aria-hidden="true">
           <div className="absolute inset-0 bg-white" />
           <div className="absolute inset-0 bg-[radial-gradient(at_0%_0%,rgba(1,158,110,0.08)_0,transparent_50%),radial-gradient(at_100%_0%,rgba(13,49,92,0.1)_0,transparent_50%)]" />
@@ -233,7 +233,7 @@ export default function UgcProforma() {
             </div>
           </div>
 
-          <div className="sticky top-20 z-20 -mx-2 px-2 py-3 bg-white/95 backdrop-blur-md border-b border-[#eef4fb] mb-6">
+          <div className="z-20 md:sticky md:top-[calc(var(--site-header)-1px)] md:transition-[top] md:duration-500 -mx-2 px-2 py-3 bg-white/95 backdrop-blur-md border-b border-[#eef4fb] mb-6">
             <div className="flex flex-col lg:flex-row gap-3 lg:items-center">
               <label className="relative flex-1 max-w-xl">
                 <span className="sr-only">Search the index of documents</span>

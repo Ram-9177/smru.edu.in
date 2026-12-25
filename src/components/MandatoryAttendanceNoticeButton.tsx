@@ -77,7 +77,7 @@ export default function MandatoryAttendanceNoticeButton() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="attendance-notice-heading"
-            className="relative w-full max-w-4xl max-h-[calc(100vh-1.5rem)] sm:max-h-[calc(100vh-3rem)]"
+            className="relative w-full max-w-4xl max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)]"
           >
             <button
               ref={closeRef}
@@ -88,7 +88,7 @@ export default function MandatoryAttendanceNoticeButton() {
             >
               <FaTimes aria-hidden="true" />
             </button>
-            <div className="max-h-[calc(100vh-1.5rem)] overflow-y-auto rounded-2xl sm:max-h-[calc(100vh-3rem)]">
+            <div className="max-h-[calc(100dvh-1.5rem)] overflow-y-auto rounded-2xl sm:max-h-[calc(100dvh-3rem)]">
               <MandatoryAttendanceNotice />
             </div>
           </div>

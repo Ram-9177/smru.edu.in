@@ -30,7 +30,7 @@ export default function AntiRaggingPage() {
         })}
       />
       <div className="min-h-screen bg-[#f8fbff] selection:bg-[#019e6e] selection:text-white">
-        <section className="relative pt-24 pb-16 md:pt-32 px-6 overflow-hidden">
+        <section className="relative pt-12 pb-16 md:pt-20 px-6 overflow-hidden">
           <div className="smru-container relative z-10">
             <div className="flex flex-col items-center text-center">
               <div className="mb-8 inline-flex items-center gap-3 border border-red-200 bg-red-50 px-5 py-2.5 cut-corner-badge shadow-sm">

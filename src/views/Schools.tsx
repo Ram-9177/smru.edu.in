@@ -82,7 +82,7 @@ export default function Schools() {
   return (
     <div className="min-h-screen bg-[#f5f9ff]">
       {/* ================= HERO ================= */}
-      <section className="relative text-[#0d315c] pt-20 md:pt-28 pb-12 overflow-hidden">
+      <section className="relative text-[#0d315c] pt-10 md:pt-16 pb-12 overflow-hidden">
         {/* Premium Atmospheric 'Mesh' Gradient */}
         <div className="absolute inset-0 bg-[#f8fafc]" />
         

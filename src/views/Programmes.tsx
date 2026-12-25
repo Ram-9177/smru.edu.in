@@ -43,7 +43,7 @@ export default function Programmes({ groups, total }: { groups: SchoolGroup[]; t
   const shownCount = filtered.reduce((sum, group) => sum + group.programmes.length, 0);
 
   return (
-    <div className="min-h-screen bg-[linear-gradient(180deg,#f4f9ff_0%,#f9fbff_100%)] pt-[120px] lg:pt-[136px] pb-20">
+    <div className="min-h-screen bg-[linear-gradient(180deg,#f4f9ff_0%,#f9fbff_100%)] pt-10 lg:pt-14 pb-20">
       <section className="px-4">
         <div className="mx-auto max-w-6xl">
           <p className="text-[11px] font-black uppercase tracking-[0.35em] text-[#019e6e]">Programme catalogue</p>
@@ -112,7 +112,7 @@ export default function Programmes({ groups, total }: { groups: SchoolGroup[]; t
                   </Link>
                 </div>
                 <div className="mt-5 overflow-x-auto">
-                  <table className="w-full min-w-[680px] border-collapse text-left text-sm">
+                  <table className="table-stack w-full md:min-w-[680px] border-collapse text-left text-sm">
                     <thead>
                       <tr className="text-[11px] uppercase tracking-wider text-slate-500">
                         <th className="px-3 py-2 font-black">Programme</th>
@@ -130,9 +130,9 @@ export default function Programmes({ groups, total }: { groups: SchoolGroup[]; t
                             </Link>
                             <span className="block text-xs font-medium text-slate-500">{programme.departmentName}</span>
                           </td>
-                          <td className="px-3 py-3 text-slate-600">{programme.categoryLabel}</td>
-                          <td className="px-3 py-3 text-slate-600">{programme.duration || "See page"}</td>
-                          <td className="px-3 py-3 text-slate-600">{programme.feeLabel}</td>
+                          <td data-label="Level" className="px-3 py-3 text-slate-600">{programme.categoryLabel}</td>
+                          <td data-label="Duration" className="px-3 py-3 text-slate-600">{programme.duration || "See page"}</td>
+                          <td data-label="Annual fee" className="px-3 py-3 text-slate-600">{programme.feeLabel}</td>
                         </tr>
                       ))}
                     </tbody>

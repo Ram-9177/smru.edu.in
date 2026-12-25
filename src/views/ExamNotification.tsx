@@ -13,7 +13,7 @@ import { PAGES_LAST_REVIEWED, PHD_ENTRANCE_NOTE } from "@/lib/shared/site-consta
 
 export default function ExamNotification() {
   return (
-    <main className="min-h-screen bg-[#f4f8fc] px-4 pb-24 pt-36 text-[#0d315c] md:pt-44">
+    <main className="min-h-screen bg-[#f4f8fc] px-4 pb-24 pt-10 text-[#0d315c] md:pt-16">
       <section className="mx-auto max-w-5xl overflow-hidden cut-corner-panel border border-[#dbe8f8] bg-white shadow-[0_28px_70px_rgba(13,49,92,0.1)]">
         <div className="bg-[#0d315c] px-6 py-12 text-center text-white md:px-12 md:py-16">
           <div className="mx-auto flex h-16 w-16 items-center justify-center cut-corner-badge bg-[#ffaf3a] text-2xl text-[#0d315c]">
@@ -22,7 +22,7 @@ export default function ExamNotification() {
           <p className="mt-7 text-[10px] font-black uppercase tracking-[0.3em] text-[#ffcf7a]">
             Admissions Office Update
           </p>
-          <h1 className="mt-3 text-3xl font-black uppercase tracking-tight md:text-5xl">
+          <h1 className="mt-3 text-[clamp(1.5rem,7.5vw,1.875rem)] font-black uppercase tracking-tight md:text-5xl">
             Entrance Exam Announcement
           </h1>
           <p className="mx-auto mt-5 max-w-3xl text-base font-semibold leading-8 text-white/75">

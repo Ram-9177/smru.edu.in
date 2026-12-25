@@ -54,7 +54,7 @@ export default async function Page(props: { params: Promise<{ slug: string }> })
   if (!config) notFound();
   if (!SHOW_PUBLIC_INFO_PAGES) {
     return (
-      <main className="min-h-screen bg-[linear-gradient(180deg,#f4f9ff_0%,#f9fbff_100%)] pt-[120px] lg:pt-[136px] pb-16">
+      <main className="min-h-screen bg-[linear-gradient(180deg,#f4f9ff_0%,#f9fbff_100%)] pt-10 lg:pt-14 pb-16">
         <section className="px-4">
           <div className="mx-auto max-w-4xl rounded-[2.5rem] border border-[#dce7f3] bg-white px-6 py-12 text-center shadow-[0_24px_44px_rgba(13,49,92,0.08)] md:px-12">
             <p className="text-[11px] font-black uppercase tracking-[0.35em] text-[#019e6e]">Page Unavailable</p>

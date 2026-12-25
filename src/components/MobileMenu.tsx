@@ -15,18 +15,18 @@ const MobileAccordionItem = ({ group, closeMenu }) => {
         <div>
           <button 
             onClick={() => setExpanded(!expanded)}
-            className="w-full flex items-center justify-between py-6 group"
+            className="w-full flex items-center justify-between py-5 [@media(max-height:560px)]:py-2.5 group"
           >
             <span className={`text-[18px] font-bold tracking-tight transition-colors ${expanded ? "text-[#019e6e]" : "text-[#0d315c]"}`}>
               {group.title}
             </span>
-            <span className={`text-[#0d315c] transition-transform duration-300 ${expanded ? "rotate-180" : ""}`}>
+            <span className={`text-[#0d315c] transition-transform duration-300 ${expanded ? "" : "rotate-180"}`}>
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                 <polyline points="18 15 12 9 6 15" />
               </svg>
             </span>
           </button>
-          <ul className={`space-y-6 pl-6 overflow-hidden transition-all duration-300 ${expanded ? "max-h-[500px] opacity-100 pb-8" : "max-h-0 opacity-0"}`}>
+          <ul className={`space-y-2 pl-6 overflow-hidden transition-all duration-300 ${expanded ? "max-h-[500px] opacity-100 pb-8" : "max-h-0 opacity-0"}`}>
             {group.links.map((link, lIdx) => (
               <li key={lIdx}>
                 {link.external ? (
@@ -62,7 +62,7 @@ const MobileAccordionItem = ({ group, closeMenu }) => {
             closeMenu();
             navigate.push(group.to);
           }}
-          className="block text-left w-full text-[18px] font-bold text-[#0d315c] py-6 hover:text-[#019e6e] transition-colors"
+          className="block text-left w-full text-[18px] font-bold text-[#0d315c] py-5 [@media(max-height:560px)]:py-2.5 hover:text-[#019e6e] transition-colors"
         >
           {group.title}
         </button>
@@ -74,7 +74,7 @@ const MobileAccordionItem = ({ group, closeMenu }) => {
 export default function MobileMenu({ isOpen, closeMenu, openApply }) {
   return (
     <div 
-      className={`fixed inset-0 z-[10000] lg:hidden transition-all duration-300 ${isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"}`}
+      className={`fixed inset-0 z-[10000] lg:hidden transition-all duration-300 ${isOpen ? "opacity-100 pointer-events-auto" : "invisible opacity-0 pointer-events-none"}`}
     >
       {/* Backdrop */}
       <div 
@@ -88,7 +88,7 @@ export default function MobileMenu({ isOpen, closeMenu, openApply }) {
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button Header */}
-        <div className="flex items-center justify-end px-6 py-5 shrink-0">
+        <div className="flex items-center justify-end px-6 py-4 [@media(max-height:560px)]:py-1 shrink-0">
           <button 
             onClick={closeMenu}
             className="w-11 h-11 rounded-full bg-slate-50 flex items-center justify-center text-[#0d315c] hover:bg-slate-100 active:scale-90 transition-all duration-200"
@@ -102,7 +102,7 @@ export default function MobileMenu({ isOpen, closeMenu, openApply }) {
         </div>
 
         {/* Sidebar Content: Accordion Menu */}
-        <div className="flex-grow overflow-y-auto px-5 sm:px-8">
+        <div className="min-h-0 flex-grow overflow-y-auto overscroll-contain px-5 sm:px-8">
           <nav className="divide-y divide-slate-100">
             {[
               { title: "Home", to: "/" },
@@ -139,18 +139,18 @@ export default function MobileMenu({ isOpen, closeMenu, openApply }) {
         </div>
 
         {/* Sidebar Bottom: Enquire Now & Footer */}
-        <div className="px-5 sm:px-8 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-6 shrink-0 border-t border-slate-50 mt-auto">
+        <div className="px-5 sm:px-8 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-5 [@media(max-height:560px)]:pt-3 [@media(max-height:560px)]:pb-3 shrink-0 border-t border-slate-100 mt-auto">
           <button 
             onClick={() => {
               openApply();
               closeMenu();
             }}
             aria-label={`Enquire for ${ADMISSIONS_YEAR} Admissions`}
-            className="w-full py-4 bg-[#019e6e] text-white rounded-[12px] font-black text-[14px] uppercase tracking-widest shadow-lg shadow-[#019e6e]/20 hover:bg-[#0fa571] active:scale-95 transition-all mb-6"
+            className="w-full py-4 [@media(max-height:560px)]:py-2.5 bg-[#019e6e] text-white rounded-[12px] font-black text-[14px] uppercase tracking-widest shadow-lg shadow-[#019e6e]/20 hover:bg-[#0fa571] active:scale-95 transition-all mb-4 [@media(max-height:560px)]:mb-0"
           >
             ENQUIRE NOW
           </button>
-          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest text-center">
+          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest text-center [@media(max-height:560px)]:hidden">
             © {new Date().getFullYear()} ST. MARY&apos;S REHABILITATION UNIVERSITY
           </p>
         </div>

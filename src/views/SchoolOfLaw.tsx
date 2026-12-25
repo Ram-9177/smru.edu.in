@@ -23,6 +23,7 @@ import Link from "next/link";
 import CourseLock from "@/components/CourseLock";
 import useOpenApply from "../hooks/useOpenApply";
 import UniversitySectionHeader from "../components/UniversitySectionHeader";
+import SectionNav from "../components/SectionNav";
 import CtplFormWidget from "../components/CtplFormWidget";
 
 const LAW_CTPL_FORM_ID = "1c76a1c8dbc7278676884e00e5a46d7f54115d6b49a81b2210941f1a12f6771a";
@@ -36,14 +37,14 @@ const lawQuoteProfile = {
 };
 
 const sectionLinks = [
-  ["About", "#about"],
-  ["Programmes", "#programmes"],
-  ["Careers", "#careers"],
-  ["Facilities", "#facilities"],
-  ["Faculty", "#faculty"],
-  ["Admissions", "#admissions"],
-  ["Recognition", "#recognition"],
-  ["Contact", "#contact"],
+  { label: "About", id: "about" },
+  { label: "Programmes", id: "programmes" },
+  { label: "Careers", id: "careers" },
+  { label: "Facilities", id: "facilities" },
+  { label: "Faculty", id: "faculty" },
+  { label: "Admissions", id: "admissions" },
+  { label: "Recognition", id: "recognition" },
+  { label: "Contact", id: "contact" },
 ];
 
 const sectionScrollOffset = "scroll-mt-[150px] md:scroll-mt-[170px]";
@@ -363,32 +364,6 @@ export default function SchoolOfLaw() {
   const [selectedFaculty, setSelectedFaculty] = useState(null);
   const vmoItems = vmoTab === "Vision" ? visionItems : vmoTab === "Mission" ? missionItems : null;
 
-  const [scrollDir, setScrollDir] = useState("up");
-  const [lastScrollY, setLastScrollY] = useState(0);
-
-  useEffect(() => {
-    // Force scroll to top on mount to prevent browser jumping to footer or hash
-    window.scrollTo(0, 0);
-    const timeoutId = setTimeout(() => {
-      window.scrollTo({ top: 0, behavior: "instant" });
-    }, 50);
-    return () => clearTimeout(timeoutId);
-  }, []);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      if (currentScrollY > lastScrollY && currentScrollY > 100) {
-        setScrollDir("down");
-      } else {
-        setScrollDir("up");
-      }
-      setLastScrollY(currentScrollY);
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [lastScrollY]);
-
   useEffect(() => {
     const els = document.querySelectorAll("[data-reveal]");
     if (!("IntersectionObserver" in window)) {
@@ -437,9 +412,11 @@ export default function SchoolOfLaw() {
   );
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#f5f9ff] text-[#0d315c]">
-      {/* Hero Section starts from the top, covering the area under the main navbar */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#f3f8ff] to-[#e6effb] pt-[115px] pb-14 md:pt-[90px] md:pb-20">
+    <div className="min-h-screen overflow-x-clip bg-[#f5f9ff] text-[#0d315c]">
+      <SectionNav label="School of Law sections" tone="light" items={sectionLinks} />
+
+      {/* Hero */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#f3f8ff] to-[#e6effb] pt-8 pb-14 md:pt-12 md:pb-20">
         {/* Subtle grid and glows texture */}
         <div className="absolute inset-0 opacity-[0.04] bg-cover bg-center pointer-events-none mix-blend-multiply bg-[url('/assets/law/hero.webp')]" />
         <div className="absolute inset-0 opacity-[0.06] pointer-events-none mix-blend-multiply bg-[url('https://www.transparenttextures.com/patterns/cream-paper.png')]" />
@@ -452,28 +429,6 @@ export default function SchoolOfLaw() {
         
         {/* Gradient line integration with content area */}
         <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#0d315c]/10 to-transparent" />
-
-        {/* Internal Page Navigation - Glassmorphic Overlay */}
-        <nav 
-          aria-label="School of Law sections" 
-          className={`fixed left-0 right-0 z-[1500] border-b border-[#0d315c]/12 bg-white/95 px-3 py-2 shadow-[0_10px_30px_rgba(13,49,92,0.10)] backdrop-blur-sm transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] sm:px-4 sm:py-3 ${
-            scrollDir === "up" 
-              ? "top-[104px] lg:top-[116px]" 
-              : "top-0 md:top-0"
-          }`}
-        >
-          <div className="mx-auto flex max-w-7xl gap-2 overflow-x-auto whitespace-nowrap [scrollbar-width:none] sm:justify-center [&::-webkit-scrollbar]:hidden">
-            {sectionLinks.map(([label, href]) => (
-              <a
-                key={href}
-                href={href}
-                className="cut-corner-badge shrink-0 border border-[#0d315c]/10 px-3 py-2 text-[10px] font-black uppercase tracking-[0.12em] text-[#0d315c] transition-colors hover:border-[#ffaf3a] hover:bg-[#0d315c] hover:text-white sm:px-4 sm:text-[11px] sm:tracking-[0.14em]"
-              >
-                {label}
-              </a>
-            ))}
-          </div>
-        </nav>
 
         {/* Hero Content */}
         <div className="mx-auto max-w-7xl px-4 relative z-10">
