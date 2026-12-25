@@ -5,7 +5,9 @@ import { FaCheckCircle, FaExclamationTriangle, FaPaperPlane, FaPhoneAlt, FaEnvel
 import { DESK_PUBLIC_API } from "@/lib/shared/site-constants";
 import {
   fetchLeadForm,
+  dropStaleAnswers,
   leadSource,
+  optionsFor,
   submitLead,
   validateLeadAnswers,
   type LeadAnswers,
@@ -195,7 +197,8 @@ export default function LeadFormModal({ open, onClose, formKey, heading, facts =
   if (!open) return null;
 
   const setAnswer = (id: string, value: string | boolean) => {
-    setAnswers((prev) => ({ ...prev, [id]: value }));
+    // a list that follows this answer (the programmes of a school) loses a choice that is no longer in it
+    setAnswers((prev) => (form ? dropStaleAnswers(form, { ...prev, [id]: value }) : { ...prev, [id]: value }));
     if (errors[id]) setErrors((prev) => { const next = { ...prev }; delete next[id]; return next; });
   };
 
@@ -338,7 +341,7 @@ export default function LeadFormModal({ open, onClose, formKey, heading, facts =
                   {form.fields.map((field) => (
                     <Field
                       key={field.id}
-                      field={field}
+                      field={field.dependsOn ? { ...field, options: optionsFor(field, answers), placeholder: answers[field.dependsOn] ? field.placeholder : `Choose ${form.fields.find((f) => f.id === field.dependsOn)?.label.toLowerCase() || "the question above"} first` } : field}
                       value={answers[field.id]}
                       error={errors[field.id]}
                       onChange={(v) => setAnswer(field.id, v)}
