@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   FaFacebookF,
   FaInstagram,
@@ -11,7 +12,7 @@ import {
   FaEnvelope,
   FaChevronUp,
 } from "@/components/icons";
-import { SITE_CONTACT, SITE_CTA_LINKS, SITE_SOCIAL_LINKS } from "@/lib/shared/site-constants";
+import { SITE_CONTACT, SITE_SOCIAL_LINKS, resolveApplyLink } from "@/lib/shared/site-constants";
 import { getSchoolLandingPath } from "@/lib/shared/school-landing";
 import { getSeoAuthorityPage } from "@/lib/seo/authority-map";
 import { useLiveCms } from "@/lib/developer/useLiveCms";
@@ -26,6 +27,8 @@ export type FooterProps = {
 };
 
 const Footer = ({ schools, contact }: FooterProps) => {
+  const applyHref = resolveApplyLink({ pathname: usePathname() || "" });
+  const applyNewTab = !applyHref.startsWith("/");
   const livePages = useLiveCms()?.pages;
   const contactLine = livePages ? livePages.find((page) => page.id === "page-contact-primary")?.content : contact;
 
@@ -165,7 +168,7 @@ const Footer = ({ schools, contact }: FooterProps) => {
               <h4 className="text-[12px] font-black uppercase tracking-widest text-[#ffaf3a]">Admissions</h4>
               <nav aria-label="Admissions">
                 <ul className="grid grid-cols-1 gap-2 text-[13px] font-semibold text-white/50">
-                  <li><a href={SITE_CTA_LINKS.apply} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">Apply Now</a></li>
+                  <li><a href={applyHref} target={applyNewTab ? "_blank" : undefined} rel={applyNewTab ? "noopener noreferrer" : undefined} className="transition-colors hover:text-white">Apply Now</a></li>
                   <li><Link prefetch={false} href={authority.admissions} className="transition-colors hover:text-white">Admissions Overview</Link></li>
                   <li><Link prefetch={false} href={authority.phdAdmissions} className="transition-colors hover:text-white">Ph.D. Admissions</Link></li>
                   <li><Link prefetch={false} href={authority.brochure} className="transition-colors hover:text-white">Download Brochure</Link></li>

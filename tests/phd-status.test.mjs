@@ -57,7 +57,7 @@ test("no page states the Ph.D. status by hand", () => {
 
 test("while applications are open the Ph.D. page offers the application and leads with the current notification", () => {
   const page = readFileSync(path.join(root, "src/views/PhdAdmission.tsx"), "utf8");
-  assert.match(page, /PHD_APPLICATIONS_OPEN[\s\S]{0,200}PHD_APPLY_URL/);
+  assert.match(page, /PHD_APPLICATIONS_OPEN[\s\S]{0,200}setApplyOpen\(true\)/); // Apply opens the Desk's form (lead-form.test.mjs)
   // The July notice of the same year is a record: offered once, after the current one, under "Earlier Notices".
   const current = page.indexOf("PHD_NOTIFICATION_HREF");
   const earlier = page.indexOf("Earlier Notices");

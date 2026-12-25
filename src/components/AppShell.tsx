@@ -23,6 +23,9 @@ import {
   STICKY_CTA_HIDDEN_ROUTES,
   SITE_CONTACT,
   SITE_CTA_LINKS,
+  PHD_APPLY_HASH,
+  isPhdFormPage,
+  resolveApplyLink,
 } from "@/lib/shared/site-constants";
 import MobileMenu from "./MobileMenu";
 
@@ -62,6 +65,11 @@ function AppShellContent({
   const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
   const normalizedPathname = pathname?.replace(/\/+$/, "") || "/";
+  // On Ph.D. pages the sticky Apply opens the Desk-built Ph.D. form; elsewhere the admissions portal in a new tab.
+  const stickyApplyHref = resolveApplyLink({ pathname: normalizedPathname });
+  const stickyApplyNewTab = !stickyApplyHref.startsWith("/");
+  // The Ph.D. page has one form, the Desk's: the portal's enquiry and brochure forms are not offered there.
+  const showPortalForms = !isPhdFormPage(normalizedPathname);
   const isDeveloperPage = normalizedPathname.startsWith("/developer");
   const isPartnerPage = (() => {
     const segments = normalizedPathname.split("/").filter(Boolean);
@@ -285,38 +293,42 @@ function AppShellContent({
                 </a>
 
                  <a
-                  href={SITE_CTA_LINKS.apply}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={stickyApplyHref}
+                  target={stickyApplyNewTab ? "_blank" : undefined}
+                  rel={stickyApplyNewTab ? "noopener noreferrer" : undefined}
                   className="relative flex flex-col items-center justify-center w-[52px] py-2.5 cut-corner-badge border border-black/5 transition-all duration-300 hover:w-[68px] hover:translate-x-[-5px] active:scale-95 group/btn shadow-[0_4px_15px_rgba(0,0,0,0.08)] bg-gradient-to-br from-[#dbeafe] to-[#bfdbfe]"
                 >
                   <FaPaperPlane className="text-[14px] text-[#1e3a8a] drop-shadow-sm group-hover/btn:scale-110 transition-transform" />
                   <span className="text-[7px] font-extrabold mt-1 text-[#1e3a8a] uppercase tracking-tighter">Apply</span>
                 </a>
 
-                <button
-                  type="button"
-                  onClick={openApplyModal}
-                  className="relative flex flex-col items-center justify-center w-[52px] py-2.5 cut-corner-badge border border-black/5 transition-all duration-300 hover:w-[68px] hover:translate-x-[-5px] active:scale-95 group/btn shadow-[0_4px_15px_rgba(0,0,0,0.08)] bg-gradient-to-br from-[#ffedd5] to-[#fed7aa]"
-                >
-                  <FaHeadset className="text-[14px] text-[#9a3412] drop-shadow-sm group-hover/btn:scale-110 transition-transform" />
-                  <span className="text-[7px] font-extrabold mt-1 text-[#9a3412] uppercase tracking-tighter text-center">Enquiry</span>
-                </button>
+                {showPortalForms && (
+                  <button
+                    type="button"
+                    onClick={openApplyModal}
+                    className="relative flex flex-col items-center justify-center w-[52px] py-2.5 cut-corner-badge border border-black/5 transition-all duration-300 hover:w-[68px] hover:translate-x-[-5px] active:scale-95 group/btn shadow-[0_4px_15px_rgba(0,0,0,0.08)] bg-gradient-to-br from-[#ffedd5] to-[#fed7aa]"
+                  >
+                    <FaHeadset className="text-[14px] text-[#9a3412] drop-shadow-sm group-hover/btn:scale-110 transition-transform" />
+                    <span className="text-[7px] font-extrabold mt-1 text-[#9a3412] uppercase tracking-tighter text-center">Enquiry</span>
+                  </button>
+                )}
 
-                <button
-                  type="button"
-                  onClick={() => openMerittoModal()}
-                  className="relative flex flex-col items-center justify-center w-[52px] py-2.5 cut-corner-badge border border-black/5 transition-all duration-300 hover:w-[68px] hover:translate-x-[-5px] active:scale-95 group/btn shadow-[0_4px_15px_rgba(0,0,0,0.08)] bg-gradient-to-br from-[#fee2e2] to-[#fecaca]"
-                >
-                  <FaFileDownload className="text-[14px] text-[#991b1b] drop-shadow-sm group-hover/btn:scale-110 transition-transform" />
-                  <span className="text-[7px] font-extrabold mt-1 text-[#991b1b] uppercase tracking-tighter">Brochure</span>
-                </button>
+                {showPortalForms && (
+                  <button
+                    type="button"
+                    onClick={() => openMerittoModal()}
+                    className="relative flex flex-col items-center justify-center w-[52px] py-2.5 cut-corner-badge border border-black/5 transition-all duration-300 hover:w-[68px] hover:translate-x-[-5px] active:scale-95 group/btn shadow-[0_4px_15px_rgba(0,0,0,0.08)] bg-gradient-to-br from-[#fee2e2] to-[#fecaca]"
+                  >
+                    <FaFileDownload className="text-[14px] text-[#991b1b] drop-shadow-sm group-hover/btn:scale-110 transition-transform" />
+                    <span className="text-[7px] font-extrabold mt-1 text-[#991b1b] uppercase tracking-tighter">Brochure</span>
+                  </button>
+                )}
             </div>
           </div>
 
           <div className="lg:hidden fixed left-2 right-2 sm:left-3 sm:right-3 z-[1200] pointer-events-none pb-[env(safe-area-inset-bottom)] bottom-2">
             <div 
-              className="grid grid-cols-5 gap-1 overflow-hidden cut-corner-panel border border-white/40 bg-white/88 p-1 shadow-[0_12px_28px_rgba(0,0,0,0.14)] backdrop-blur-xl pointer-events-auto"
+              className={`grid ${showPortalForms ? "grid-cols-5" : "grid-cols-3"} gap-1 overflow-hidden cut-corner-panel border border-white/40 bg-white/88 p-1 shadow-[0_12px_28px_rgba(0,0,0,0.14)] backdrop-blur-xl pointer-events-auto`}
             >
               <a
                 href={SITE_CTA_LINKS.whatsapp}
@@ -337,32 +349,36 @@ function AppShellContent({
               </a>
 
               <a
-                href={SITE_CTA_LINKS.apply}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={stickyApplyHref}
+                target={stickyApplyNewTab ? "_blank" : undefined}
+                rel={stickyApplyNewTab ? "noopener noreferrer" : undefined}
                 className="min-w-0 flex flex-col items-center justify-center cut-corner-badge bg-gradient-to-br from-[#eff6ff] to-[#dbeafe] py-1.5 sm:py-2 transition-all active:scale-90"
             >
                 <FaPaperPlane className="text-[13px] text-[#1e3a8a]" />
                 <span className="mt-1 max-w-full truncate text-center text-[clamp(6px,1.55vw,7px)] font-black uppercase tracking-tight leading-none text-[#1e3a8a]">Apply</span>
               </a>
 
-              <button
-                type="button"
-                onClick={openApplyModal}
-                className="min-w-0 flex flex-col items-center justify-center cut-corner-badge bg-gradient-to-br from-[#fff7ed] to-[#ffedd5] py-1.5 sm:py-2 transition-all active:scale-90"
-              >
-                <FaHeadset className="text-[13px] text-[#9a3412]" />
-                <span className="mt-1 max-w-full truncate text-center text-[clamp(6px,1.55vw,7px)] font-black uppercase tracking-tight leading-none text-[#9a3412]">Enquiry</span>
-              </button>
+              {showPortalForms && (
+                <button
+                  type="button"
+                  onClick={openApplyModal}
+                  className="min-w-0 flex flex-col items-center justify-center cut-corner-badge bg-gradient-to-br from-[#fff7ed] to-[#ffedd5] py-1.5 sm:py-2 transition-all active:scale-90"
+                >
+                  <FaHeadset className="text-[13px] text-[#9a3412]" />
+                  <span className="mt-1 max-w-full truncate text-center text-[clamp(6px,1.55vw,7px)] font-black uppercase tracking-tight leading-none text-[#9a3412]">Enquiry</span>
+                </button>
+              )}
 
-              <button
-                type="button"
-                onClick={() => openMerittoModal()}
-                className="min-w-0 flex flex-col items-center justify-center cut-corner-badge bg-gradient-to-br from-[#fef2f2] to-[#fee2e2] py-1.5 sm:py-2 transition-all active:scale-90"
-              >
-                <FaFileDownload className="text-[13px] text-[#991b1b]" />
-                <span className="mt-1 max-w-full truncate text-center text-[clamp(6px,1.55vw,7px)] font-black uppercase tracking-tight leading-none text-[#991b1b]">Brochure</span>
-              </button>
+              {showPortalForms && (
+                <button
+                  type="button"
+                  onClick={() => openMerittoModal()}
+                  className="min-w-0 flex flex-col items-center justify-center cut-corner-badge bg-gradient-to-br from-[#fef2f2] to-[#fee2e2] py-1.5 sm:py-2 transition-all active:scale-90"
+                >
+                  <FaFileDownload className="text-[13px] text-[#991b1b]" />
+                  <span className="mt-1 max-w-full truncate text-center text-[clamp(6px,1.55vw,7px)] font-black uppercase tracking-tight leading-none text-[#991b1b]">Brochure</span>
+                </button>
+              )}
             </div>
           </div>
         </>
@@ -387,8 +403,17 @@ export default function AppShell({ children, footer }: { children: ReactNode; fo
   const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
 
-  const openApplyModal = () => setShowEnquiryModal(true);
+  // On the Ph.D. page every form button (the phone menu's Enquire Now included) opens the Desk's form.
+  const openPhdForm = () => {
+    if (!isPhdFormPage(pathname || "")) return false;
+    window.location.hash = PHD_APPLY_HASH;
+    return true;
+  };
+  const openApplyModal = () => {
+    if (!openPhdForm()) setShowEnquiryModal(true);
+  };
   const openMerittoModal = (payload?: MerittoModalPayload) => {
+    if (openPhdForm()) return;
     setMerittoModalPayload(payload ?? null);
     setShowMerittoModal(true);
   };

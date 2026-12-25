@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import { usePathname, useRouter } from "next/navigation";
-import { ADMISSIONS_YEAR, PARTNER_HIDDEN_STICKY_ROUTES } from "@/lib/shared/site-constants";
+import { ADMISSIONS_YEAR, PARTNER_HIDDEN_STICKY_ROUTES, PHD_APPLY_URL, PHD_SESSION_LABEL, SITE_CTA_LINKS, isPhdFormPage } from "@/lib/shared/site-constants";
 import { FaLayerGroup } from "@/components/icons";
 import { useOpenApply } from "../context/ApplyModalContext";
 import { getSeoAuthorityPage } from "@/lib/seo/authority-map";
@@ -33,6 +33,7 @@ const Navbar = ({
   const [activeSchoolSlug, setActiveSchoolSlug] = useState(""); // "" until a school is pointed at: the first one shows
   const router = useRouter();
   const pathname = usePathname();
+  const onPhdPage = isPhdFormPage(pathname || "");
 
   useEffect(() => {
     if (!window.matchMedia?.("(min-width: 1024px)").matches) return;
@@ -160,13 +161,14 @@ const Navbar = ({
                   <h3 className="text-[10px] font-black uppercase tracking-[0.3em] mb-8 text-slate-400 border-b border-slate-100 pb-2">Enrollment Hub</h3>
                   <div className="space-y-4">
                     <a 
-                      href="https://apply.smru.edu.in" 
-                      target="_blank" 
-                      rel="noopener noreferrer"
+                      href={onPhdPage ? PHD_APPLY_URL : SITE_CTA_LINKS.apply}
+                      target={onPhdPage ? undefined : "_blank"}
+                      rel={onPhdPage ? undefined : "noopener noreferrer"}
+                      onClick={onPhdPage ? closeMenu : undefined}
                       className="group block p-4 bg-[#019e6e] text-white rounded-xl shadow-lg hover:bg-[#0fa571] transition-all"
                     >
                       <p className="text-[10px] font-black uppercase tracking-widest mb-1 opacity-80">Apply Now</p>
-                      <p className="text-lg font-black leading-none">Admissions {ADMISSIONS_YEAR}</p>
+                      <p className="text-lg font-black leading-none">{onPhdPage ? `Ph.D. ${PHD_SESSION_LABEL}` : `Admissions ${ADMISSIONS_YEAR}`}</p>
                     </a>
                     <Link prefetch={false} 
                       href={authority.admissions}
