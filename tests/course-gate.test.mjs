@@ -136,3 +136,22 @@ test("the course form talks to ONE Desk and to nobody else", async (t) => {
 test("a visitor turned away by the Desk's hourly limit still sees the courses", () => {
   assert.match(read("src/components/LeadFormModal.tsx"), /result\.kind === "rate_limited"\) onUnavailable\?\.\(\)/);
 });
+
+test("a school's pages open that school's own Desk form; any other page the general one", () => {
+  const { courseFormKey, schoolFormKey, SCHOOL_SLUGS, COURSE_LEAD_FORM_KEY } = loadTs("src/lib/shared/site-constants.ts");
+  assert.equal(courseFormKey("/schools/law/"), "school-law");
+  assert.equal(courseFormKey("/schools/psychology/clinical-psychology/"), "school-psychology");
+  assert.equal(courseFormKey("/schools/health-allied-health-sciences/physiotherapy/bpt/"), "school-health-allied-health-sciences");
+  for (const page of ["/schools/", "/search/", "/academic-structure/", "/schools/no-such-school/", "/"]) assert.equal(courseFormKey(page), COURSE_LEAD_FORM_KEY);
+  // every school in the site's data has a form key the Desk accepts (small letters, digits and dashes, 3 to 64 long)
+  const data = read("src/data/official-courses.ts");
+  const inData = [...new Set([...data.matchAll(/schoolSlug: "([a-z0-9-]+)"/g)].map((m) => m[1]))].sort();
+  assert.deepEqual([...SCHOOL_SLUGS].sort(), inData);
+  for (const slug of SCHOOL_SLUGS) assert.match(schoolFormKey(slug), /^[a-z0-9][a-z0-9-]{1,62}[a-z0-9]$/);
+});
+
+test("a school whose form is not open in the Desk falls back to the general form, then to open courses", () => {
+  const host = read("src/components/CourseFormHost.tsx");
+  assert.match(host, /setFormKey\(courseFormKey\(window\.location\.pathname\)\)/);
+  assert.match(host, /if \(formKey !== COURSE_LEAD_FORM_KEY\) return setFormKey\(COURSE_LEAD_FORM_KEY\);\s*openCourses\(\{ thisVisitOnly: true \}\)/);
+});

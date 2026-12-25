@@ -156,5 +156,27 @@ export const callNumber = (pathname: string) => (isPhdPath(pathname) ? PHD_PHONE
 export const PHD_LEAD_FORM_KEY = "phd-winter-2026-27";
 /** Courses are shown after one short form. false shows every course to everyone, as before. */
 export const COURSE_GATE_ON = true;
-/** The Desk form (a Leads session) that opens the courses. Until it is open in the Desk, courses open without it. */
+/**
+ * The Desk form (a Leads session) that opens the courses on a page of no school (the schools list, search, the catalogue).
+ * Until it is open in the Desk, courses open without it.
+ */
 export const COURSE_LEAD_FORM_KEY = "course-enquiry";
+/**
+ * Each school has its own Desk form, so its enquiries go to that school's counsellors and the Desk reports each school
+ * on its own line: school-<the school's slug in the address>. Make a session with this key in the Desk for each school
+ * (Leads → Sessions → New session → Start from a copy). A school whose form is not open in the Desk uses the general one.
+ */
+export const SCHOOL_SLUGS = [
+  "engineering-emerging-technologies",
+  "health-allied-health-sciences",
+  "law",
+  "nursing-sciences",
+  "psychology",
+  "rehabilitation-sciences",
+] as const;
+export const schoolFormKey = (schoolSlug: string) => `school-${schoolSlug}`;
+/** The form a page's "View courses" opens: its school's (/schools/<school>/…, a department or a course page too), else the general one. */
+export const courseFormKey = (pathname: string) => {
+  const school = /^\/schools\/([a-z0-9-]+)(?:\/|$)/.exec(pathname)?.[1];
+  return school && (SCHOOL_SLUGS as readonly string[]).includes(school) ? schoolFormKey(school) : COURSE_LEAD_FORM_KEY;
+};

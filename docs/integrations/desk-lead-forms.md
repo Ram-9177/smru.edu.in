@@ -117,3 +117,23 @@ Consent on, thank-you title for example "Courses are open".
 - If the form is missing, closed or the Desk is unreachable, courses open for that visit. Nobody is locked out, and
   no enquiry is collected, so check the form after any Desk change.
 - The courses are in the page's HTML. This collects enquiries; it does not protect secret information.
+
+## School forms (25 December 2026)
+
+Each school has its own form in the Desk, so a school's enquiries go to that school's counsellors and the Desk's report
+shows each school on its own line (and all of them together for a Lead head or a campus admin).
+
+| Page | Form key asked for |
+|---|---|
+| `/schools/<school>/…` (the school, its departments and its course pages) | `school-<school>`, for example `school-law`, `school-psychology` |
+| Any other page with courses (the schools list, search, the catalogue) | `course-enquiry` |
+| Ph.D. pages | `phd-winter-2026-27` (unchanged) |
+
+The six keys: `school-engineering-emerging-technologies`, `school-health-allied-health-sciences`, `school-law`,
+`school-nursing-sciences`, `school-psychology`, `school-rehabilitation-sciences` (`SCHOOL_SLUGS` and `courseFormKey()`
+in `src/lib/shared/site-constants.ts`).
+
+In the Desk: Leads → Sessions → New session, with exactly that key; build the first school's form, then make the others
+with "Start from: a copy of …"; tick each school's counsellors; publish and open it. A school whose form is not made or
+not open yet falls back to `course-enquiry`; if that is not open either, the courses open without a form.
+`apply.smru.edu.in` links are not touched by any of this.
