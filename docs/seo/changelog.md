@@ -8,8 +8,9 @@ history. Each entry: what changed, why, what was verified, what was deliberately
 
 - The owner's Ph.D. enquiry number, 9010455591, replaces 9640554060 in `PHD_NOTICE.enquiries`: the pop-up, the Ph.D. page,
   its FAQ and the course pages. The notification PDF still prints the old number (`docs/seo/needs-input.md`).
-- `isPhdFormPage` covers the 18 Ph.D. course pages too: the side, footer, menu and page Apply buttons open the Desk's form
+- `isPhdPath` covers the 18 Ph.D. course pages and `/research/` too: the side, footer, menu and page Apply buttons open the Desk's form
   there, and the portal's Enquiry, Brochure and partner-track buttons are not shown.
+- A Ph.D. picked in the programme explorer or in `/academic-structure/` goes to the Desk's form as well.
 - The Ph.D. card on `/admissions/` has "Apply for Ph.D.", which opens the form while applications are open. Its text no
   longer names nursing, which has no Ph.D.
 

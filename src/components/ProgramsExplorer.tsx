@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { FaArrowLeft, FaArrowRight } from "@/components/icons";
 import { OFFICIAL_COURSE_ROWS } from "@/data/official-courses";
 import { useApplyModal } from "@/context/ApplyModalContext";
+import { PHD_APPLY_URL } from "@/lib/shared/site-constants";
 
 type Step = "LEVEL" | "DOMAIN" | "SCHOOL" | "DEPARTMENT" | "PROGRAM";
 
@@ -148,6 +149,11 @@ export default function ProgramsExplorer() {
 
   const handleProgramSelect = (program: string, state = selection) => {
     setSelection({ ...state, program });
+    // A Ph.D. is applied for on the Desk's form, never the portal's.
+    if (state.level === "Ph.D.") {
+      window.location.href = PHD_APPLY_URL;
+      return;
+    }
     // Open the CTPL popup instead of transitioning to the lead form
     openApplyModal();
   };

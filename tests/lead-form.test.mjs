@@ -160,3 +160,23 @@ test("on the Ph.D. page the enquiry button opens the Desk's form and the ticker 
   const shell = readFileSync(path.join(root, "src/components/AppShell.tsx"), "utf8");
   assert.match(shell, /FLASH_UPDATES\.filter\(\(item\) => showPortalForms \|\| item\.to !== "\/admissions"\)/);
 });
+
+test("every Ph.D. page, and only a Ph.D. page, applies on the Desk's form", () => {
+  const load = (file) => {
+    const { outputText } = ts.transpileModule(readFileSync(path.join(root, file), "utf8"), {
+      compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+    });
+    const mod = { exports: {} };
+    new Function("module", "exports", "require", outputText)(mod, mod.exports, () => ({}));
+    return mod.exports;
+  };
+  const { isPhdPath, resolveApplyLink, PHD_APPLY_URL } = load("src/lib/shared/site-constants.ts");
+  const { OFFICIAL_COURSE_ROWS } = load("src/data/official-courses.ts");
+  for (const row of OFFICIAL_COURSE_ROWS) {
+    const pathname = `/schools/${row.schoolSlug}/${row.departmentSlug}/${row.slug}`;
+    assert.equal(isPhdPath(pathname), row.level === "Ph.D. Program", pathname);
+    assert.equal(resolveApplyLink({ pathname: `${pathname}/` }) === PHD_APPLY_URL, row.level === "Ph.D. Program", pathname);
+  }
+  for (const pathname of ["/phd-admissions", "/phd-admissions/", "/research/"]) assert.ok(isPhdPath(pathname), pathname);
+  for (const pathname of ["/", "/admissions/", "/contact/", "/schools/psychology/"]) assert.ok(!isPhdPath(pathname), pathname);
+});
