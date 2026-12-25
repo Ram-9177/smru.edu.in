@@ -148,9 +148,9 @@ const PhdAdmission = () => {
   const feeStructure = PHD_NOTICE.fees.tuitionPerAnnum.map((row) => ({ category: row.discipline, fee: row.amount }));
 
   const applySteps = [
-    { title: "Pay the Application Fee", desc: `Pay the Entrance Exam Application Fee of ${PHD_NOTICE.fees.applicationFee} and keep the receipt; it is uploaded with the application.` },
+    { title: "Pay the Application Fee", desc: `Pay the Entrance Exam Application Fee of ${PHD_NOTICE.fees.applicationFee} and keep the receipt; you email it after applying.` },
     { title: "Complete Online Application", desc: `Apply online through the university's official website between ${PHD_APPLICATIONS_START} and ${PHD_APPLICATIONS_END}.` },
-    { title: "Upload Required Documents", desc: "The fee receipt, SSC and PG marks memos, proof of UGC-NET / GATE / SLET if any, and the certificate for the 5% exemption in PG marks where claimed." },
+    { title: "Email Your Documents", desc: `Email ${PHD_NOTICE.enquiries.email} with your application reference: the fee receipt, SSC and PG marks memos, proof of UGC-NET / GATE / SLET if any, and the certificate for the 5% exemption in PG marks where claimed.` },
     { title: "Appear for Entrance Examination", desc: `Research Methodology and Subject Knowledge, on ${PHD_ENTRANCE_TEST_DATE}. UGC-NET (including JRF), GATE and SLET qualified candidates are exempted.` },
     { title: "Attend Personal Interview", desc: "Present your research proposal and academic background to the selection committee." },
     { title: "Receive Admission Decision", desc: "Final selection based on credentials, proposal, and interview." }

@@ -68,7 +68,7 @@ export const PHD_FAQS: SeoFaqItem[] = [
   PHD_APPLICATIONS_OPEN
     ? {
         question: "How do I apply for a Ph.D. at St. Mary's University?",
-        answer: `Pay the Entrance Exam Application Fee of ${PHD_NOTICE.fees.applicationFee}, then apply online between ${PHD_APPLICATIONS_START} and ${PHD_APPLICATIONS_END}, uploading the fee receipt, SSC and PG marks memos, proof of UGC-NET / GATE / SLET if any, and the certificate for the 5% exemption where claimed. Enquiries: ${PHD_NOTICE.enquiries.phone} (${PHD_NOTICE.enquiries.hours.toLowerCase()}) or ${PHD_NOTICE.enquiries.email}.`,
+        answer: `Pay the Entrance Exam Application Fee of ${PHD_NOTICE.fees.applicationFee}, then apply online between ${PHD_APPLICATIONS_START} and ${PHD_APPLICATIONS_END}. After applying, email ${PHD_NOTICE.enquiries.email} with your application reference, the fee receipt, SSC and PG marks memos, proof of UGC-NET / GATE / SLET if any, and the certificate for the 5% exemption where claimed. Enquiries: ${PHD_NOTICE.enquiries.phone} (${PHD_NOTICE.enquiries.hours.toLowerCase()}) or ${PHD_NOTICE.enquiries.email}.`,
       }
     : {
         question: "How do I register interest for the next Ph.D. admissions cycle at St. Mary's University?",
