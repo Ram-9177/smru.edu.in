@@ -79,7 +79,8 @@ All fields required. Load this into the session's form builder as version 1.
 
 `https://smru.edu.in/phd-admissions/#apply` (`PHD_APPLY_URL`) opens this pop-up. Use it in notices, WhatsApp, email,
 ads and QR codes. On the website the hero and bottom Apply, the green ribbon's Apply, the navbar and phone-menu Apply
-on Ph.D. pages, and the sticky Apply all open the same form. No Ph.D. link goes to apply.smru.edu.in any more.
+on Ph.D. pages, and the sticky Apply all open the same form. So do all apply and enquiry buttons on the Ph.D. programme
+pages (`/schools/…/phd-…/`) and `/research/` (`isPhdPath`), and a Ph.D. chosen in Academic Structure or Explore. No Ph.D. link goes to apply.smru.edu.in any more.
 
 ## 7. Connecting the two (go-live order)
 

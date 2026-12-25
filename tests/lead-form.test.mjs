@@ -153,3 +153,25 @@ test("the Ph.D. page offers no admissions-portal form anywhere in the page chrom
   }
   assert.doesNotMatch(read("src/views/PhdAdmission.tsx"), /nursing/i);
 });
+
+test("every Ph.D. page, and only a Ph.D. page, applies on the Desk's form", () => {
+  const load = (file) => {
+    const { outputText } = ts.transpileModule(readFileSync(path.join(root, file), "utf8"), {
+      compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+    });
+    const mod = { exports: {} };
+    new Function("module", "exports", "require", outputText)(mod, mod.exports, () => ({}));
+    return mod.exports;
+  };
+  const { isPhdPath, resolveApplyLink, PHD_APPLY_URL, PHD_APPLY_ANSWER, PHD_ENTRANCE_TEST_DATE } = load("src/lib/shared/site-constants.ts");
+  const { OFFICIAL_COURSE_ROWS } = load("src/data/official-courses.ts");
+  for (const row of OFFICIAL_COURSE_ROWS) {
+    const pathname = `/schools/${row.schoolSlug}/${row.departmentSlug}/${row.slug}`;
+    assert.equal(isPhdPath(pathname), row.level === "Ph.D. Program", pathname);
+    assert.equal(resolveApplyLink({ pathname: `${pathname}/` }) === PHD_APPLY_URL, row.level === "Ph.D. Program", pathname);
+  }
+  for (const pathname of ["/phd-admissions", "/phd-admissions/", "/research/"]) assert.ok(isPhdPath(pathname), pathname);
+  for (const pathname of ["/", "/admissions/", "/contact/", "/schools/psychology/"]) assert.ok(!isPhdPath(pathname), pathname);
+  assert.match(PHD_APPLY_ANSWER, /smru\.edu\.in\/phd-admissions/);
+  assert.ok(PHD_APPLY_ANSWER.includes(PHD_ENTRANCE_TEST_DATE));
+});

@@ -51,6 +51,11 @@ export const PHD_ADMISSIONS_STATUS_MESSAGE = PHD_APPLICATIONS_OPEN
   ? `Ph.D. Admissions ${PHD_SESSION_LABEL}: Applications open ${PHD_APPLICATIONS_START} and close ${PHD_APPLICATIONS_END}. Entrance test on ${PHD_ENTRANCE_TEST_DATE}.`
   : `Ph.D. Admissions ${PHD_SESSION_LABEL}: Applications closed. Next-cycle updates will be announced through official university notices.`;
 
+/** How to apply for a Ph.D., for the programme pages: follows the switch and the notification's dates. */
+export const PHD_APPLY_ANSWER = PHD_APPLICATIONS_OPEN
+  ? `Apply with the Ph.D. form at smru.edu.in/phd-admissions from ${PHD_APPLICATIONS_START} to ${PHD_APPLICATIONS_END}. The entrance test is on ${PHD_ENTRANCE_TEST_DATE}; candidates qualified in UGC-NET (including JRF), GATE or SLET are exempted from it.`
+  : "Ph.D. admissions run in cycles; the current status and next-cycle notice are at smru.edu.in/phd-admissions.";
+
 /** The one Ph.D. apply address: the Ph.D. page with the Desk-built form open. Every Ph.D. Apply on the site lands here. */
 export const PHD_APPLY_URL = "/phd-admissions/#apply";
 export const PHD_APPLY_HASH = "#apply";
@@ -94,8 +99,11 @@ export const isMerittoLandingPath = (pathname = "") => {
   return MERITTO_LANDING_PREFIXES.some((prefix) => pathname.startsWith(prefix)) || (MERITTO_LANDING_PATHS as readonly string[]).includes(path);
 };
 
-/** The Ph.D. page while applications are open: its only form is the Desk's pop-up. */
-export const isPhdFormPage = (pathname: string) => PHD_APPLICATIONS_OPEN && /^\/phd-admissions\/?$/.test(pathname);
+/** The Ph.D. pages: /phd-admissions/, every Ph.D. programme page (/schools/…/phd-…/) and the doctoral research page. */
+export const isPhdPath = (pathname: string) => /(?:^|\/)phd-[^/]+\/?$|^\/research\/?$/.test(pathname);
+
+/** A Ph.D. page while applications are open: its only form is the Desk's pop-up, on /phd-admissions/#apply. */
+export const isPhdFormPage = (pathname: string) => PHD_APPLICATIONS_OPEN && isPhdPath(pathname);
 
 export const resolveApplyLink = ({
   pathname = "",
@@ -106,7 +114,7 @@ export const resolveApplyLink = ({
 }) => {
   if (target === "phd") return SITE_CTA_LINKS.phdApply;
   if (target === "general") return SITE_CTA_LINKS.apply;
-  return pathname.startsWith("/phd-admissions") ? SITE_CTA_LINKS.phdApply : SITE_CTA_LINKS.apply;
+  return isPhdPath(pathname) ? SITE_CTA_LINKS.phdApply : SITE_CTA_LINKS.apply;
 };
 
 export const SITE_SOCIAL_LINKS = {

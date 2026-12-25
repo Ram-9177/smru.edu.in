@@ -307,7 +307,7 @@ export default function AcademicStructure() {
                           </td>
                           <td className="px-10 py-8 text-right">
                             <button 
-                              onClick={openApply}
+                              onClick={() => openApply(item.category === "PhD" ? "phd" : "auto")}
                               className="px-6 py-2.5 bg-[#f0f7ff] text-[#0d315c] text-[10px] font-black uppercase tracking-widest cut-corner-badge hover:bg-[#0d315c] hover:text-white transition-all shadow-sm"
                             >
                               Enquire

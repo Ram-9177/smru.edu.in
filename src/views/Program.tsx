@@ -19,6 +19,7 @@ import { getHealthAlliedCourseSeoProfile } from "../lib/seo/health-allied-course
 import { formatLevel, getProgrammeAnswerFirst } from "../lib/seo/programme-answer";
 import { getProgrammeDisplayName, getProgrammeShortName } from "../lib/shared/programme-names";
 import { SHOW_PUBLIC_SEO_SECTIONS } from "../lib/seo/visibility";
+import { PHD_APPLY_ANSWER } from "../lib/shared/site-constants";
 import { APPROVAL_SAFETY_NOTE } from "../lib/shared/university";
 import {
   FaClock,
@@ -113,7 +114,7 @@ const getRegulatoryStatus = (prog: any) => {
 };
 
 const getAdmissionRoute = (prog: any, isPhd: boolean) => {
-  if (isPhd) return "Ph.D. admissions run in cycles; the current status and next-cycle notice are on the Ph.D. Admissions page.";
+  if (isPhd) return PHD_APPLY_ANSWER;
   return prog?.admissionRoute || "Apply online, then complete admissions counselling to confirm eligibility and your seat. No entrance exam is currently announced; any future test is published only through an official university notice.";
 };
 

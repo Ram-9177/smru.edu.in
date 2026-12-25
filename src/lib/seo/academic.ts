@@ -5,6 +5,7 @@ import {
   getCanonicalProgramKey,
   safeSlug,
 } from "@/lib/shared/program-utils";
+import { PHD_APPLY_ANSWER } from "@/lib/shared/site-constants";
 import { UNIVERSITY_INFO } from "@/lib/shared/university";
 import {
   buildDepartmentComparisonFaqs,
@@ -326,7 +327,9 @@ export const buildProgramAnswers = (school: any, department: any, program: any):
     },
     {
       question: "How do I apply for this program?",
-      answer: `Apply online at apply.smru.edu.in, then complete admissions counselling to confirm eligibility and your seat. No entrance exam is currently announced; any future test is published only through an official university notice.`,
+      answer: /^phd-/.test(program?.slug || "") || /ph\.?\s?d/i.test(program?.level || "")
+        ? PHD_APPLY_ANSWER
+        : `Apply online at apply.smru.edu.in, then complete admissions counselling to confirm eligibility and your seat. No entrance exam is currently announced; any future test is published only through an official university notice.`,
     },
     {
       question: "Which related courses should I compare?",

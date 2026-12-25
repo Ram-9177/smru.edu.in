@@ -24,6 +24,7 @@ import {
   SITE_CONTACT,
   SITE_CTA_LINKS,
   PHD_APPLY_HASH,
+  PHD_APPLY_URL,
   isPhdFormPage,
   resolveApplyLink,
 } from "@/lib/shared/site-constants";
@@ -68,7 +69,7 @@ function AppShellContent({
   // On Ph.D. pages the sticky Apply opens the Desk-built Ph.D. form; elsewhere the admissions portal in a new tab.
   const stickyApplyHref = resolveApplyLink({ pathname: normalizedPathname });
   const stickyApplyNewTab = !stickyApplyHref.startsWith("/");
-  // The Ph.D. page has one form, the Desk's: the portal's enquiry and brochure forms are not offered there.
+  // Ph.D. pages have one form, the Desk's: the portal's enquiry and brochure forms are not offered there.
   const showPortalForms = !isPhdFormPage(normalizedPathname);
   const isDeveloperPage = normalizedPathname.startsWith("/developer");
   const isPartnerPage = (() => {
@@ -403,10 +404,12 @@ export default function AppShell({ children, footer }: { children: ReactNode; fo
   const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
 
-  // On the Ph.D. page every form button (the phone menu's Enquire Now included) opens the Desk's form.
+  // On Ph.D. pages every form button (the phone menu's Enquire Now included) opens the Desk's form, which lives on
+  // /phd-admissions/: a hash there, a visit from the other Ph.D. pages.
   const openPhdForm = () => {
     if (!isPhdFormPage(pathname || "")) return false;
-    window.location.hash = PHD_APPLY_HASH;
+    if (/^\/phd-admissions\/?$/.test(pathname || "")) window.location.hash = PHD_APPLY_HASH;
+    else window.location.href = PHD_APPLY_URL;
     return true;
   };
   const openApplyModal = () => {

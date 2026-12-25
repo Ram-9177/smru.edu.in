@@ -4,6 +4,18 @@ Dated record of every implementation batch, newest first. The rules live in `PRO
 history. Each entry: what changed, why, what was verified, what was deliberately left. Entries before
 17 September 2026 are the phase log carried over verbatim from the former `REMEDIATION_SUMMARY.md`.
 
+## 2026-12-25 — Every Ph.D. page applies on the ONE form; new Ph.D. enquiry number (branch `feat/phd-page-desk-form`)
+
+- Ph.D. enquiry number: 9010455591 (the owner, 25 December 2026), in the pop-up, on the Ph.D. page and in its FAQ. The
+  signed notice (PDF) is a record and keeps the number it was issued with.
+- `isPhdPath` names the Ph.D. pages: `/phd-admissions/`, the 18 Ph.D. programme pages and `/research/`. While applications
+  are open, every apply and enquiry button there (page, sticky, navbar, footer, phone menu) goes to
+  `/phd-admissions/#apply`, which opens the Desk's form; the portal's sticky Enquiry and Brochure buttons are not shown.
+  A Ph.D. picked in Academic Structure or in Explore's programme finder goes there too.
+- Ph.D. programme pages said to apply at the admissions portal and that no entrance exam was announced. They now give the
+  form, the dates and the entrance test from the notification (`PHD_APPLY_ANSWER`).
+- Left for the owner: Ph.D. Mathematics, Chemistry and Physiotherapy Neurology have pages but are not options in the form.
+
 ## 2026-12-25 — Home hero: "(SMRU)" moves to the line below the name (branch `feat/phd-page-desk-form`)
 
 - The heading reads "St. Mary's University, Hyderabad" and the line below it "St. Mary's Rehabilitation University (SMRU) ·
