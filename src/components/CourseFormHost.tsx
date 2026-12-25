@@ -33,13 +33,15 @@ export default function CourseFormHost() {
   // ONE Desk saved the lead: open the courses for good. The pop-up stays to show the Desk's thank-you.
   const saved = useCallback(() => openCourses(), []);
 
-  // ONE Desk could not show or take the school's form (not made yet, or closed): the general form is tried. If that
-  // cannot be shown either, the courses open for this visit, so no student is stuck.
-  const unavailable = useCallback(() => {
-    if (formKey !== COURSE_LEAD_FORM_KEY) return setFormKey(COURSE_LEAD_FORM_KEY);
+  // The school's form is not open in ONE Desk: use the general form. If that is not open either, the pop-up says so and
+  // gives the phone number, and the courses stay locked: only a sent form opens them.
+  const useGeneralForm = useCallback(() => setFormKey(COURSE_LEAD_FORM_KEY), []);
+
+  // The visitor did send the form, but ONE Desk's hourly limit refused it: open the courses for this visit.
+  const openForVisit = useCallback(() => {
     openCourses({ thisVisitOnly: true });
     setOpen(false);
-  }, [formKey]);
+  }, []);
 
   if (!open) return null;
   return (
@@ -51,7 +53,8 @@ export default function CourseFormHost() {
       doneLabel="See the courses"
       contact={{ phone, phoneHref: `tel:+91${phone}`, email: SITE_CONTACT.email }}
       onSaved={saved}
-      onUnavailable={unavailable}
+      onUnavailable={useGeneralForm}
+      onLimit={openForVisit}
       onClose={close}
     />
   );

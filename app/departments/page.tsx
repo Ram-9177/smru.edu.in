@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import CourseLock from "@/components/CourseLock";
 import StructuredData from "@/components/seo/StructuredData";
 import { LinkGridSection } from "@/components/seo/PageSections";
 import { schools } from "@/data/schools";
@@ -64,7 +65,9 @@ export default function Page() {
         </section>
         <section className="px-4 pt-8">
           <div className="mx-auto max-w-6xl space-y-8">
-            <LinkGridSection title="Department Directory" items={departmentLinks} />
+            <CourseLock title="See the departments and courses">
+              <LinkGridSection title="Department Directory" items={departmentLinks} />
+            </CourseLock>
             {SHOW_PUBLIC_INFO_PAGE_LINKS && (
               <LinkGridSection
                 title="Admissions & Public Information"

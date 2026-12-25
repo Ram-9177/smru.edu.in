@@ -111,11 +111,11 @@ Suggested fields, all required:
 Consent on, thank-you title for example "Courses are open".
 
 - The site stores one word (`open`) in the browser and none of the answers (`src/lib/leads/course-gate.ts`).
-- **Raise the Desk's hourly limit for this form.** Section 3 allows five sends an hour from one internet address; a campus
-  or a mobile network shares one address between many students. Past the limit the site opens the courses, but the
-  Desk does not keep that enquiry.
-- If the form is missing, closed or the Desk is unreachable, courses open for that visit. Nobody is locked out, and
-  no enquiry is collected, so check the form after any Desk change.
+- Past the Desk's hourly limit (5 for one mobile number, 200 for one internet address) the site opens the courses for that
+  visit, but the Desk does not keep the enquiry.
+- **Only a sent form opens the departments and courses** (the owner, 25 December 2026). If no form is open or the Desk is
+  unreachable, the pop-up says so and gives the phone number, and they stay locked for everyone who has not sent one.
+  So keep `course-enquiry` open, and check it after any Desk change.
 - The courses are in the page's HTML. This collects enquiries; it does not protect secret information.
 
 ## School forms (25 December 2026)
@@ -135,5 +135,5 @@ in `src/lib/shared/site-constants.ts`).
 
 In the Desk: Leads → Sessions → New session, with exactly that key; build the first school's form, then make the others
 with "Start from: a copy of …"; tick each school's counsellors; publish and open it. A school whose form is not made or
-not open yet falls back to `course-enquiry`; if that is not open either, the courses open without a form.
+not open yet falls back to `course-enquiry`; if that is not open either, the courses stay locked.
 `apply.smru.edu.in` links are not touched by any of this.

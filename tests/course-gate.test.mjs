@@ -59,7 +59,7 @@ test("the browser remembers only that the form was filled, no personal data", ()
   assert.deepEqual([...env.localStorage.items.values()], ["open"]);
 });
 
-test("when the form cannot be shown, courses open for this visit only", () => {
+test("a send refused by the hourly limit opens the courses for this visit only", () => {
   const env = browser();
   visit(env).openCourses({ thisVisitOnly: true });
   assert.equal(visit(env).coursesOpen(), true);
@@ -85,7 +85,6 @@ test("every place that lists courses is behind the lock", () => {
     "src/components/SchoolsMegaMenu.tsx",
     "src/views/Schools.tsx",
     "src/views/School.tsx",
-    "src/views/Department.tsx",
     "src/views/Programmes.tsx",
     "src/views/AcademicStructure.tsx",
     "src/views/SchoolOfLaw.tsx",
@@ -133,8 +132,9 @@ test("the course form talks to ONE Desk and to nobody else", async (t) => {
   assert.doesNotMatch(popup, /https?:\/\/(?!www\.w3\.org)|fetch\(|apply\.smru|nopaperforms/);
 });
 
-test("a visitor turned away by the Desk's hourly limit still sees the courses", () => {
-  assert.match(read("src/components/LeadFormModal.tsx"), /result\.kind === "rate_limited"\) onUnavailable\?\.\(\)/);
+test("a visitor who sent the form but met the Desk's hourly limit still sees the courses", () => {
+  assert.match(read("src/components/LeadFormModal.tsx"), /result\.kind === "rate_limited"\) onLimit\?\.\(\)/);
+  assert.match(read("src/components/CourseFormHost.tsx"), /onLimit=\{openForVisit\}/);
 });
 
 test("a school's pages open that school's own Desk form; any other page the general one", () => {
@@ -150,8 +150,27 @@ test("a school's pages open that school's own Desk form; any other page the gene
   for (const slug of SCHOOL_SLUGS) assert.match(schoolFormKey(slug), /^[a-z0-9][a-z0-9-]{1,62}[a-z0-9]$/);
 });
 
-test("a school whose form is not open in the Desk falls back to the general form, then to open courses", () => {
+test("a school whose form is not open uses the general form; with neither open, nothing unlocks without a form", () => {
   const host = read("src/components/CourseFormHost.tsx");
   assert.match(host, /setFormKey\(courseFormKey\(window\.location\.pathname\)\)/);
-  assert.match(host, /if \(formKey !== COURSE_LEAD_FORM_KEY\) return setFormKey\(COURSE_LEAD_FORM_KEY\);\s*openCourses\(\{ thisVisitOnly: true \}\)/);
+  assert.match(host, /const useGeneralForm = useCallback\(\(\) => setFormKey\(COURSE_LEAD_FORM_KEY\), \[\]\)/);
+  assert.match(host, /onUnavailable=\{useGeneralForm\}/);
+});
+
+test("departments are locked with the courses", () => {
+  assert.match(read("app/schools/[schoolSlug]/[deptSlug]/page.tsx"), /<CourseLock\b[^>]*>\s*<Department \/>/);
+  // The school page must not name its departments outside the lock (quick links, FAQ).
+  assert.doesNotMatch(read("src/views/School.tsx"), /buildSchoolDepartmentLinks/);
+  assert.doesNotMatch(read("src/lib/seo/academic.ts"), /comprises: \$\{departments\.join/);
+  assert.match(read("app/departments/page.tsx"), /<CourseLock\b[^>]*>\s*<LinkGridSection title="Department Directory"/);
+  assert.match(read("src/views/School.tsx"), /<CourseLock\b[^>]*>[\s\S]*id="programs"[\s\S]*id="departments"[\s\S]*<\/CourseLock>/);
+  assert.match(read("src/components/search/SiteSearchClient.tsx"), /new Set\(\["Department", "Programme", "Law Programme"\]\)/);
+});
+
+test("the pop-up's send button is always in view: it stays under the questions, which scroll by themselves", () => {
+  const modal = read("src/components/LeadFormModal.tsx");
+  const scrollArea = modal.slice(modal.indexOf("lead-form-scroll"), modal.indexOf("<footer"));
+  assert.match(scrollArea, /<form id=\{formId\}/);
+  assert.doesNotMatch(scrollArea, /type="submit"/);
+  assert.match(modal, /<footer[^>]*shrink-0[\s\S]*type="submit" form=\{formId\}[\s\S]*<\/footer>/);
 });

@@ -229,7 +229,7 @@ function buildSearchItems(): SearchItem[] {
 }
 
 // Listed only after the visitor has opened the courses.
-const COURSE_TYPES = new Set(["Programme", "Law Programme"]);
+const COURSE_TYPES = new Set(["Department", "Programme", "Law Programme"]);
 
 export default function SiteSearchClient() {
   const searchParams = useSearchParams();
@@ -278,7 +278,7 @@ export default function SiteSearchClient() {
             <p className="text-sm font-bold text-slate-500">{results.length} result{results.length === 1 ? "" : "s"}</p>
             {query && <button onClick={() => setQuery("")} className="text-xs font-black uppercase tracking-[0.16em] text-[#019e6e]">Clear</button>}
           </div>
-          <CourseLockCard title="Looking for a course?" className="mb-6" />
+          <CourseLockCard title="Looking for a department or a course?" className="mb-6" />
           <div className="grid gap-4 md:grid-cols-2">
             {results.map((item) => (
               <Link key={`${item.href}-${item.title}`} href={item.href} className="group rounded-3xl border border-[#dce7f3] bg-white p-5 shadow-[0_14px_32px_rgba(13,49,92,0.06)] transition hover:-translate-y-1 hover:border-[#019e6e] hover:shadow-[0_20px_42px_rgba(13,49,92,0.10)]">

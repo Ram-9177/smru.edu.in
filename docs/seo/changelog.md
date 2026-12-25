@@ -4,6 +4,16 @@ Dated record of every implementation batch, newest first. The rules live in `PRO
 history. Each entry: what changed, why, what was verified, what was deliberately left. Entries before
 17 September 2026 are the phase log carried over verbatim from the former `REMEDIATION_SUMMARY.md`.
 
+## 2026-12-25 — Pop-up scrolls; departments locked too (branch `fix/popup-and-school-lock`)
+
+- On phones and laptops with a short screen the pop-up cut the form off: it did not scroll, the page behind it did, and the
+  send button could not be reached. Now only the questions scroll; the heading and the send button are always in view, and
+  the page behind stays still.
+- Asked for by the owner: departments are locked with the courses (school pages, department pages, `/departments/`, search),
+  and only a sent form opens them. When no form is open in the Desk they now stay locked; before, they opened.
+- Includes #25: in a Desk form a list can follow an earlier answer, so the Ph.D. form can show only the programmes of the
+  school picked. It needs Desk #56 live; until then the form works as before.
+
 ## 2026-12-25 — Courses open after one short form (branch `feat/course-gate`)
 
 - Asked for by the owner: school and department names stay visible; every list of courses, every course page and course

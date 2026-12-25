@@ -158,7 +158,7 @@ export const PHD_LEAD_FORM_KEY = "phd-winter-2026-27";
 export const COURSE_GATE_ON = true;
 /**
  * The Desk form (a Leads session) that opens the courses on a page of no school (the schools list, search, the catalogue).
- * Until it is open in the Desk, courses open without it.
+ * It must be open in the Desk: only a sent form opens the courses.
  */
 export const COURSE_LEAD_FORM_KEY = "course-enquiry";
 /**

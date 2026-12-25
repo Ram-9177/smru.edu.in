@@ -179,7 +179,8 @@ export const buildSchoolAnswers = (school: any): SeoAnswerItem[] => {
 };
 
 export const buildSchoolFaqs = (school: any) => {
-  const departments = (school?.departments || []).map((department: any) => department.name).filter(Boolean);
+  // Only the number: department names open with the courses, after the form.
+  const departmentCount = (school?.departments || []).length;
   return withoutNotYet([
     {
       question: `What does ${school?.name || "this school"} focus on?`,
@@ -187,7 +188,7 @@ export const buildSchoolFaqs = (school: any) => {
     },
     {
       question: `Which departments are in ${school?.name || "this school"}?`,
-      answer: departments.length ? `${school?.name || "The school"} comprises: ${departments.join("; ")}.` : NOT_YET,
+      answer: departmentCount ? `${school?.name || "The school"} has ${departmentCount} department${departmentCount === 1 ? "" : "s"}, listed on this page with their programmes.` : NOT_YET,
     },
     {
       question: `How do I compare programmes in ${school?.name || "this school"}?`,
@@ -463,13 +464,6 @@ export const buildDepartmentSiblingLinks = (school: any, currentDepartment: any)
       label: department.name || "Department",
       description: department.about || "Explore programs and department details.",
     }));
-
-export const buildSchoolDepartmentLinks = (school: any): SeoLinkItem[] =>
-  (school?.departments || []).slice(0, 6).map((department: any) => ({
-    href: `/schools/${safeSlug(school.slug, school.name)}/${safeSlug(department.slug, department.name)}`,
-    label: department.name || "Department",
-    description: department.about || "Explore department details and program links.",
-  }));
 
 export const buildDepartmentProgramLinks = (school: any, department: any): SeoLinkItem[] =>
   uniquePrograms(department?.programs || [])

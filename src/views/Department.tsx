@@ -21,7 +21,6 @@ import {
   buildDepartmentProgramLinks,
   buildDepartmentSiblingLinks,
 } from "@/lib/seo/academic";
-import CourseLock from "@/components/CourseLock";
 import { SHOW_PUBLIC_SEO_SECTIONS } from "@/lib/seo/visibility";
 
 const LEVEL_ORDER = { ug: 0, pg: 1, diploma: 2, phd: 3, integrated_phd: 4 };
@@ -174,8 +173,6 @@ export default function Department() {
           </div>
         </div>
 
-        <CourseLock title="See the courses in this department">
-        <div className="space-y-10">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {sortedPrograms.map((p, i) => {
             const progSlug = safeSlug(p.slug, p.name);
@@ -224,8 +221,6 @@ export default function Department() {
             <FaqSection title="Frequently Asked Questions" items={departmentFaqs} />
           </>
         )}
-        </div>
-        </CourseLock>
       </div>
     </SchoolLayout>
   );
