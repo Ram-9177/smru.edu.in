@@ -4,6 +4,12 @@ Dated record of every implementation batch, newest first. The rules live in `PRO
 history. Each entry: what changed, why, what was verified, what was deliberately left. Entries before
 17 September 2026 are the phase log carried over verbatim from the former `REMEDIATION_SUMMARY.md`.
 
+## 2026-12-25 — Home hero: "(SMRU)" moves to the line below the name (branch `feat/phd-page-desk-form`)
+
+- The heading reads "St. Mary's University, Hyderabad" and the line below it "St. Mary's Rehabilitation University (SMRU) ·
+  UGC 2(f) Recognised" (the owner, 25 December 2026). Colours, fonts and sizes are unchanged, as are the page title and
+  structured data.
+
 ## 2026-12-25 — Ph.D. page: one form, ONE Desk's (branch `feat/phd-page-desk-form`)
 
 - Brings `content/phd-programmes` and `feat/desk-lead-forms` together (the owner, 25 December 2026: only the listed
