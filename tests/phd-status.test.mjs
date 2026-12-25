@@ -66,3 +66,21 @@ test("while applications are open the Ph.D. page offers the application and lead
   // The revised schedule and addendum it superseded are no longer offered.
   assert.doesNotMatch(page, /Notice_Revised_Schedule_PhD_Admissions_2026_27|SMRU_PhD_Addendum/);
 });
+
+test("the Ph.D. page lists exactly the programmes on the admission form", () => {
+  const form = [
+    "Computer Science and Engineering (CSE)", "CSE (AIML)", "Computer Science", "Mechanical Engineering", "English",
+    "Business Administration", "Physics", "Law", "Physiotherapy", "Occupational Therapy", "Speech & Hearing Sciences",
+    "Audiology", "Special Education", "Inclusive Education", "Psychology", "Applied Psychology", "Clinical Psychology",
+    "Rehabilitation Psychology",
+  ];
+  const { outputText } = ts.transpileModule(readFileSync(path.join(root, "src/data/phd-notice.ts"), "utf8"), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS },
+  });
+  const mod = { exports: {} };
+  new Function("module", "exports", outputText)(mod, mod.exports);
+  const listed = mod.exports.PHD_PROGRAMMES.flatMap((group) => group.programmes);
+  assert.deepEqual([...listed].sort(), [...form].sort());
+  assert.equal(mod.exports.PHD_PROGRAMME_COUNT, form.length);
+  assert.match(readFileSync(path.join(root, "src/views/PhdAdmission.tsx"), "utf8"), /PHD_PROGRAMMES\.map/);
+});

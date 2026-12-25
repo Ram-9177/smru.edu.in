@@ -713,7 +713,7 @@ export const INFO_PAGES: InfoPageConfig[] = [
     pageType: "research",
     ...processStatus("Research Office"),
     answers: [
-      { question: "Where is doctoral admissions status published?", answer: "The Ph.D. admissions page publishes current-cycle status, notices, research domains, and fees." },
+      { question: "Where is doctoral admissions status published?", answer: "The Ph.D. admissions page publishes current-cycle status, notices, programmes, and fees." },
     ],
     sections: [
       {

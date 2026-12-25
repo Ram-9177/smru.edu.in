@@ -75,3 +75,33 @@ export const PHD_JULY_NOTICE = {
   applicationsEnd: "10 April 2026",
   entranceTest: "26 April 2026",
 } as const;
+
+// The Ph.D. programmes on offer, copied from the "Ph D Programme options" of the university's Ph.D. admission form
+// (supplied by the owner, 25 December 2026). The form lists Law twice; it is one programme here. The form does not group
+// them: the schools are the site's own. The admission form in ONE Desk offers the same options, so change both together.
+export const PHD_PROGRAMMES = [
+  {
+    school: "School of Engineering & Emerging Technologies",
+    programmes: [
+      "Computer Science and Engineering (CSE)",
+      "CSE (AIML)",
+      "Computer Science",
+      "Mechanical Engineering",
+      "Physics",
+      "English",
+    ],
+  },
+  { school: "School of Management & Computer Applications", programmes: ["Business Administration"] },
+  { school: "School of Law", programmes: ["Law"] },
+  { school: "School of Health & Allied Health Sciences", programmes: ["Physiotherapy", "Occupational Therapy"] },
+  {
+    school: "School of Rehabilitation Sciences",
+    programmes: ["Speech & Hearing Sciences", "Audiology", "Special Education", "Inclusive Education"],
+  },
+  {
+    school: "School of Psychology",
+    programmes: ["Psychology", "Applied Psychology", "Clinical Psychology", "Rehabilitation Psychology"],
+  },
+] as const;
+
+export const PHD_PROGRAMME_COUNT = PHD_PROGRAMMES.reduce((total, group) => total + group.programmes.length, 0);

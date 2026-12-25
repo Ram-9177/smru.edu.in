@@ -53,7 +53,7 @@ import {
   PHD_NOTIFICATION_HREF,
   PHD_SESSION_LABEL,
 } from "@/lib/shared/site-constants";
-import { PHD_JULY_NOTICE, PHD_NOTICE } from "@/data/phd-notice";
+import { PHD_JULY_NOTICE, PHD_NOTICE, PHD_PROGRAMME_COUNT, PHD_PROGRAMMES } from "@/data/phd-notice";
 import TrustBand from "../components/TrustBand";
 import { FaqSection, LinkGridSection } from "@/components/seo/PageSections";
 import { PHD_FAQS } from "@/lib/seo/static-page-faqs";
@@ -80,17 +80,6 @@ const PhdAdmission = () => {
     { title: "Interdisciplinary Research Culture", desc: "The university’s architecture naturally creates opportunities for scholars across rehabilitation, engineering, psychology, nursing, and management to collaborate." },
     { title: "Publication & Conference Support", desc: "St. Mary's University encourages scholars to publish in indexed journals and present at national and international conferences. We provide guidance on ethics and manuscript development." },
     { title: "A Community, Not Just a Programme", desc: "From seminar series and research colloquia to informal mentorship, St. Mary's University's scholars become part of a vibrant research community." }
-  ];
-
-  const domains = [
-    { name: "School of Rehabilitation Sciences", items: ["Audiology", "Speech & Hearing Sciences", "Communication Sciences & Disorders", "Special Education", "Inclusive Education", "Education (Disability Studies)", "Autism Spectrum Disorders"] },
-    { name: "School of Health & Allied Health Sciences", items: ["Physiotherapy", "Occupational Therapy"] },
-    { name: "School of Psychology", items: ["Clinical Psychology", "Rehabilitation Psychology", "Applied / Health Psychology"] },
-    { name: "School of Law", items: ["Law"] },
-    { name: "School of Engineering & Emerging Technologies", items: ["Computer Science & Engineering", "Artificial Intelligence & Machine Learning", "AI & Data Science", "Biomedical Engineering", "Integrated M.Tech + Ph.D. (CSE / AI & ML / AI & DS)"] },
-    { name: "School of Nursing", items: ["Nursing Sciences"] },
-    { name: "School of Management & Computer Applications", items: ["Data Science / Computer Applications", "Management / Business Administration"] },
-    { name: "School of Applied Sciences & Design", items: ["Forensic Science", "Public Health"] }
   ];
 
   const labs = [
@@ -342,7 +331,7 @@ const PhdAdmission = () => {
             {[
               { label: "Vision", id: "vision" },
               { label: "Promise", id: "promise" },
-              { label: "Domains", id: "domains" },
+              { label: "Programmes", id: "programmes" },
               { label: "Eligibility", id: "eligibility" },
               { label: "Duration", id: "duration" },
               { label: "Fees", id: "fees" },
@@ -434,25 +423,25 @@ const PhdAdmission = () => {
       </section>
 
       {/* -------------------------------------------------------------------
-          DOCTORAL RESEARCH DOMAINS (Institutional Row Layout)
+          PH.D. PROGRAMMES ON OFFER (Institutional Row Layout)
           ------------------------------------------------------------------- */}
-      <section id="domains" className="smru-section bg-[#0d315c] text-white relative overflow-hidden scroll-mt-40">
+      <section id="programmes" className="smru-section bg-[#0d315c] text-white relative overflow-hidden scroll-mt-40">
          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_transparent_0%,_#0d315c_70%)] z-0" />
          <div className="smru-container relative z-10">
             <div className="text-center mb-20">
-               <h3 className="text-4xl md:text-7xl font-black uppercase tracking-tighter leading-none">DOCTORAL RESEARCH <span className="text-[#019e6e]">DOMAINS</span></h3>
+               <h3 className="text-4xl md:text-7xl font-black uppercase tracking-tighter leading-none">Ph.D. <span className="text-[#019e6e]">Programmes</span></h3>
                <div className="w-32 h-[3px] bg-[#ffaf3a] mx-auto mt-6" />
-               <p className="text-white/40 text-[10px] font-black uppercase tracking-[0.5em] mt-8 italic">Scientific enquiry across 25+ specialisations</p>
+               <p className="text-white/40 text-[10px] font-black uppercase tracking-[0.5em] mt-8 italic">{PHD_PROGRAMME_COUNT} programmes on offer · {PHD_SESSION_LABEL}</p>
             </div>
             <div className="space-y-4">
-               {domains.map((domain, i) => (
-                  <div key={i} className="group overflow-hidden cut-corner-panel border border-slate-200 hover:border-[#019e6e]/40 transition-all bg-white shadow-2xl">
+               {PHD_PROGRAMMES.map((group) => (
+                  <div key={group.school} className="group overflow-hidden cut-corner-panel border border-slate-200 hover:border-[#019e6e]/40 transition-all bg-white shadow-2xl">
                     <div className="p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
-                       <h4 className="text-lg md:text-xl font-bold text-[#0d315c] uppercase tracking-tight md:w-1/3 group-hover:text-[#ffaf3a] transition-colors">{domain.name}</h4>
+                       <h4 className="text-lg md:text-xl font-bold text-[#0d315c] uppercase tracking-tight md:w-1/3 group-hover:text-[#ffaf3a] transition-colors">{group.school}</h4>
                        <div className="flex flex-wrap gap-2 md:w-2/3 md:justify-end">
-                          {domain.items.map((item, idx) => (
-                             <span key={idx} className="px-4 py-2 bg-[#f5f9ff] hover:bg-[#eaf6f2] border border-slate-200 cut-corner-badge text-[10px] font-black uppercase tracking-widest text-[#0d315c] transition-all">
-                               {item}
+                          {group.programmes.map((programme) => (
+                             <span key={programme} className="px-4 py-2 bg-[#f5f9ff] hover:bg-[#eaf6f2] border border-slate-200 cut-corner-badge text-[10px] font-black uppercase tracking-widest text-[#0d315c] transition-all">
+                               {programme}
                              </span>
                           ))}
                        </div>
@@ -473,12 +462,12 @@ const PhdAdmission = () => {
                <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest italic">Assessment on Research Methodology and Subject Knowledge</p>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div>
                <div className="cut-corner-panel border border-[#0d315c]/10 bg-white shadow-lg overflow-hidden">
                   <div className="px-6 py-4 bg-[#0d315c] text-white">
-                     <h4 className="text-sm font-black uppercase tracking-[0.2em]">Standard Ph.D.</h4>
+                     <h4 className="text-sm font-black uppercase tracking-[0.2em]">Who Can Apply</h4>
                   </div>
-                  <div className="p-6 space-y-4">
+                  <div className="p-6 grid gap-4 md:grid-cols-2">
                      <div className="flex items-start gap-3">
                         <FaUserGraduate className="text-[#019e6e] mt-0.5" size={16} />
                         <div>
@@ -491,35 +480,6 @@ const PhdAdmission = () => {
                         <div>
                            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Minimum Marks</p>
                            <p className="text-sm font-bold text-[#0d315c]">{PHD_NOTICE.eligibility.marks}</p>
-                        </div>
-                     </div>
-                  </div>
-               </div>
-
-               <div className="cut-corner-panel border border-[#019e6e]/20 bg-white shadow-lg overflow-hidden">
-                  <div className="px-6 py-4 bg-[#019e6e] text-white">
-                     <h4 className="text-sm font-black uppercase tracking-[0.2em]">Integrated Ph.D. (CSE & ET)</h4>
-                  </div>
-                  <div className="p-6 space-y-4">
-                     <div className="flex items-start gap-3">
-                        <FaGraduationCap className="text-[#ffaf3a] mt-0.5" size={16} />
-                        <div>
-                           <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Qualification</p>
-                           <p className="text-sm font-bold text-[#0d315c]">4-year Bachelor's (BS/BE/B.Tech)</p>
-                        </div>
-                     </div>
-                     <div className="flex items-start gap-3">
-                        <FaChartBar className="text-[#ffaf3a] mt-0.5" size={16} />
-                        <div>
-                           <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Minimum Marks</p>
-                           <p className="text-sm font-bold text-[#0d315c]">75% aggregate</p>
-                        </div>
-                     </div>
-                     <div className="flex items-start gap-3">
-                        <FaBookOpen className="text-[#ffaf3a] mt-0.5" size={16} />
-                        <div>
-                           <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Master's Requirement</p>
-                           <p className="text-sm font-bold text-[#0d315c]">Not required</p>
                         </div>
                      </div>
                   </div>

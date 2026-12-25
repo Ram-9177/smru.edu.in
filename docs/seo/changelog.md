@@ -4,6 +4,23 @@ Dated record of every implementation batch, newest first. The rules live in `PRO
 history. Each entry: what changed, why, what was verified, what was deliberately left. Entries before
 17 September 2026 are the phase log carried over verbatim from the former `REMEDIATION_SUMMARY.md`.
 
+## 2026-12-25 — Ph.D. page lists the 18 programmes on the admission form (branch `content/phd-programmes`)
+
+- "Doctoral Research Domains" on `/phd-admissions/` is now "Ph.D. Programmes": the options of the university's Ph.D.
+  admission form (supplied by the owner, 25 December 2026). "Law" is on the form twice and shown once. The data is
+  `PHD_PROGRAMMES` in `src/data/phd-notice.ts`; the count on the page is computed from it. The form does not group them:
+  the schools are the site's own.
+- Added: CSE (AIML), Computer Science, Mechanical Engineering, Physics, English, Psychology. Removed, not on the form:
+  Communication Sciences & Disorders, Education (Disability Studies), Autism Spectrum Disorders, AI & Data Science,
+  Biomedical Engineering, Integrated M.Tech + Ph.D., Nursing Sciences, Data Science / Computer Applications, Forensic
+  Science, Public Health.
+- The "Integrated Ph.D. (CSE & ET)" eligibility card is removed: that programme is not on the form.
+- Left for the owner: the Ph.D. Mathematics, Chemistry and Physiotherapy Neurology programme pages, not on the form; and
+  the programme choices inside the apply.smru.edu.in forms, which are set in that portal and not in this repository.
+- Test: `phd-status` holds the page to the form's list.
+- Verified: seo-guard 45/45; tests 98/98; typecheck clean; lint 0; build ok, 277 routes; redirects:check ok;
+  audit:checklist pass; seo:gates pass; seo:facts 29/29. Checked in Chrome at 1280 and 390 px: 18 programmes shown.
+
 ## 2026-12-17 — Navbar: UGC Proforma 2026–27 button (branch `site/2026-27`)
 
 - Desktop navbar: an amber outlined "UGC Proforma 2026–27" button after Campus 360; phone menu: "UGC Proforma 2026–27"
