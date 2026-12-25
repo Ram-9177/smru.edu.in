@@ -35,6 +35,10 @@ history. Each entry: what changed, why, what was verified, what was deliberately
 - The Desk's form takes no files, so How to Apply and the FAQ ask applicants to email their documents to the research
   office with their application reference, instead of uploading them.
 - Not to be uploaded or merged until the Desk serves `/api/v2/lead-forms/phd-winter-2026-27` live.
+## 2026-12-25 — Home hero wording (branch `content/phd-programmes`)
+
+- The owner's wording: heading "St. Mary's University, Hyderabad", line below "St. Mary's Rehabilitation University (SMRU) ·
+  UGC 2(f) Recognised". "(SMRU)" moved from the heading to the line; the design is unchanged.
 
 ## 2026-12-25 — Ph.D. page lists the 18 programmes on the admission form (branch `content/phd-programmes`)
 
