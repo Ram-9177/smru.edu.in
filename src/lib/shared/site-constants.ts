@@ -99,8 +99,9 @@ export const isMerittoLandingPath = (pathname = "") => {
   return MERITTO_LANDING_PREFIXES.some((prefix) => pathname.startsWith(prefix)) || (MERITTO_LANDING_PATHS as readonly string[]).includes(path);
 };
 
-/** The Ph.D. page while applications are open: its only form is the Desk's pop-up. */
-export const isPhdFormPage = (pathname: string) => PHD_APPLICATIONS_OPEN && /^\/phd-admissions\/?$/.test(pathname);
+/** The Ph.D. page and the Ph.D. course pages while applications are open: their only form is the Desk's pop-up. */
+export const isPhdFormPage = (pathname: string) =>
+  PHD_APPLICATIONS_OPEN && /^\/(?:phd-admissions|schools\/[^/]+\/[^/]+\/phd-[^/]+)\/?$/.test(pathname);
 
 export const resolveApplyLink = ({
   pathname = "",
@@ -111,7 +112,7 @@ export const resolveApplyLink = ({
 }) => {
   if (target === "phd") return SITE_CTA_LINKS.phdApply;
   if (target === "general") return SITE_CTA_LINKS.apply;
-  return pathname.startsWith("/phd-admissions") ? SITE_CTA_LINKS.phdApply : SITE_CTA_LINKS.apply;
+  return pathname.startsWith("/phd-admissions") || isPhdFormPage(pathname) ? SITE_CTA_LINKS.phdApply : SITE_CTA_LINKS.apply;
 };
 
 export const SITE_SOCIAL_LINKS = {

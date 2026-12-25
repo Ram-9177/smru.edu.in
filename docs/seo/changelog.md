@@ -4,6 +4,15 @@ Dated record of every implementation batch, newest first. The rules live in `PRO
 history. Each entry: what changed, why, what was verified, what was deliberately left. Entries before
 17 September 2026 are the phase log carried over verbatim from the former `REMEDIATION_SUMMARY.md`.
 
+## 2026-12-25 — Every Ph.D. Apply opens the Desk's form; Ph.D. number (branch `feat/phd-page-desk-form`)
+
+- The owner's Ph.D. enquiry number, 9010455591, replaces 9640554060 in `PHD_NOTICE.enquiries`: the pop-up, the Ph.D. page,
+  its FAQ and the course pages. The notification PDF still prints the old number (`docs/seo/needs-input.md`).
+- `isPhdFormPage` covers the 18 Ph.D. course pages too: the side, footer, menu and page Apply buttons open the Desk's form
+  there, and the portal's Enquiry, Brochure and partner-track buttons are not shown.
+- The Ph.D. card on `/admissions/` has "Apply for Ph.D.", which opens the form while applications are open. Its text no
+  longer names nursing, which has no Ph.D.
+
 ## 2026-12-25 — Ph.D. course pages follow the Ph.D. notification (branch `feat/phd-page-desk-form`)
 
 - The 18 Ph.D. course pages under `/schools/` said no entrance exam is announced, sent applicants to the admissions

@@ -22,7 +22,7 @@ import { BigNumberGrid } from "../components/InfographicSections";
 import { FaqSection, LinkGridSection } from "@/components/seo/PageSections";
 import { ADMISSIONS_FAQS } from "@/lib/seo/static-page-faqs";
 import { SHOW_PUBLIC_SEO_SECTIONS } from "@/lib/seo/visibility";
-import { ADMISSIONS_CONTENT_LAST_UPDATED, ADMISSIONS_SESSION } from "@/lib/shared/site-constants";
+import { ADMISSIONS_CONTENT_LAST_UPDATED, ADMISSIONS_SESSION, PHD_APPLICATIONS_OPEN, PHD_APPLY_URL } from "@/lib/shared/site-constants";
 
 export default function Admissions() {
   useEffect(() => {
@@ -136,7 +136,7 @@ export default function Admissions() {
                   </div>
                   <h3 className="text-[clamp(1.8rem,6vw,2.25rem)] font-black uppercase tracking-tighter text-white mb-6">Doctoral Research <br />(Ph.D. / M.Phil.)</h3>
                   <p className="text-white/60 font-medium leading-relaxed mb-10 max-w-sm">
-                    Doctoral research pathways for rehabilitation, healthcare, psychology, nursing, technology, management, and interdisciplinary academic work.
+                    Doctoral research pathways for rehabilitation, healthcare, psychology, law, technology, management, and interdisciplinary academic work.
                   </p>
                   <div className="flex flex-wrap gap-2 mb-12">
                      {['Fellowships', 'NEP 2020', 'Research Labs'].map(tag => (
@@ -145,10 +145,10 @@ export default function Admissions() {
                   </div>
                   <div className="flex flex-col gap-3">
                     <Link 
-                      href="/phd-admissions"
+                      href={PHD_APPLICATIONS_OPEN ? PHD_APPLY_URL : "/phd-admissions"}
                       className="flex items-center justify-center w-full py-5 bg-[#ffaf3a] text-[#0d315c] font-black uppercase tracking-[0.2em] text-xs cut-corner-badge hover:bg-white transition-all"
                     >
-                      View PhD Status <FaArrowRight className="ml-3" />
+                      {PHD_APPLICATIONS_OPEN ? "Apply for Ph.D." : "View PhD Status"} <FaArrowRight className="ml-3" />
                     </Link>
                     <Link 
                       href="/contact"

@@ -5,7 +5,6 @@ import { PHD_NOTICE } from "@/data/phd-notice";
 import {
   PHD_ADMISSIONS_STATUS_MESSAGE,
   PHD_APPLICATIONS_OPEN,
-  PHD_APPLY_URL,
   PHD_ENTRANCE_NOTE,
   PHD_SESSION_LABEL,
 } from "@/lib/shared/site-constants";
@@ -36,9 +35,6 @@ export const isPhdProgramme = (program: Programme) => /ph\.?\s*d/i.test(`${progr
 export const hasPhdProgramme = (programs: Programme[] = []) => programs.some(isPhdProgramme);
 
 export const phdListedProgramme = (program: Programme): string | undefined => FORM_NAMES[program?.slug || ""];
-
-/** The form for a programme on it; the list of programmes for one that is not. */
-export const phdApplyHref = (program: Programme) => (phdListedProgramme(program) ? PHD_APPLY_URL : "/phd-admissions/#programmes");
 
 export const PHD_ELIGIBILITY = `${PHD_NOTICE.eligibility.qualification}, with ${PHD_NOTICE.eligibility.marks}`;
 

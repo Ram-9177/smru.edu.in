@@ -17,8 +17,8 @@ import { AnswerGridSection, FaqSection, LinkGridSection } from "../components/se
 import { ENTRANCE_EXAM_LINK, buildProgramAnswers, buildProgramFaqs, buildProgramRecommendationLinks } from "../lib/seo/academic";
 import { getHealthAlliedCourseSeoProfile } from "../lib/seo/health-allied-course-seo";
 import { PHD_NOTICE } from "@/data/phd-notice";
-import { PHD_ELIGIBILITY, PHD_EXPERIENCE, PHD_STUDY, isPhdProgramme, phdAdmissionRoute, phdApplyHref, phdDuration } from "@/lib/seo/phd-programme";
-import { PHD_ENTRANCE_NOTE } from "@/lib/shared/site-constants";
+import { PHD_ELIGIBILITY, PHD_EXPERIENCE, PHD_STUDY, isPhdProgramme, phdAdmissionRoute, phdDuration } from "@/lib/seo/phd-programme";
+import { PHD_APPLY_URL, PHD_ENTRANCE_NOTE } from "@/lib/shared/site-constants";
 import { formatLevel, getProgrammeAnswerFirst } from "../lib/seo/programme-answer";
 import { getProgrammeDisplayName, getProgrammeShortName } from "../lib/shared/programme-names";
 import { SHOW_PUBLIC_SEO_SECTIONS } from "../lib/seo/visibility";
@@ -175,7 +175,7 @@ export default function Program() {
 
   const handleApplyClick = () => {
     if (isPhd) {
-      navigate.push(phdApplyHref(prog));
+      navigate.push(PHD_APPLY_URL);
       return;
     }
     const directPartnerUrl = getEduPartnerLandingUrl(prog);
@@ -443,7 +443,7 @@ export default function Program() {
         <CampusLife360Section />
 
         {/* 5. Industry Partners (Existing) */}
-        {partners.length > 0 && (
+        {partners.length > 0 && !isPhd && (
           <section className="p-8 cut-corner-panel bg-[#fefefe] border-2 border-[#eadcc3] shadow-[0_12px_28px_rgba(13,49,92,0.08)] relative overflow-hidden group">
             <div className="absolute top-0 right-0 w-32 h-32 bg-[#e9d5b5]/30 cut-corner-badge -mr-16 -mt-16 transition-transform group-hover:scale-110" />
             <div className="relative z-10">

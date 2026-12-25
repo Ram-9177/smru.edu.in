@@ -85,3 +85,25 @@ test("other courses keep their admission wording", () => {
   assert.match(pageText(bpt), /apply\.smru\.edu\.in/);
   assert.ok(!pageText(bpt).includes(PHD_ENTRANCE_TEST_DATE));
 });
+
+test("the Ph.D. enquiry number is the one the owner gave", () => {
+  assert.equal(PHD_NOTICE.enquiries.phone, "9010455591");
+  assert.equal(PHD_NOTICE.enquiries.phoneHref, "tel:+919010455591");
+});
+
+test("every Apply on a Ph.D. page, course pages included, is the Desk's form; other pages keep the portal", () => {
+  const { PHD_APPLY_URL, isPhdFormPage, resolveApplyLink } = loadTs("src/lib/shared/site-constants.ts");
+  const paths = doctoral.map(({ school, department, program }) => `/schools/${school.slug}/${department.slug}/${program.slug}`);
+  for (const pathname of ["/phd-admissions", "/phd-admissions/", ...paths, ...paths.map((item) => `${item}/`)]) {
+    assert.ok(isPhdFormPage(pathname), pathname);
+    assert.equal(resolveApplyLink({ pathname }), PHD_APPLY_URL, pathname);
+  }
+  for (const pathname of ["/", "/admissions/", "/schools/law/", "/schools/law/legal-studies/", "/schools/health-allied-health-sciences/physiotherapy/bpt/"]) {
+    assert.ok(!isPhdFormPage(pathname), pathname);
+    assert.equal(resolveApplyLink({ pathname }), "https://apply.smru.edu.in", pathname);
+  }
+  const read = (file) => readFileSync(path.join(root, file), "utf8");
+  assert.match(read("src/views/Program.tsx"), /navigate\.push\(PHD_APPLY_URL\)/);
+  assert.match(read("src/views/Program.tsx"), /partners\.length > 0 && !isPhd/); // that card links to the portal
+  assert.match(read("src/views/Admissions.tsx"), /PHD_APPLICATIONS_OPEN \? PHD_APPLY_URL : "\/phd-admissions"/);
+});
