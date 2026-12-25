@@ -1,4 +1,4 @@
-// COURSE LOCK: courses are hidden until the visitor sends one short form to ONE Desk.
+// COURSE LOCK: departments and courses are hidden until the visitor sends one short form to ONE Desk.
 //
 // How it works, in order:
 //   1. The page loads. COURSE_GATE_SCRIPT looks in the browser: has this visitor sent the form before?
@@ -31,7 +31,7 @@ export const coursesOpen = () => document.documentElement.getAttribute(MARK) !==
 /**
  * Step 5. Opens every course.
  * Normally remembered for good (localStorage). With thisVisitOnly, remembered until the tab is closed (sessionStorage):
- * used when ONE Desk could not take the form, so the visitor is not stuck today and is asked again next time.
+ * used when the visitor sent the form but ONE Desk's hourly limit refused it, so they are asked again next time.
  */
 export function openCourses({ thisVisitOnly = false }: { thisVisitOnly?: boolean } = {}) {
   try {

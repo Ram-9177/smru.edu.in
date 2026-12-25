@@ -14,7 +14,7 @@ import {
 } from "@/lib/shared/program-utils";
 import { AnswerGridSection, FaqSection, LinkGridSection } from "@/components/seo/PageSections";
 import { TRUST_LINKS } from "@/lib/seo/info-pages";
-import { ENTRANCE_EXAM_LINK, buildSchoolAnswers, buildSchoolDepartmentLinks, buildSchoolFaqs } from "@/lib/seo/academic";
+import { ENTRANCE_EXAM_LINK, buildSchoolAnswers, buildSchoolFaqs } from "@/lib/seo/academic";
 import CourseLock from "@/components/CourseLock";
 import { SHOW_PUBLIC_SEO_SECTIONS } from "@/lib/seo/visibility";
 
@@ -63,13 +63,12 @@ export default function School() {
   const schoolFaqs = useMemo(() => buildSchoolFaqs(school), [school]);
   const schoolQuickLinks = useMemo(
     () => [
-      ...buildSchoolDepartmentLinks(school),
       { href: "/admissions", label: "Admissions", description: "Official admissions routes for school and program applications." },
       ENTRANCE_EXAM_LINK,
       { href: "/contact", label: "Contact", description: "Campus, admissions, and support contact details." },
       TRUST_LINKS[0],
     ].filter(Boolean),
-    [school]
+    []
   );
 
   if (!school) notFound();
@@ -87,13 +86,14 @@ export default function School() {
       onApply={openApply}
     >
       <div className="space-y-16">
+        <CourseLock title="See the departments and courses in this school">
+        <div className="space-y-16">
         {/* ================= PROGRAMS SECTION ================= */}
         <section id="programs" className="space-y-8">
           <div className="flex items-center gap-4 mb-8">
             <h2 className="text-2xl font-black text-[#0d315c] uppercase tracking-tight">Academic Programs</h2>
             <div className="h-0.5 flex-grow bg-slate-100" />
           </div>
-          <CourseLock title="See the courses in this school">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-16">
             {GROUPS.map((g) => {
               const list = groupedPrograms[g.key];
@@ -126,7 +126,6 @@ export default function School() {
               );
             })}
           </div>
-          </CourseLock>
         </section>
 
         {/* ================= DEPARTMENTS SECTION ================= */}
@@ -157,6 +156,8 @@ export default function School() {
             </div>
           </section>
         )}
+        </div>
+        </CourseLock>
 
         {/* ================= VISION & MISSION SECTION ================= */}
         {(school.vision || school.mission) && (
@@ -237,7 +238,7 @@ export default function School() {
         {SHOW_PUBLIC_SEO_SECTIONS && (
           <>
             <AnswerGridSection title="Quick Answers" items={schoolQuickAnswers} />
-            <LinkGridSection title="Departments & Admissions" items={schoolQuickLinks} />
+            <LinkGridSection title="Admissions & Contact" items={schoolQuickLinks} />
             <FaqSection title="Frequently Asked Questions" items={schoolFaqs} />
           </>
         )}

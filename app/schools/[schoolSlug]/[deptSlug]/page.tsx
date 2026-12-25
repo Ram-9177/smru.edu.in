@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import CourseLock from "@/components/CourseLock";
 import StructuredData from "@/components/seo/StructuredData";
 import { buildBreadcrumbSchema, buildCollectionPageSchema, buildFaqSchema, buildItemListSchema } from "@/lib/seo/schema";
 import { buildCourseItemListSchema, getDepartmentCourseListItems } from "@/lib/seo/course-list";
@@ -68,7 +69,9 @@ export default async function Page(props: { params: Promise<{ schoolSlug: string
         id={`${params.schoolSlug}-${params.deptSlug}-course-item-list-schema`}
         data={school && department ? buildCourseItemListSchema(courseListItems) : null}
       />
-      <Department />
+      <CourseLock title={school ? `See this department at the ${school.name}` : undefined} className="mx-auto mb-20 mt-[150px] w-[92%] max-w-2xl lg:mt-[190px]">
+        <Department />
+      </CourseLock>
     </>
   );
 }

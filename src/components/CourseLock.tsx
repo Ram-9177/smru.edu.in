@@ -17,7 +17,7 @@ export function CourseLockCard({ title = "See all courses", className = "" }: { 
       </span>
       <p className="text-xl font-black leading-tight sm:text-2xl">{title}</p>
       <p className="mx-auto mt-3 max-w-md text-sm font-medium leading-relaxed text-slate-600">
-        Share a few basic details once. Every UG, PG, diploma and Ph.D. course then opens for you across the website.
+        Share a few basic details once. All departments and every UG, PG, diploma and Ph.D. course then open for you across the website.
       </p>
       <button
         type="button"
