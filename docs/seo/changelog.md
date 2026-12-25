@@ -4,6 +4,11 @@ Dated record of every implementation batch, newest first. The rules live in `PRO
 history. Each entry: what changed, why, what was verified, what was deliberately left. Entries before
 17 September 2026 are the phase log carried over verbatim from the former `REMEDIATION_SUMMARY.md`.
 
+## 2026-12-25 — Home hero wording (branch `content/phd-programmes`)
+
+- The owner's wording: heading "St. Mary's University, Hyderabad", line below "St. Mary's Rehabilitation University (SMRU) ·
+  UGC 2(f) Recognised". "(SMRU)" moved from the heading to the line; the design is unchanged.
+
 ## 2026-12-25 — Ph.D. page lists the 18 programmes on the admission form (branch `content/phd-programmes`)
 
 - "Doctoral Research Domains" on `/phd-admissions/` is now "Ph.D. Programmes": the options of the university's Ph.D.
