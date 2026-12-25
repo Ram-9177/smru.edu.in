@@ -148,6 +148,10 @@ export const UGC_PROFORMA_PATH = "/mandatory-disclosure/ugc-proforma";
  * NEXT_PUBLIC_DESK_PUBLIC_API, which Next writes into the pages at build time.
  */
 export const DESK_PUBLIC_API = (process.env.NEXT_PUBLIC_DESK_PUBLIC_API || "https://desk.smru.edu.in/api/v2").replace(/\/+$/, "");
+/** The Ph.D. enquiry number, as printed in the signed notification. Used on Ph.D. pages only. */
+export const PHD_PHONE = "9640554060";
+/** The number a page's Call button and pop-up show: the Ph.D. number on Ph.D. pages, the general one elsewhere. */
+export const callNumber = (pathname: string) => (isPhdPath(pathname) ? PHD_PHONE : SITE_CONTACT.primaryPhone);
 /** The Desk form (a Leads session) that the Ph.D. page's Apply buttons open. Change it when a new session opens. */
 export const PHD_LEAD_FORM_KEY = "phd-winter-2026-27";
 /** Courses are shown after one short form. false shows every course to everyone, as before. */

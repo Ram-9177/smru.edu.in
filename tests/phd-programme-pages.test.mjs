@@ -87,8 +87,15 @@ test("other courses keep their admission wording", () => {
 });
 
 test("the Ph.D. enquiry number is the one the owner gave", () => {
-  assert.equal(PHD_NOTICE.enquiries.phone, "9010455591");
-  assert.equal(PHD_NOTICE.enquiries.phoneHref, "tel:+919010455591");
+  assert.equal(PHD_NOTICE.enquiries.phone, "9640554060");
+  assert.equal(PHD_NOTICE.enquiries.phoneHref, "tel:+919640554060");
+});
+
+test("Ph.D. pages call the Ph.D. number, and every other page the general one", () => {
+  const { SITE_CONTACT, callNumber } = loadTs("src/lib/shared/site-constants.ts");
+  const phdPages = doctoral.map(({ school, department, program }) => `/schools/${school.slug}/${department.slug}/${program.slug}/`);
+  for (const page of ["/phd-admissions/", "/research/", ...phdPages]) assert.equal(callNumber(page), "9640554060", page);
+  for (const page of ["/", "/admissions/", "/schools/", "/contact/"]) assert.equal(callNumber(page), SITE_CONTACT.primaryPhone, page);
 });
 
 test("every Apply on a Ph.D. page, course pages included, is the Desk's form; other pages keep the portal", () => {

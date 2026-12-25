@@ -2,8 +2,9 @@
 
 import { useCallback, useEffect, useState } from "react";
 import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
 import { COURSE_FORM_EVENT, openCourses } from "@/lib/leads/course-gate";
-import { COURSE_LEAD_FORM_KEY, SITE_CONTACT } from "@/lib/shared/site-constants";
+import { COURSE_LEAD_FORM_KEY, SITE_CONTACT, callNumber } from "@/lib/shared/site-constants";
 
 // Loaded only when someone asks for the form, so it does not slow the page down.
 const LeadFormModal = dynamic(() => import("./LeadFormModal"), { ssr: false });
@@ -12,6 +13,7 @@ const LeadFormModal = dynamic(() => import("./LeadFormModal"), { ssr: false });
 // it. LeadFormModal loads the form from ONE Desk by its key and sends the answers to ONE Desk only.
 export default function CourseFormHost() {
   const [open, setOpen] = useState(false);
+  const phone = callNumber(usePathname() || "/");
 
   // A "View courses" button was pressed: show the form.
   useEffect(() => {
@@ -38,7 +40,7 @@ export default function CourseFormHost() {
       formKey={COURSE_LEAD_FORM_KEY}
       heading="See all courses"
       doneLabel="See the courses"
-      contact={{ phone: SITE_CONTACT.primaryPhone, phoneHref: `tel:+91${SITE_CONTACT.primaryPhone}`, email: SITE_CONTACT.email }}
+      contact={{ phone, phoneHref: `tel:+91${phone}`, email: SITE_CONTACT.email }}
       onSaved={saved}
       onUnavailable={unavailable}
       onClose={close}

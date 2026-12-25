@@ -3,6 +3,8 @@
 // A record: amounts, disciplines and wording are the notice's, never rounded or added to. The dates, the session and
 // the open/closed switch live in src/lib/shared/site-constants.ts because every page's status line reads them.
 
+import { PHD_PHONE } from "@/lib/shared/site-constants";
+
 export const PHD_NOTICE = {
   intake: "January session of the academic year 2026-27",
   modes: ["Full-time", "Part-time"],
@@ -58,9 +60,8 @@ export const PHD_NOTICE = {
     note: "The prescribed fees for doctoral specializations are subject to revision, addition, or withdrawal, subject to the prior approval of the Academic Council and in accordance with statutory regulations.",
   },
   enquiries: {
-    // The owner's number for Ph.D. enquiries (25 December 2026); the notification PDF prints 9640554060.
-    phone: "9010455591",
-    phoneHref: "tel:+919010455591",
+    phone: PHD_PHONE,
+    phoneHref: `tel:+91${PHD_PHONE}`,
     hours: "Working days, 10 AM to 4 PM",
     email: "directorresearch@smru.edu.in",
   },

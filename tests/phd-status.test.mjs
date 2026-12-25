@@ -4,6 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import ts from "typescript";
+import { loadTs } from "./helpers/load-ts.mjs";
 
 // Whether the Ph.D. cycle takes applications is one switch. A page that says it by hand keeps saying it after the
 // cycle changes, and applicants act on it.
@@ -74,13 +75,9 @@ test("the Ph.D. page lists exactly the programmes on the admission form", () => 
     "Audiology", "Special Education", "Inclusive Education", "Psychology", "Applied Psychology", "Clinical Psychology",
     "Rehabilitation Psychology",
   ];
-  const { outputText } = ts.transpileModule(readFileSync(path.join(root, "src/data/phd-notice.ts"), "utf8"), {
-    compilerOptions: { module: ts.ModuleKind.CommonJS },
-  });
-  const mod = { exports: {} };
-  new Function("module", "exports", outputText)(mod, mod.exports);
-  const listed = mod.exports.PHD_PROGRAMMES.flatMap((group) => group.programmes);
+  const { PHD_PROGRAMMES, PHD_PROGRAMME_COUNT } = loadTs("src/data/phd-notice.ts");
+  const listed = PHD_PROGRAMMES.flatMap((group) => group.programmes);
   assert.deepEqual([...listed].sort(), [...form].sort());
-  assert.equal(mod.exports.PHD_PROGRAMME_COUNT, form.length);
+  assert.equal(PHD_PROGRAMME_COUNT, form.length);
   assert.match(readFileSync(path.join(root, "src/views/PhdAdmission.tsx"), "utf8"), /PHD_PROGRAMMES\.map/);
 });

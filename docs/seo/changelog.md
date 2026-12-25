@@ -20,8 +20,9 @@ history. Each entry: what changed, why, what was verified, what was deliberately
 
 ## 2026-12-25 — Every Ph.D. Apply opens the Desk's form; Ph.D. number (branch `feat/phd-page-desk-form`)
 
-- The owner's Ph.D. enquiry number, 9010455591, replaces 9640554060 in `PHD_NOTICE.enquiries`: the pop-up, the Ph.D. page,
-  its FAQ and the course pages. The notification PDF still prints the old number (`docs/seo/needs-input.md`).
+- Ph.D. enquiries: 9640554060, as the signed notification prints (the owner's final choice, 25 December 2026; 9010455591 was
+  used for part of that day and never published). Every Ph.D. page shows it in the pop-up, the FAQ, the notice and now the
+  Call us button; other pages keep the general number. One constant, `PHD_PHONE` in `site-constants.ts`.
 - `isPhdPath` covers the 18 Ph.D. course pages and `/research/` too: the side, footer, menu and page Apply buttons open the Desk's form
   there, and the portal's Enquiry, Brochure and partner-track buttons are not shown.
 - A Ph.D. picked in the programme explorer or in `/academic-structure/` goes to the Desk's form as well.

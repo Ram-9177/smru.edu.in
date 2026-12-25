@@ -26,6 +26,7 @@ import {
   SITE_CTA_LINKS,
   PHD_APPLY_HASH,
   PHD_APPLY_URL,
+  callNumber,
   isPhdFormPage,
   resolveApplyLink,
 } from "@/lib/shared/site-constants";
@@ -288,7 +289,7 @@ function AppShellContent({
                 </a>
 
                 <a
-                  href={`tel:${SITE_CONTACT.primaryPhone.replace(/\s/g, "")}`}
+                  href={`tel:+91${callNumber(normalizedPathname)}`}
                   className="relative flex flex-col items-center justify-center w-[52px] py-2.5 cut-corner-badge border border-black/5 transition-all duration-300 hover:w-[68px] hover:translate-x-[-5px] active:scale-95 group/btn shadow-[0_4px_15px_rgba(0,0,0,0.08)] bg-gradient-to-br from-[#fef08a] to-[#fde047]"
                 >
                   <FaPhoneAlt className="text-[14px] text-[#854d0e] drop-shadow-sm group-hover/btn:scale-110 transition-transform" />
@@ -344,7 +345,7 @@ function AppShellContent({
               </a>
 
               <a
-                href={`tel:${SITE_CONTACT.primaryPhone.replace(/\s/g, "")}`}
+                href={`tel:+91${callNumber(normalizedPathname)}`}
                 className="min-w-0 flex flex-col items-center justify-center cut-corner-badge bg-gradient-to-br from-[#fefce8] to-[#fef3c7] py-1.5 sm:py-2 transition-all active:scale-90"
               >
                 <FaPhoneAlt className="text-[13px] text-[#854d0e]" />
