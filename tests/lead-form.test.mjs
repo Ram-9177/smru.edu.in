@@ -70,6 +70,47 @@ test("answers are checked the way the Desk checks them", () => {
   assert.ok(validateLeadAnswers(form, { ...GOOD, mobile: "5876543210" }, true).mobile); // must start 6-9
 });
 
+test("a list that follows an earlier answer offers only that answer's choices", () => {
+  const { parseLeadForm, optionsFor, validateLeadAnswers, dropStaleAnswers } = lib();
+  const form = parseLeadForm({
+    key: "k",
+    version: 1,
+    status: "open",
+    title: "T",
+    submitLabel: "Send",
+    ...{
+      fields: [
+        { id: "mobile", label: "Mobile", type: "tel", required: true },
+        { id: "school", label: "School", type: "select", required: true, options: ["School of Law", "School of Psychology"] },
+        {
+          id: "programme",
+          label: "Programme",
+          type: "select",
+          required: true,
+          dependsOn: "school",
+          options: [
+            { value: "Law", label: "Law", when: "School of Law" },
+            { value: "Psychology", label: "Psychology", when: "School of Psychology" },
+            { value: "Clinical Psychology", label: "Clinical Psychology", when: "School of Psychology" },
+            { value: "Other", label: "Other" },
+          ],
+        },
+      ],
+    },
+  });
+  const prog = form.fields[2];
+  assert.equal(prog.dependsOn, "school");
+  assert.deepEqual(optionsFor(prog, { school: "School of Psychology" }).map((o) => o.value), ["Psychology", "Clinical Psychology", "Other"]);
+  assert.deepEqual(optionsFor(prog, {}).map((o) => o.value), ["Other"]);
+  assert.deepEqual(optionsFor(form.fields[1], {}).map((o) => o.value), ["School of Law", "School of Psychology"]);
+  const base = { mobile: "9876543210", school: "School of Law" };
+  assert.deepEqual(validateLeadAnswers(form, { ...base, programme: "Law" }, true), {});
+  assert.deepEqual(validateLeadAnswers(form, { ...base, programme: "Psychology" }, true), { programme: "Please choose one of the options." });
+  // changing the school clears a programme that is no longer in the list, and keeps one that is
+  assert.deepEqual(dropStaleAnswers(form, { ...base, programme: "Law", school: "School of Psychology" }), { mobile: "9876543210", school: "School of Psychology" });
+  assert.deepEqual(dropStaleAnswers(form, { ...base, programme: "Other", school: "School of Psychology" }).programme, "Other");
+});
+
 test("only the form's own fields are sent, trimmed, the mobile without spaces or dashes", () => {
   const { parseLeadForm, cleanLeadAnswers } = lib();
   const sent = cleanLeadAnswers(parseLeadForm(PHD), { ...GOOD, name: "  Asha Rao  ", extra: "not in the form" });
