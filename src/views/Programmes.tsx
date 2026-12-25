@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import CourseLock from "@/components/CourseLock";
 import { FaArrowRight, FaSearch } from "@/components/icons";
 import type { CatalogueProgramme } from "@/lib/seo/programme-catalogue";
 
@@ -57,6 +58,7 @@ export default function Programmes({ groups, total }: { groups: SchoolGroup[]; t
             eligibility, duration, curriculum and admissions. Fees are confirmed at official admissions counselling.
           </p>
 
+          <CourseLock className="mt-10">
           {/* Filters — the full list is rendered in the static HTML below; this only narrows what is shown. */}
           <div className="mt-10 grid gap-4 rounded-2xl border border-[#dce7f3] bg-white p-5 sm:grid-cols-[1fr_auto_auto]">
             <label className="relative flex items-center">
@@ -144,6 +146,7 @@ export default function Programmes({ groups, total }: { groups: SchoolGroup[]; t
               </p>
             )}
           </div>
+          </CourseLock>
         </div>
       </section>
     </div>

@@ -15,6 +15,7 @@ import {
 } from "@/components/icons";
 import CampusExperienceSection from "@/components/CampusExperienceSection";
 import Hostel360Showcase from "@/components/Hostel360Showcase";
+import CourseLock from "@/components/CourseLock";
 import ProgramsExplorer from "@/components/ProgramsExplorer";
 import { SITE_CTA_LINKS, SITE_SOCIAL_LINKS, SITE_CONTACT } from "@/lib/shared/site-constants";
 
@@ -140,7 +141,9 @@ export default function Explore() {
 
       <section id="programs" className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
         <h2 className="mb-6 text-3xl font-black">Programs &amp; Courses</h2>
-        <ProgramsExplorer />
+        <CourseLock>
+          <ProgramsExplorer />
+        </CourseLock>
       </section>
 
       <section id="website-sections" className="bg-[#f4f9ff] px-5 py-12 sm:px-8">

@@ -4,6 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import ts from "typescript";
+import { loadTs } from "./helpers/load-ts.mjs";
 
 // Whether the Ph.D. cycle takes applications is one switch. A page that says it by hand keeps saying it after the
 // cycle changes, and applicants act on it.
@@ -57,7 +58,7 @@ test("no page states the Ph.D. status by hand", () => {
 
 test("while applications are open the Ph.D. page offers the application and leads with the current notification", () => {
   const page = readFileSync(path.join(root, "src/views/PhdAdmission.tsx"), "utf8");
-  assert.match(page, /PHD_APPLICATIONS_OPEN[\s\S]{0,200}PHD_APPLY_URL/);
+  assert.match(page, /PHD_APPLICATIONS_OPEN[\s\S]{0,200}setApplyOpen\(true\)/); // Apply opens the Desk's form (lead-form.test.mjs)
   // The July notice of the same year is a record: offered once, after the current one, under "Earlier Notices".
   const current = page.indexOf("PHD_NOTIFICATION_HREF");
   const earlier = page.indexOf("Earlier Notices");
@@ -65,4 +66,18 @@ test("while applications are open the Ph.D. page offers the application and lead
   assert.equal(page.match(/PHD_JULY_NOTICE\.href/g).length, 1);
   // The revised schedule and addendum it superseded are no longer offered.
   assert.doesNotMatch(page, /Notice_Revised_Schedule_PhD_Admissions_2026_27|SMRU_PhD_Addendum/);
+});
+
+test("the Ph.D. page lists exactly the programmes on the admission form", () => {
+  const form = [
+    "Computer Science and Engineering (CSE)", "CSE (AIML)", "Computer Science", "Mechanical Engineering", "English",
+    "Business Administration", "Physics", "Law", "Physiotherapy", "Occupational Therapy", "Speech & Hearing Sciences",
+    "Audiology", "Special Education", "Inclusive Education", "Psychology", "Applied Psychology", "Clinical Psychology",
+    "Rehabilitation Psychology",
+  ];
+  const { PHD_PROGRAMMES, PHD_PROGRAMME_COUNT } = loadTs("src/data/phd-notice.ts");
+  const listed = PHD_PROGRAMMES.flatMap((group) => group.programmes);
+  assert.deepEqual([...listed].sort(), [...form].sort());
+  assert.equal(PHD_PROGRAMME_COUNT, form.length);
+  assert.match(readFileSync(path.join(root, "src/views/PhdAdmission.tsx"), "utf8"), /PHD_PROGRAMMES\.map/);
 });

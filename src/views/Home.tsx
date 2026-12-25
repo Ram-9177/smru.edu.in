@@ -238,13 +238,13 @@ export default function Home({ schoolIntroductions }: HomeProps) {
               
               <div className="space-y-0">
                 <h1 className="text-[clamp(1.5rem,5.5vw,3.5rem)] font-black text-white drop-shadow-2xl [text-shadow:_0_8px_40px_rgba(0,0,0,0.8)] font-[family-name:var(--font-cinzel)] leading-[1.15] tracking-tight uppercase">
-                  <span className="text-[#ffaf3a]">St. Mary&apos;s University</span> (SMRU), Hyderabad
+                  <span className="text-[#ffaf3a]">St. Mary&apos;s University</span>, Hyderabad
                 </h1>
               </div>
 
               {/* One compact line: legal name + recognition. The full bridge sentence lives in the trust strip below. */}
               <p className="text-white/90 text-[10px] md:text-[13px] font-black uppercase tracking-[0.4em] max-w-4xl mx-auto drop-shadow-lg leading-relaxed">
-                St. Mary&apos;s Rehabilitation University &middot; UGC 2(f) Recognised
+                St. Mary&apos;s Rehabilitation University (SMRU) &middot; UGC 2(f) Recognised
               </p>
             </div> 
           </div>

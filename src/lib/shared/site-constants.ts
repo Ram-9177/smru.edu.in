@@ -47,11 +47,18 @@ export const PHD_ENTRANCE_TEST_DATE = "13 February 2027";
 /** Is the Ph.D. cycle above taking applications? One switch: status line, FAQs, dates panel and buttons. */
 export const PHD_APPLICATIONS_OPEN: boolean = true;
 
+/** For every page that says whether the university has an entrance exam: the Ph.D. has its own. */
+export const PHD_ENTRANCE_NOTE = PHD_APPLICATIONS_OPEN
+  ? `The Ph.D. entrance examination for the ${PHD_SESSION_LABEL} is on ${PHD_ENTRANCE_TEST_DATE}.`
+  : "The Ph.D. entrance examination date is published in each Ph.D. notification.";
+
 export const PHD_ADMISSIONS_STATUS_MESSAGE = PHD_APPLICATIONS_OPEN
   ? `Ph.D. Admissions ${PHD_SESSION_LABEL}: Applications open ${PHD_APPLICATIONS_START} and close ${PHD_APPLICATIONS_END}. Entrance test on ${PHD_ENTRANCE_TEST_DATE}.`
   : `Ph.D. Admissions ${PHD_SESSION_LABEL}: Applications closed. Next-cycle updates will be announced through official university notices.`;
 
-export const PHD_APPLY_URL = "https://apply.smru.edu.in/Smru/phd/";
+/** The one Ph.D. apply address: the Ph.D. page with the Desk-built form open. Every Ph.D. Apply on the site lands here. */
+export const PHD_APPLY_URL = "/phd-admissions/#apply";
+export const PHD_APPLY_HASH = "#apply";
 
 export const SITE_CTA_LINKS = {
   apply: "https://apply.smru.edu.in",
@@ -92,6 +99,12 @@ export const isMerittoLandingPath = (pathname = "") => {
   return MERITTO_LANDING_PREFIXES.some((prefix) => pathname.startsWith(prefix)) || (MERITTO_LANDING_PATHS as readonly string[]).includes(path);
 };
 
+/** The Ph.D. pages: /phd-admissions/, every Ph.D. course page (/schools/…/phd-…/) and the doctoral research page. */
+export const isPhdPath = (pathname: string) => /(?:^|\/)phd-[^/]+\/?$|^\/research\/?$/.test(pathname);
+
+/** A Ph.D. page while applications are open: its only form is the Desk's pop-up, on /phd-admissions/#apply. */
+export const isPhdFormPage = (pathname: string) => PHD_APPLICATIONS_OPEN && isPhdPath(pathname);
+
 export const resolveApplyLink = ({
   pathname = "",
   target = "auto",
@@ -101,7 +114,7 @@ export const resolveApplyLink = ({
 }) => {
   if (target === "phd") return SITE_CTA_LINKS.phdApply;
   if (target === "general") return SITE_CTA_LINKS.apply;
-  return pathname.startsWith("/phd-admissions") ? SITE_CTA_LINKS.phdApply : SITE_CTA_LINKS.apply;
+  return isPhdPath(pathname) ? SITE_CTA_LINKS.phdApply : SITE_CTA_LINKS.apply;
 };
 
 export const SITE_SOCIAL_LINKS = {
@@ -127,3 +140,43 @@ export const STICKY_CTA_HIDDEN_ROUTES = [
 /** The UGC proforma the navbar points to (newest submission). The page's documents live in src/data/ugc-proforma.ts. */
 export const UGC_PROFORMA_YEAR_LABEL = "2026–27";
 export const UGC_PROFORMA_PATH = "/mandatory-disclosure/ugc-proforma";
+
+/**
+ * ONE Desk (desk.smru.edu.in, AWS) owns every lead form shown on this site: its fields, choices, consent text, open or
+ * closed state and thank-you message are built in the Desk's form builder. The site only knows where the Desk is and
+ * which form to ask for (docs/integrations/desk-lead-forms.md). A build for staging can point elsewhere with
+ * NEXT_PUBLIC_DESK_PUBLIC_API, which Next writes into the pages at build time.
+ */
+export const DESK_PUBLIC_API = (process.env.NEXT_PUBLIC_DESK_PUBLIC_API || "https://desk.smru.edu.in/api/v2").replace(/\/+$/, "");
+/** The Ph.D. enquiry number, as printed in the signed notification. Used on Ph.D. pages only. */
+export const PHD_PHONE = "9640554060";
+/** The number a page's Call button and pop-up show: the Ph.D. number on Ph.D. pages, the general one elsewhere. */
+export const callNumber = (pathname: string) => (isPhdPath(pathname) ? PHD_PHONE : SITE_CONTACT.primaryPhone);
+/** The Desk form (a Leads session) that the Ph.D. page's Apply buttons open. Change it when a new session opens. */
+export const PHD_LEAD_FORM_KEY = "phd-winter-2026-27";
+/** Courses are shown after one short form. false shows every course to everyone, as before. */
+export const COURSE_GATE_ON = true;
+/**
+ * The Desk form (a Leads session) that opens the courses on a page of no school (the schools list, search, the catalogue).
+ * Until it is open in the Desk, courses open without it.
+ */
+export const COURSE_LEAD_FORM_KEY = "course-enquiry";
+/**
+ * Each school has its own Desk form, so its enquiries go to that school's counsellors and the Desk reports each school
+ * on its own line: school-<the school's slug in the address>. Make a session with this key in the Desk for each school
+ * (Leads → Sessions → New session → Start from a copy). A school whose form is not open in the Desk uses the general one.
+ */
+export const SCHOOL_SLUGS = [
+  "engineering-emerging-technologies",
+  "health-allied-health-sciences",
+  "law",
+  "nursing-sciences",
+  "psychology",
+  "rehabilitation-sciences",
+] as const;
+export const schoolFormKey = (schoolSlug: string) => `school-${schoolSlug}`;
+/** The form a page's "View courses" opens: its school's (/schools/<school>/…, a department or a course page too), else the general one. */
+export const courseFormKey = (pathname: string) => {
+  const school = /^\/schools\/([a-z0-9-]+)(?:\/|$)/.exec(pathname)?.[1];
+  return school && (SCHOOL_SLUGS as readonly string[]).includes(school) ? schoolFormKey(school) : COURSE_LEAD_FORM_KEY;
+};

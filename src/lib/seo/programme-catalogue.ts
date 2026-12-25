@@ -1,5 +1,6 @@
 import { schools } from "@/data/schools";
 import { getProgrammeFee, formatINR } from "@/data/programme-fees";
+import { PHD_ELIGIBILITY, isPhdProgramme, phdDuration } from "@/lib/seo/phd-programme";
 import { safeSlug, detectProgramCategory } from "@/lib/shared/program-utils";
 import { getProgrammeDisplayName } from "@/lib/shared/programme-names";
 
@@ -25,11 +26,11 @@ const CATEGORY_LABEL: Record<CatalogueProgramme["category"], string> = {
   integrated_phd: "Integrated Doctoral",
 };
 
-const feeLabelFor = (path: string): string => {
+const feeLabelFor = (path: string, isPhd: boolean): string => {
   const fee = getProgrammeFee(path);
   if (fee?.annualINR) return `${formatINR(fee.annualINR)} / year`;
   if (fee?.totalINR) return `${formatINR(fee.totalINR)} total`;
-  return "Published at counselling";
+  return isPhd ? "By discipline, in the Ph.D. notification" : "Published at counselling";
 };
 
 // Every routable programme, flattened. Drives /programmes/ and the coverage audit.
@@ -43,6 +44,7 @@ export function getCatalogueProgrammes(): CatalogueProgramme[] {
       for (const program of department.programs || []) {
         const progSlug = safeSlug(program.slug, program.name);
         const path = `/schools/${schoolSlug}/${deptSlug}/${progSlug}`;
+        const isPhd = isPhdProgramme(program);
         const category = detectProgramCategory(program) as CatalogueProgramme["category"];
         items.push({
           name: getProgrammeDisplayName(program),
@@ -53,9 +55,9 @@ export function getCatalogueProgrammes(): CatalogueProgramme[] {
           level: program.level || CATEGORY_LABEL[category],
           category,
           categoryLabel: CATEGORY_LABEL[category],
-          duration: program.duration,
-          eligibility: program.eligibility,
-          feeLabel: feeLabelFor(path),
+          duration: isPhd ? phdDuration(program) : program.duration,
+          eligibility: isPhd ? PHD_ELIGIBILITY : program.eligibility,
+          feeLabel: feeLabelFor(path, isPhd),
         });
       }
     }

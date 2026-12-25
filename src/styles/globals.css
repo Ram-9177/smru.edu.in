@@ -1065,3 +1065,11 @@ body > iframe {
     background-size: 24px 24px;
   }
 }
+
+/* Courses open after one short form: src/lib/leads/course-gate.ts sets the attribute. */
+html[data-courses="locked"] .course-lock-content {
+  display: none;
+}
+html:not([data-courses="locked"]) .course-lock-card {
+  display: none;
+}

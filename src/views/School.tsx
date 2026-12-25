@@ -15,6 +15,7 @@ import {
 import { AnswerGridSection, FaqSection, LinkGridSection } from "@/components/seo/PageSections";
 import { TRUST_LINKS } from "@/lib/seo/info-pages";
 import { ENTRANCE_EXAM_LINK, buildSchoolAnswers, buildSchoolDepartmentLinks, buildSchoolFaqs } from "@/lib/seo/academic";
+import CourseLock from "@/components/CourseLock";
 import { SHOW_PUBLIC_SEO_SECTIONS } from "@/lib/seo/visibility";
 
 const GROUPS = [
@@ -92,6 +93,7 @@ export default function School() {
             <h2 className="text-2xl font-black text-[#0d315c] uppercase tracking-tight">Academic Programs</h2>
             <div className="h-0.5 flex-grow bg-slate-100" />
           </div>
+          <CourseLock title="See the courses in this school">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-16">
             {GROUPS.map((g) => {
               const list = groupedPrograms[g.key];
@@ -124,6 +126,7 @@ export default function School() {
               );
             })}
           </div>
+          </CourseLock>
         </section>
 
         {/* ================= DEPARTMENTS SECTION ================= */}

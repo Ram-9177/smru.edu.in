@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import StructuredData from "@/components/seo/StructuredData";
-import { buildBreadcrumbSchema, buildCourseSchema, buildFaqSchema, buildItemListSchema, buildWebPageSchema } from "@/lib/seo/schema";
+import CourseLock from "@/components/CourseLock";
+import { buildBreadcrumbSchema, buildCourseSchema, buildFaqSchema, buildGatedPageSchema, buildItemListSchema, buildWebPageSchema } from "@/lib/seo/schema";
 import { buildProgramBreadcrumbs, buildProgramFaqs, buildProgramRecommendationLinks, resolveProgram } from "@/lib/seo/academic";
 import { SHOW_PUBLIC_FAQ_SCHEMA } from "@/lib/seo/visibility";
 import Program from "@/views/Program";
 import { getProgramMetadata } from "@/lib/shared/dynamic-route-metadata";
-import { ADMISSIONS_YEAR } from "@/lib/shared/site-constants";
+import { ADMISSIONS_YEAR, COURSE_GATE_ON } from "@/lib/shared/site-constants";
 import { schools } from "@/data/schools";
 import { getProgrammeFee } from "@/data/programme-fees";
 import { safeSlug } from "@/lib/shared/program-utils";
+import { PHD_ELIGIBILITY, isPhdProgramme, phdDuration } from "@/lib/seo/phd-programme";
 import { getProgrammeAnswerFirst } from "@/lib/seo/programme-answer";
 import { getProgrammeCredential, getProgrammeDisplayName, getProgrammeShortName } from "@/lib/shared/programme-names";
 
@@ -45,6 +47,7 @@ export default async function Page(
     notFound();
   }
 
+  const isPhd = isPhdProgramme(program);
   const pathname = `/schools/${params.schoolSlug}/${params.deptSlug}/${params.programSlug}`;
   const programName = getProgrammeDisplayName(program) || "Program";
   const shortName = getProgrammeShortName(program);
@@ -71,7 +74,7 @@ export default async function Page(
       />
       <StructuredData
         id={`${params.schoolSlug}-${params.deptSlug}-${params.programSlug}-page-schema`}
-        data={buildWebPageSchema({
+        data={(COURSE_GATE_ON ? buildGatedPageSchema : buildWebPageSchema)({
           title: pageTitle,
           description: pageDescription,
           pathname,
@@ -88,8 +91,8 @@ export default async function Page(
                 pathname,
                 schoolName: school?.name,
                 level: program?.level,
-                duration: program?.duration,
-                eligibility: program?.eligibility,
+                duration: isPhd ? phdDuration(program) : program?.duration,
+                eligibility: isPhd ? PHD_ELIGIBILITY : program?.eligibility,
                 identifier: program?.courseCode,
                 fee: getProgrammeFee(pathname),
                 credentialAwarded: getProgrammeCredential(program),
@@ -113,7 +116,9 @@ export default async function Page(
             : null
         }
       />
-      <Program />
+      <CourseLock title={`See this course at the ${school.name}`} className="mx-auto mb-20 mt-[150px] w-[92%] max-w-2xl lg:mt-[190px]">
+        <Program />
+      </CourseLock>
     </>
   );
 }

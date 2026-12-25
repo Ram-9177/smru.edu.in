@@ -4,6 +4,112 @@ Dated record of every implementation batch, newest first. The rules live in `PRO
 history. Each entry: what changed, why, what was verified, what was deliberately left. Entries before
 17 September 2026 are the phase log carried over verbatim from the former `REMEDIATION_SUMMARY.md`.
 
+## 2026-12-25 — Courses open after one short form (branch `feat/course-gate`)
+
+- Asked for by the owner: school and department names stay visible; every list of courses, every course page and course
+  search results ask for one short form first. Sending it (or the Ph.D. form) opens all courses on that browser.
+- The form is a second ONE Desk session, key `course-enquiry`. If the Desk cannot show it, courses open for that visit.
+- The owner chose to lock every list, including the one on `/phd-admissions/`, with no open list on the disclosure page.
+  The UGC's public self-disclosure guidelines (June 2024, para 4) ask for access without login or registration;
+  reopening a plain list there is a small change if the Registrar asks for it.
+- Not locked: student guides and location pages (articles whose titles name a course) and partner and campaign landing
+  pages, which have their own forms.
+- Course pages keep their full text in the HTML and carry `isAccessibleForFree: false` for the locked part. Watch
+  Search Console after release: visitors from Google now meet the form first.
+- `COURSE_GATE_ON = false` in `site-constants.ts` turns the lock off everywhere.
+
+## 2026-12-25 — Every Ph.D. Apply opens the Desk's form; Ph.D. number (branch `feat/phd-page-desk-form`)
+
+- Ph.D. enquiries: 9640554060, as the signed notification prints (the owner's final choice, 25 December 2026; 9010455591 was
+  used for part of that day and never published). Every Ph.D. page shows it in the pop-up, the FAQ, the notice and now the
+  Call us button; other pages keep the general number. One constant, `PHD_PHONE` in `site-constants.ts`.
+- `isPhdPath` covers the 18 Ph.D. course pages and `/research/` too: the side, footer, menu and page Apply buttons open the Desk's form
+  there, and the portal's Enquiry, Brochure and partner-track buttons are not shown.
+- A Ph.D. picked in the programme explorer or in `/academic-structure/` goes to the Desk's form as well.
+- The Ph.D. card on `/admissions/` has "Apply for Ph.D.", which opens the form while applications are open. Its text no
+  longer names nursing, which has no Ph.D.
+
+## 2026-12-25 — Ph.D. course pages follow the Ph.D. notification (branch `feat/phd-page-desk-form`)
+
+- The 18 Ph.D. course pages under `/schools/` said no entrance exam is announced, sent applicants to the admissions
+  portal and counselling, and showed undergraduate study text (Ph.D. Physics described software courses). Their
+  eligibility, entrance examination, duration, selection, fees and route now come from `src/data/phd-notice.ts` through
+  `src/lib/seo/phd-programme.ts`; Apply goes to the form on `/phd-admissions/`.
+- Tuition is in `src/data/programme-fees.ts` for the 13 whose discipline the notification names. Physics, English,
+  Mathematics and Chemistry have no figure: the page points to the fee table. Ph.D. Physiotherapy Neurology too, being
+  absent from the form.
+- Mathematics, Chemistry and Physiotherapy Neurology have pages but are not on the admission form. Their pages point to
+  the list of open programmes and do not offer the form (owner to decide: `docs/seo/needs-input.md`).
+- School and department FAQs, the home FAQ and `/exam-notification/` say the Ph.D. has an entrance examination, with its
+  date. Other courses keep their wording.
+- On `/phd-admissions/` "Ph.D. Enquiries" opens the Desk's form, and the ticker leaves out the UG/PG lines.
+- `tests/phd-programme-pages.test.mjs` checks the text each page is given.
+
+## 2026-12-25 — Ph.D. page: one form, ONE Desk's (branch `feat/phd-page-desk-form`)
+
+- Brings `content/phd-programmes` and `feat/desk-lead-forms` together (the owner, 25 December 2026: only the listed
+  courses and only the ONE form on the Ph.D. page).
+- On `/phd-admissions/` while applications are open (`isPhdFormPage`), nothing opens an admissions-portal form: the footer
+  and Admissions-menu Apply Now and the phone menu's Enquire Now open the Desk's pop-up, as the hero, ribbon, bottom and
+  sticky Apply already did; the sticky Enquiry and Brochure buttons (portal forms) are not shown there. Every other page
+  is unchanged.
+- "Nursing Sciences Labs" and the mention of nursing are off the page: nursing is not among the 18 programmes. The fee
+  heads and the July notice stay as the Registrar's notifications word them.
+- Verified: `npm run verify` green, tests 105/105. In Chrome at 1440 and 390 px against a stand-in Desk, every apply
+  button on the page opens the pop-up, and no request goes to the portal; with the Desk unreachable it shows the contact.
+- The Desk's form takes no files, so How to Apply and the FAQ ask applicants to email their documents to the research
+  office with their application reference, instead of uploading them.
+- Not to be uploaded or merged until the Desk serves `/api/v2/lead-forms/phd-winter-2026-27` live.
+## 2026-12-25 — Home hero wording (branch `content/phd-programmes`)
+
+- The owner's wording: heading "St. Mary's University, Hyderabad", line below "St. Mary's Rehabilitation University (SMRU) ·
+  UGC 2(f) Recognised". "(SMRU)" moved from the heading to the line; the design is unchanged.
+
+## 2026-12-25 — Ph.D. page lists the 18 programmes on the admission form (branch `content/phd-programmes`)
+
+- "Doctoral Research Domains" on `/phd-admissions/` is now "Ph.D. Programmes": the options of the university's Ph.D.
+  admission form (supplied by the owner, 25 December 2026). "Law" is on the form twice and shown once. The data is
+  `PHD_PROGRAMMES` in `src/data/phd-notice.ts`; the count on the page is computed from it. The form does not group them:
+  the schools are the site's own.
+- Added: CSE (AIML), Computer Science, Mechanical Engineering, Physics, English, Psychology. Removed, not on the form:
+  Communication Sciences & Disorders, Education (Disability Studies), Autism Spectrum Disorders, AI & Data Science,
+  Biomedical Engineering, Integrated M.Tech + Ph.D., Nursing Sciences, Data Science / Computer Applications, Forensic
+  Science, Public Health.
+- The "Integrated Ph.D. (CSE & ET)" eligibility card is removed: that programme is not on the form.
+- Left for the owner: the Ph.D. Mathematics, Chemistry and Physiotherapy Neurology programme pages, not on the form; and
+  the programme choices inside the apply.smru.edu.in forms, which are set in that portal and not in this repository.
+- Test: `phd-status` holds the page to the form's list.
+- Verified: seo-guard 45/45; tests 98/98; typecheck clean; lint 0; build ok, 277 routes; redirects:check ok;
+  audit:checklist pass; seo:gates pass; seo:facts 29/29. Checked in Chrome at 1280 and 390 px: 18 programmes shown.
+
+## 2026-12-22 — Ph.D. Apply opens a pop-up form built in ONE Desk (branch `feat/desk-lead-forms`)
+
+- Both Ph.D. Apply buttons open a pop-up instead of apply.smru.edu.in (the owner, 22 December 2026). The form, its
+  choices, consent line, open/closed state and thank-you message come from ONE Desk (desk.smru.edu.in); leads go to the
+  Desk's Leads module, to the counsellors of that session. Contract: `docs/integrations/desk-lead-forms.md` (v1).
+- `src/lib/leads/lead-form.ts`: reads the Desk's form defensively (unknown field types, choice fields without choices
+  and repeated ids are dropped), checks answers as the Desk does (Indian mobile, email, 0–100 %, listed options,
+  consent), sends only the form's fields, and reads every Desk answer (201, 422 invalid / form changed, 409 closed,
+  429, failure). `src/components/LeadFormModal.tsx`: loading, form, errors by field, the Desk's thank-you with the
+  reference, closed and unreachable states with the research office's phone and email; focus kept inside, Escape
+  closes, focus returns; a bottom sheet on phones; loaded only when Apply is pressed.
+- `DESK_PUBLIC_API` (`https://desk.smru.edu.in/api/v2`; override with `NEXT_PUBLIC_DESK_PUBLIC_API` for staging) and `PHD_LEAD_FORM_KEY`
+  (`phd-winter-2026-27`) in `site-constants.ts`. The Ph.D. form of 22 December 2026 is section 5 of the contract,
+  to be loaded into the Desk ("Law" listed once; "PH" shown as "PwD (PH)").
+- Tests: `lead-form.test.mjs` (5); `phd-status` now expects Apply to open the form. Checked end to end in Chrome
+  against a stand-in Desk built to the contract: form loads (7 fields + consent), blank submit flags 8, a lead arrives
+  with clean answers, consent and source, thank-you and reference shown, Escape and focus, a form changed mid-fill
+  reloads keeping answers, closed and unreachable Desk show the contact, phone layout.
+- One Ph.D. apply address: `PHD_APPLY_URL` is now `/phd-admissions/#apply` (was apply.smru.edu.in/Smru/phd/). That
+  link, the hero and bottom Apply buttons, the green ribbon's Apply, the navbar and phone-menu Apply on Ph.D. pages
+  (`resolveApplyLink`) and the sticky side and bottom Apply (`AppShell`, same tab) all open the same pop-up; closing
+  it drops `#apply` from the address. Other pages keep apply.smru.edu.in. Checked in Chrome: direct link, ribbon,
+  sticky on desktop and phone (twice), admissions page unchanged.
+- The Desk side is built (desk repo, Leads → Sessions; contract `docs/LEAD-FORMS.md` there). Checked end to end against
+  the real Desk API on a test database. Not merged to `main` until the Desk serves
+  `/api/v2/lead-forms/phd-winter-2026-27` live; until then Apply would show
+  "could not be loaded" with the phone and email.
+
 ## 2026-12-17 — Navbar: UGC Proforma 2026–27 button (branch `site/2026-27`)
 
 - Desktop navbar: an amber outlined "UGC Proforma 2026–27" button after Campus 360; phone menu: "UGC Proforma 2026–27"

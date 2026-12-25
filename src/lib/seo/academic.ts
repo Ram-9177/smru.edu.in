@@ -5,6 +5,9 @@ import {
   getCanonicalProgramKey,
   safeSlug,
 } from "@/lib/shared/program-utils";
+import { formatINR, getProgrammeFee } from "@/data/programme-fees";
+import { PHD_ENTRANCE_ANSWER, hasPhdProgramme, isPhdProgramme, phdDuration, phdFaqs, phdQuickAnswers } from "@/lib/seo/phd-programme";
+import { PHD_ENTRANCE_NOTE } from "@/lib/shared/site-constants";
 import { UNIVERSITY_INFO } from "@/lib/shared/university";
 import {
   buildDepartmentComparisonFaqs,
@@ -31,7 +34,7 @@ export type SeoLinkItem = {
 export const ENTRANCE_EXAM_LINK: SeoLinkItem = {
   href: "/exam-notification",
   label: "Entrance Exam Updates",
-  description: "Future university entrance exam information will be published here through official notices.",
+  description: "The Ph.D. entrance examination, and any other university entrance exam that is announced.",
 };
 
 const uniquePrograms = (programs: Array<{ slug?: string; name?: string }> = []) => {
@@ -58,7 +61,8 @@ const programPath = (school: any, department: any, program: any) =>
 
 const programDescription = (department: any, program: any, reason = "related programme") => {
   const level = program?.level ? `${program.level} ` : "";
-  const duration = program?.duration ? ` Duration: ${program.duration}.` : "";
+  const years = isPhdProgramme(program) ? phdDuration(program) : program?.duration;
+  const duration = years ? ` Duration: ${years}.` : "";
   const eligibility = program?.eligibility ? ` Eligibility: ${program.eligibility}.` : "";
   return `${level}${reason} under ${department?.name || "the department"}.${duration}${eligibility}`.replace(/\s+/g, " ").trim();
 };
@@ -126,6 +130,24 @@ export const ASK_ADMISSIONS = `confirmed at official admissions counselling — 
 const NOT_YET = "__not_yet_published__";
 const withoutNotYet = <T extends { answer?: string }>(items: T[]) => items.filter((item) => item.answer && item.answer !== NOT_YET);
 
+const allPrograms = (school: any) => (school?.departments || []).flatMap((department: any) => department.programs || []);
+
+// The Ph.D. has an entrance examination and its own form; the other courses go through the portal and counselling.
+const examAnswer = (programs: any[] = []) =>
+  hasPhdProgramme(programs)
+    ? `For the Ph.D., yes. ${PHD_ENTRANCE_ANSWER} For the other courses no university entrance exam is currently announced; admission is through the online application and admissions counselling.`
+    : "No university entrance exam is currently announced; admission is through the online application and admissions counselling. Any future test will be published only through an official university notice.";
+
+const phdApplyNote = (programs: any[] = []) =>
+  hasPhdProgramme(programs)
+    ? ` For a Ph.D., follow the Ph.D. Admissions page instead. ${PHD_ENTRANCE_NOTE}`
+    : " No entrance exam is currently announced; any future test is published only through an official university notice.";
+
+const phdTuitionFor = (school: any, department: any, program: any) => {
+  const annual = getProgrammeFee(programPath(school, department, program))?.annualINR;
+  return annual ? formatINR(annual) : undefined;
+};
+
 export const buildSchoolAnswers = (school: any): SeoAnswerItem[] => {
   const departmentCount = (school?.departments || []).length;
   const programCount = uniquePrograms((school?.departments || []).flatMap((department: any) => department.programs || [])).length;
@@ -151,7 +173,7 @@ export const buildSchoolAnswers = (school: any): SeoAnswerItem[] => {
     {
       question: "How do I apply for a program under this school?",
       answer:
-        "Choose a programme below, then apply online at apply.smru.edu.in and complete admissions counselling. No entrance exam is currently announced; any future test is published only through an official university notice.",
+        "Choose a programme below, then apply online at apply.smru.edu.in and complete admissions counselling." + phdApplyNote(allPrograms(school)),
     },
   ];
 };
@@ -174,7 +196,7 @@ export const buildSchoolFaqs = (school: any) => {
     },
     {
       question: `Is there an entrance exam for ${school?.name || "this school"}?`,
-      answer: "No university entrance exam is currently announced; admission is through the online application and admissions counselling. Any future test will be published only through an official university notice.",
+      answer: examAnswer(allPrograms(school)),
     },
     {
       question: `Is ${school?.name || "this school"} at St. Mary's University recognised?`,
@@ -205,7 +227,7 @@ export const buildDepartmentAnswers = (school: any, department: any): SeoAnswerI
     {
       question: "How do I proceed with admissions from this department page?",
       answer:
-        "Open the programme you want, then apply online at apply.smru.edu.in and complete admissions counselling. No entrance exam is currently announced.",
+        "Open the programme you want, then apply online at apply.smru.edu.in and complete admissions counselling." + phdApplyNote(department?.programs),
     },
   ];
 };
@@ -227,7 +249,7 @@ export const buildDepartmentFaqs = (school: any, department: any) => {
     },
     {
       question: `Is there an entrance exam for ${department?.name || "this department"}?`,
-      answer: "No university entrance exam is currently announced; admission is through the online application and admissions counselling. Any future test will be published only through an official university notice.",
+      answer: examAnswer(department?.programs),
     },
     {
       question: `Are ${department?.name || "this department"} programmes at St. Mary's University recognised?`,
@@ -287,6 +309,9 @@ export const buildProgramRecommendationLinks = (
 };
 
 export const buildProgramAnswers = (school: any, department: any, program: any): SeoAnswerItem[] => {
+  if (isPhdProgramme(program)) {
+    return phdQuickAnswers(cleanProgramName(program.name), school?.name, program, phdTuitionFor(school, department, program));
+  }
   const recommendations = buildProgramRecommendationLinks(school, department, program, 4);
   const healthAlliedSeo = getHealthAlliedCourseSeoProfile({
     schoolSlug: school?.slug,
@@ -366,6 +391,7 @@ export const buildProgramAnswers = (school: any, department: any, program: any):
 };
 
 export const buildProgramFaqs = (school: any, department: any, program: any) => {
+  if (isPhdProgramme(program)) return phdFaqs(cleanProgramName(program.name), program, phdTuitionFor(school, department, program));
   const recommendations = buildProgramRecommendationLinks(school, department, program, 5);
   return withoutNotYet(buildProgramFaqEntries(school, department, program, recommendations));
 };

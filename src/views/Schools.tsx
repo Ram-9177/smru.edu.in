@@ -21,6 +21,7 @@ import {
   detectProgramCategory,
   safeSlug,
 } from "@/lib/shared/program-utils";
+import CourseLock from "@/components/CourseLock";
 import { getKnownSchoolLandingPath } from "@/lib/shared/school-landing";
 
 const sortByName = (a, b) => (a.name || "").localeCompare(b.name || "");
@@ -218,6 +219,7 @@ export default function Schools() {
                 </div>
 
                 {/* Programs grid */}
+                <CourseLock title="See the courses in this school">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                   {groups.map((g) => {
                     const list = groupedPrograms[g.key] || [];
@@ -248,6 +250,7 @@ export default function Schools() {
                     );
                   })}
                 </div>
+                </CourseLock>
 
               </>
             )}
