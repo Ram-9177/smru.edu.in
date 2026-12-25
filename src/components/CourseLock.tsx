@@ -5,9 +5,10 @@ import { FaArrowRight, FaBookOpen } from "@/components/icons";
 import { askForCourses, coursesOpen, onCoursesChange } from "@/lib/leads/course-gate";
 import { COURSE_GATE_ON } from "@/lib/shared/site-constants";
 
-/** For lists that are built in the browser (search). Page content uses CourseLock, which needs no JavaScript. */
+/** Are the courses open? Only for a list built in the browser (search). Everywhere else, wrap the list in CourseLock. */
 export const useCoursesOpen = () => useSyncExternalStore(onCoursesChange, coursesOpen, () => !COURSE_GATE_ON);
 
+/** The "View courses" card. globals.css hides it once the courses are open. */
 export function CourseLockCard({ title = "See all courses", className = "" }: { title?: string; className?: string }) {
   return (
     <div className={`course-lock-card cut-corner-panel border border-[#cfe4ff] bg-white p-6 text-center text-[#0d315c] shadow-[0_18px_40px_rgba(13,49,92,0.08)] sm:p-10 ${className}`}>
@@ -29,7 +30,10 @@ export function CourseLockCard({ title = "See all courses", className = "" }: { 
   );
 }
 
-/** Shows the courses inside it once the visitor has filled the short form, and a card asking for it until then. */
+/**
+ * Put this around any list of courses:  <CourseLock><ul>…courses…</ul></CourseLock>
+ * Before the form is sent the visitor sees the card; after it, the courses. globals.css does the switching.
+ */
 export default function CourseLock({ children, title, className }: { children: ReactNode; title?: string; className?: string }) {
   if (!COURSE_GATE_ON) return <>{children}</>;
   return (

@@ -108,3 +108,31 @@ test("a course page tells search engines that part of it is behind a form", () =
   assert.equal(schema.isAccessibleForFree, false);
   assert.equal(schema.hasPart.cssSelector, ".course-lock-content");
 });
+
+test("the course form talks to ONE Desk and to nobody else", async (t) => {
+  const { fetchLeadForm, submitLead } = loadTs("src/lib/leads/lead-form.ts");
+  const { DESK_PUBLIC_API, COURSE_LEAD_FORM_KEY } = loadTs("src/lib/shared/site-constants.ts");
+  const calls = [];
+  const form = { key: COURSE_LEAD_FORM_KEY, version: 3, fields: [{ id: "name", label: "Name", type: "text", required: true }] };
+  t.mock.method(globalThis, "fetch", async (url, init) => {
+    calls.push({ url, method: init.method ?? "GET", body: init.body && JSON.parse(init.body) });
+    return init.method === "POST"
+      ? Response.json({ data: { reference: "L0001", thankYou: { title: "Courses are open", message: "" } } }, { status: 201 })
+      : Response.json({ data: form });
+  });
+  const loaded = await fetchLeadForm(DESK_PUBLIC_API, COURSE_LEAD_FORM_KEY);
+  const sent = await submitLead(DESK_PUBLIC_API, loaded, { name: "Asha Rao" }, { consent: true, honeypot: "", page: "/schools/", referrer: "", utm: {} });
+  assert.equal(sent.kind, "saved");
+  assert.deepEqual(calls.map(({ method, url }) => `${method} ${url}`), [
+    "GET https://desk.smru.edu.in/api/v2/lead-forms/course-enquiry",
+    "POST https://desk.smru.edu.in/api/v2/lead-forms/course-enquiry/submissions",
+  ]);
+  assert.deepEqual(calls[1].body.answers, { name: "Asha Rao" });
+  // The pop-up has no other way out: no address of its own, only the Desk's.
+  const popup = read("src/components/LeadFormModal.tsx") + read("src/components/CourseFormHost.tsx");
+  assert.doesNotMatch(popup, /https?:\/\/(?!www\.w3\.org)|fetch\(|apply\.smru|nopaperforms/);
+});
+
+test("a visitor turned away by the Desk's hourly limit still sees the courses", () => {
+  assert.match(read("src/components/LeadFormModal.tsx"), /result\.kind === "rate_limited"\) onUnavailable\?\.\(\)/);
+});

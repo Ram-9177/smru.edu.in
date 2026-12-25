@@ -111,6 +111,9 @@ Suggested fields, all required:
 Consent on, thank-you title for example "Courses are open".
 
 - The site stores one word (`open`) in the browser and none of the answers (`src/lib/leads/course-gate.ts`).
+- **Raise the Desk's hourly limit for this form.** Section 3 allows five sends an hour from one internet address; a campus
+  or a mobile network shares one address between many students. Past the limit the site opens the courses, but the
+  Desk does not keep that enquiry.
 - If the form is missing, closed or the Desk is unreachable, courses open for that visit. Nobody is locked out, and
   no enquiry is collected, so check the form after any Desk change.
 - The courses are in the page's HTML. This collects enquiries; it does not protect secret information.

@@ -27,11 +27,11 @@ type Props = {
   facts?: { label: string; value: string }[];
   /** Shown whenever the Desk cannot be reached or the form is closed, so a lead is never lost. */
   contact: Contact;
-  /** The Desk has saved the answers. */
+  /** Called when ONE Desk has saved the lead. */
   onSaved?: () => void;
-  /** The form cannot be shown (Desk unreachable, or the session is closed). */
+  /** Called when ONE Desk cannot show or take the form: unreachable, session closed, or its hourly limit reached. */
   onUnavailable?: () => void;
-  /** The last button, after sending. */
+  /** The words on the last button, after sending. */
   doneLabel?: string;
 };
 
@@ -210,6 +210,7 @@ export default function LeadFormModal({ open, onClose, formKey, heading, facts =
       dialogRef.current?.querySelector<HTMLElement>(firstId ? `[name="${firstId}"]` : "#lead-consent")?.focus();
       return;
     }
+    // Send to ONE Desk, then act on its answer.
     setPhase({ name: "sending" });
     const result = await submitLead(DESK_PUBLIC_API, form, answers, { consent, honeypot, ...leadSource(window.location, document.referrer) });
     if (result.kind === "saved") {
@@ -230,6 +231,10 @@ export default function LeadFormModal({ open, onClose, formKey, heading, facts =
       onUnavailable?.();
       return setPhase({ name: "closed", message: result.message });
     }
+    // Many students can share one internet address (a campus, a mobile network) and reach the Desk's limit together.
+    if (result.kind === "rate_limited") onUnavailable?.();
+    // Not sent: ask the Desk again the next time the pop-up opens, instead of trusting the copy kept in memory.
+    else formCache.delete(formKey);
     setNotice(
       result.kind === "rate_limited"
         ? result.message || "Too many attempts from this connection. Please try again later, or call us."
