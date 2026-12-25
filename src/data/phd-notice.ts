@@ -58,8 +58,8 @@ export const PHD_NOTICE = {
     note: "The prescribed fees for doctoral specializations are subject to revision, addition, or withdrawal, subject to the prior approval of the Academic Council and in accordance with statutory regulations.",
   },
   enquiries: {
-    phone: "9640554060",
-    phoneHref: "tel:+919640554060",
+    phone: "9010455591",
+    phoneHref: "tel:+919010455591",
     hours: "Working days, 10 AM to 4 PM",
     email: "directorresearch@smru.edu.in",
   },
