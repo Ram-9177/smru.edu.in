@@ -70,6 +70,7 @@ function AppShellContent({
   const stickyApplyNewTab = !stickyApplyHref.startsWith("/");
   // The Ph.D. page has one form, the Desk's: the portal's enquiry and brochure forms are not offered there.
   const showPortalForms = !isPhdFormPage(normalizedPathname);
+  const flashUpdates = FLASH_UPDATES.filter((item) => showPortalForms || item.to !== "/admissions");
   const isDeveloperPage = normalizedPathname.startsWith("/developer");
   const isPartnerPage = (() => {
     const segments = normalizedPathname.split("/").filter(Boolean);
@@ -196,7 +197,7 @@ function AppShellContent({
               </span>
               <div className="min-w-0 flex-1 overflow-hidden">
                 <div className="smru-global-ticker-track">
-                  {[...FLASH_UPDATES, ...FLASH_UPDATES].map((item, idx) => {
+                  {[...flashUpdates, ...flashUpdates].map((item, idx) => {
                     const isExternalOrAsset = item.to.includes("/assets/") || item.to.startsWith("http");
                     
                     const content = (

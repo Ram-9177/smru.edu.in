@@ -47,6 +47,11 @@ export const PHD_ENTRANCE_TEST_DATE = "13 February 2027";
 /** Is the Ph.D. cycle above taking applications? One switch: status line, FAQs, dates panel and buttons. */
 export const PHD_APPLICATIONS_OPEN: boolean = true;
 
+/** For every page that says whether the university has an entrance exam: the Ph.D. has its own. */
+export const PHD_ENTRANCE_NOTE = PHD_APPLICATIONS_OPEN
+  ? `The Ph.D. entrance examination for the ${PHD_SESSION_LABEL} is on ${PHD_ENTRANCE_TEST_DATE}.`
+  : "The Ph.D. entrance examination date is published in each Ph.D. notification.";
+
 export const PHD_ADMISSIONS_STATUS_MESSAGE = PHD_APPLICATIONS_OPEN
   ? `Ph.D. Admissions ${PHD_SESSION_LABEL}: Applications open ${PHD_APPLICATIONS_START} and close ${PHD_APPLICATIONS_END}. Entrance test on ${PHD_ENTRANCE_TEST_DATE}.`
   : `Ph.D. Admissions ${PHD_SESSION_LABEL}: Applications closed. Next-cycle updates will be announced through official university notices.`;

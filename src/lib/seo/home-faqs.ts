@@ -1,5 +1,5 @@
 import type { SeoFaqItem } from "@/lib/seo/schema";
-import { ADMISSIONS_SESSION, PHD_ADMISSIONS_STATUS_MESSAGE, PHD_SESSION_LABEL } from "@/lib/shared/site-constants";
+import { ADMISSIONS_SESSION, PHD_ADMISSIONS_STATUS_MESSAGE, PHD_ENTRANCE_NOTE, PHD_SESSION_LABEL } from "@/lib/shared/site-constants";
 
 // Homepage FAQ, written in the university's own voice. Categories are ordered by
 // reader intent (who we are → what we teach → how to join → cost → campus → outcomes → research)
@@ -36,7 +36,7 @@ export const HOME_FAQ_CATEGORIES: Array<{ label: string; faqs: SeoFaqItem[] }> =
       {
         question: "Is there an entrance exam for admission?",
         answer:
-          "No entrance exam is currently announced. If we introduce a test for any programme, we will publish it only through an official university notice.",
+          `${PHD_ENTRANCE_NOTE} For other courses no entrance exam is currently announced; if we introduce one, we will publish it only through an official university notice.`,
       },
       {
         question: "What are the eligibility requirements?",

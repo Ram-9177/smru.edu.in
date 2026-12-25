@@ -131,7 +131,7 @@ const PROGRAM_RULES: Array<{ pattern: RegExp; terms: string[]; subject?: string 
   { pattern: /\bB\.?Sc\.?\s*LL\.?B|BSc LLB/i, subject: "BSc LLB", terms: ["BSc LLB college in Hyderabad", `BSc LLB admission ${ADMISSIONS_YEAR}`, "forensic law course"] },
   { pattern: /\bLL\.?B/i, subject: "LLB", terms: ["LLB college in Hyderabad", `3 year LLB admission ${ADMISSIONS_YEAR}`, "LLB eligibility and fees"] },
   { pattern: /\bLL\.?M/i, subject: "LLM", terms: ["LLM college in Hyderabad", "one year LLM programmes", `LLM admission ${ADMISSIONS_YEAR}`] },
-  { pattern: /Ph\.?D/i, subject: "PhD", terms: [`PhD admission ${ADMISSIONS_YEAR} Hyderabad`, "doctoral programmes in Hyderabad", "PhD eligibility and fees"] },
+  { pattern: /Ph\.?D/i, terms: [`PhD admission ${ADMISSIONS_YEAR} Hyderabad`, "doctoral programmes in Hyderabad", "PhD eligibility and fees"] },
 ];
 
 const unique = (values: string[], limit = 36) =>

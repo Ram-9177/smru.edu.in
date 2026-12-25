@@ -8,6 +8,7 @@ import {
   getProgramSearchTerms,
   getSchoolSearchTerms,
 } from "@/lib/seo/search-intent";
+import { isPhdProgramme } from "@/lib/seo/phd-programme";
 import { findBySlugOrName } from "@/lib/shared/program-utils";
 import { getProgrammeDisplayName, getProgrammeShortName, getProgrammeTitleName } from "@/lib/shared/programme-names";
 
@@ -161,12 +162,13 @@ export const getProgramMetadata = (params: { schoolSlug: string; deptSlug: strin
   ]);
 
   const level = levelWord(program?.level);
-  const years = durationWord(program?.duration);
+  const isPhd = isPhdProgramme(program);
+  const years = isPhd ? "" : durationWord(program?.duration);
   // Eligibility strings can be long, so they come last and are the first thing the sentence-aware cap drops.
   const description = [
     `${displayName} at St. Mary's University (SMRU), Hyderabad – ${years ? `${years} ` : ""}${level}.`,
-    `Fees, ${ADMISSIONS_YEAR} admissions and career paths.`,
-    program?.eligibility ? `Eligibility: ${program.eligibility}.` : "",
+    isPhd ? "Eligibility, entrance examination, duration, fees and how to apply." : `Fees, ${ADMISSIONS_YEAR} admissions and career paths.`,
+    program?.eligibility && !isPhd ? `Eligibility: ${program.eligibility}.` : "",
   ]
     .filter(Boolean)
     .join(" ");

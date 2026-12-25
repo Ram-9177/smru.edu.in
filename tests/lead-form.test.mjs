@@ -119,7 +119,7 @@ test("every answer of the Desk is read into what the pop-up shows", async () => 
 test("the Ph.D. Apply buttons open the Desk's form and no longer leave the site", () => {
   const page = readFileSync(path.join(root, "src/views/PhdAdmission.tsx"), "utf8");
   assert.doesNotMatch(page, /PHD_APPLY_URL/);
-  assert.equal(page.match(/onClick=\{\(\) => setApplyOpen\(true\)\}/g)?.length, 2);
+  assert.equal(page.match(/onClick=\{\(\) => setApplyOpen\(true\)\}/g)?.length, 3);
   assert.match(page, /<LeadFormModal[\s\S]{0,120}formKey=\{PHD_LEAD_FORM_KEY\}/);
   const modal = readFileSync(path.join(root, "src/components/LeadFormModal.tsx"), "utf8");
   assert.doesNotMatch(modal, /dangerouslySetInnerHTML/); // the Desk's thank-you is shown as text
@@ -152,4 +152,11 @@ test("the Ph.D. page offers no admissions-portal form anywhere in the page chrom
     assert.doesNotMatch(read(file), /https:\/\/apply\.smru\.edu\.in/, file);
   }
   assert.doesNotMatch(read("src/views/PhdAdmission.tsx"), /nursing/i);
+});
+
+test("on the Ph.D. page the enquiry button opens the Desk's form and the ticker leaves out UG and PG applications", () => {
+  const page = readFileSync(path.join(root, "src/views/PhdAdmission.tsx"), "utf8");
+  assert.match(page, /onClick=\{\(\) => setApplyOpen\(true\)\}[^>]*>\s*Ph\.D\. Enquiries/);
+  const shell = readFileSync(path.join(root, "src/components/AppShell.tsx"), "utf8");
+  assert.match(shell, /FLASH_UPDATES\.filter\(\(item\) => showPortalForms \|\| item\.to !== "\/admissions"\)/);
 });

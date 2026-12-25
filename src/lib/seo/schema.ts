@@ -231,7 +231,7 @@ export const toIsoDuration = (duration?: string): string | undefined => {
   return undefined;
 };
 
-export type CourseFeeOffer = { annualINR?: number; totalINR?: number; annualUSD?: number };
+export type CourseFeeOffer = { annualINR?: number; totalINR?: number; annualUSD?: number; applyUrl?: string };
 
 export const buildCourseSchema = ({
   name,
@@ -283,10 +283,10 @@ export const buildCourseSchema = ({
     fee && (fee.annualINR || fee.totalINR)
       ? [
           ...(fee.annualINR
-            ? [{ "@type": "Offer" as const, category: "Annual tuition", price: String(fee.annualINR), priceCurrency: "INR", availability: "https://schema.org/InStock", url: "https://apply.smru.edu.in" }]
+            ? [{ "@type": "Offer" as const, category: "Annual tuition", price: String(fee.annualINR), priceCurrency: "INR", availability: "https://schema.org/InStock", url: fee.applyUrl || "https://apply.smru.edu.in" }]
             : []),
           ...(fee.annualUSD
-            ? [{ "@type": "Offer" as const, category: "Annual tuition (international)", price: String(fee.annualUSD), priceCurrency: "USD", availability: "https://schema.org/InStock", url: "https://apply.smru.edu.in" }]
+            ? [{ "@type": "Offer" as const, category: "Annual tuition (international)", price: String(fee.annualUSD), priceCurrency: "USD", availability: "https://schema.org/InStock", url: fee.applyUrl || "https://apply.smru.edu.in" }]
             : []),
         ]
       : undefined;

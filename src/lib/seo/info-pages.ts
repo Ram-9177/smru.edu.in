@@ -1,4 +1,4 @@
-import { PAGES_LAST_REVIEWED, PHD_APPLICATIONS_OPEN, PHD_SESSION_LABEL, SITE_CONTACT, SITE_CTA_LINKS } from "@/lib/shared/site-constants";
+import { PAGES_LAST_REVIEWED, PHD_APPLICATIONS_OPEN, PHD_ENTRANCE_NOTE, PHD_SESSION_LABEL, SITE_CONTACT, SITE_CTA_LINKS } from "@/lib/shared/site-constants";
 import {
   APPROVAL_SAFETY_NOTE,
   DISCLOSURE_LAST_REVIEWED,
@@ -212,7 +212,7 @@ export const INFO_PAGES: InfoPageConfig[] = [
           ["Establishment Act", "Published", "Registrar Office", "/approvals-recognitions"],
           ["UGC 2(f) Recognition", "Published", "Registrar Office", "/ugc-disclosure"],
           ["UGC Proforma for State Private Universities", "Published", "Registrar Office", "/mandatory-disclosure/ugc-proforma"],
-          ["Entrance Exam Updates", "Announcement pending", "Admissions Office", "/exam-notification"],
+          ["Entrance Exam Updates", PHD_ENTRANCE_NOTE, "Admissions Office", "/exam-notification"],
           [`Ph.D. Admissions ${PHD_SESSION_LABEL}`, PHD_APPLICATIONS_OPEN ? "Published / Applications open" : "Published / Applications closed", "Research Office", "/phd-admissions"],
           ["Fee Structure", "Admissions Counselling Confirmation", "Admissions Office", "/fee-structure"],
           ["Refund Policy", "Official Publication Workflow", "Finance and Admissions Offices", "/refund-policy"],
@@ -580,7 +580,7 @@ export const INFO_PAGES: InfoPageConfig[] = [
     faqItems: [],
     relatedLinks: [
       ...admissionsLinks,
-      { href: "/exam-notification", label: "Entrance Exam Updates", description: "Future entrance exam information will be published through official university notices." },
+      { href: "/exam-notification", label: "Entrance Exam Updates", description: "The Ph.D. entrance examination, and any other university entrance exam that is announced." },
     ],
   },
   {

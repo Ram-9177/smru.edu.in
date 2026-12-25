@@ -2,6 +2,7 @@
 // text the Course schema describes the programme with. Shared by the client view (visible copy)
 // and the route (Course.description) so the two can never drift.
 import { getHealthAlliedCourseSeoProfile } from "@/lib/seo/health-allied-course-seo";
+import { isPhdProgramme, phdDirectAnswer } from "@/lib/seo/phd-programme";
 import { getProgrammeDisplayName } from "@/lib/shared/programme-names";
 
 export const formatLevel = (lvl = "") => {
@@ -100,6 +101,7 @@ export const getProgrammeAnswerFirst = ({
   departmentSlug: string;
   programSlug: string;
 }) => {
+  if (isPhdProgramme(program)) return phdDirectAnswer(getProgrammeDisplayName(program), school?.name, program);
   const profile = getHealthAlliedCourseSeoProfile({ schoolSlug, departmentSlug, programSlug });
   const duration = cleanDuration(program?.duration);
   if (profile) {

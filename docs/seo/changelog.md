@@ -4,6 +4,22 @@ Dated record of every implementation batch, newest first. The rules live in `PRO
 history. Each entry: what changed, why, what was verified, what was deliberately left. Entries before
 17 September 2026 are the phase log carried over verbatim from the former `REMEDIATION_SUMMARY.md`.
 
+## 2026-12-25 — Ph.D. course pages follow the Ph.D. notification (branch `feat/phd-page-desk-form`)
+
+- The 18 Ph.D. course pages under `/schools/` said no entrance exam is announced, sent applicants to the admissions
+  portal and counselling, and showed undergraduate study text (Ph.D. Physics described software courses). Their
+  eligibility, entrance examination, duration, selection, fees and route now come from `src/data/phd-notice.ts` through
+  `src/lib/seo/phd-programme.ts`; Apply goes to the form on `/phd-admissions/`.
+- Tuition is in `src/data/programme-fees.ts` for the 13 whose discipline the notification names. Physics, English,
+  Mathematics and Chemistry have no figure: the page points to the fee table. Ph.D. Physiotherapy Neurology too, being
+  absent from the form.
+- Mathematics, Chemistry and Physiotherapy Neurology have pages but are not on the admission form. Their pages point to
+  the list of open programmes and do not offer the form (owner to decide: `docs/seo/needs-input.md`).
+- School and department FAQs, the home FAQ and `/exam-notification/` say the Ph.D. has an entrance examination, with its
+  date. Other courses keep their wording.
+- On `/phd-admissions/` "Ph.D. Enquiries" opens the Desk's form, and the ticker leaves out the UG/PG lines.
+- `tests/phd-programme-pages.test.mjs` checks the text each page is given.
+
 ## 2026-12-25 — Ph.D. page: one form, ONE Desk's (branch `feat/phd-page-desk-form`)
 
 - Brings `content/phd-programmes` and `feat/desk-lead-forms` together (the owner, 25 December 2026: only the listed

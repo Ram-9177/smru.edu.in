@@ -16,6 +16,9 @@ import {
 import { AnswerGridSection, FaqSection, LinkGridSection } from "../components/seo/PageSections";
 import { ENTRANCE_EXAM_LINK, buildProgramAnswers, buildProgramFaqs, buildProgramRecommendationLinks } from "../lib/seo/academic";
 import { getHealthAlliedCourseSeoProfile } from "../lib/seo/health-allied-course-seo";
+import { PHD_NOTICE } from "@/data/phd-notice";
+import { PHD_ELIGIBILITY, PHD_EXPERIENCE, PHD_STUDY, isPhdProgramme, phdAdmissionRoute, phdApplyHref, phdDuration } from "@/lib/seo/phd-programme";
+import { PHD_ENTRANCE_NOTE } from "@/lib/shared/site-constants";
 import { formatLevel, getProgrammeAnswerFirst } from "../lib/seo/programme-answer";
 import { getProgrammeDisplayName, getProgrammeShortName } from "../lib/shared/programme-names";
 import { SHOW_PUBLIC_SEO_SECTIONS } from "../lib/seo/visibility";
@@ -113,7 +116,7 @@ const getRegulatoryStatus = (prog: any) => {
 };
 
 const getAdmissionRoute = (prog: any, isPhd: boolean) => {
-  if (isPhd) return "Ph.D. admissions run in cycles; the current status and next-cycle notice are on the Ph.D. Admissions page.";
+  if (isPhd) return phdAdmissionRoute(prog);
   return prog?.admissionRoute || "Apply online, then complete admissions counselling to confirm eligibility and your seat. No entrance exam is currently announced; any future test is published only through an official university notice.";
 };
 
@@ -133,13 +136,16 @@ export default function Program() {
   const school = findBySlugOrName(schoolSource, schoolSlug) as any;
   const dept = findBySlugOrName(school?.departments, deptSlug) as any;
   const prog = findBySlugOrName(dept?.programs, programSlug) as any;
+  const isPhd = isPhdProgramme(prog);
   const programmePathname = `/schools/${schoolSlug}/${deptSlug}/${programSlug}`;
   const programmeFee = getProgrammeFee(programmePathname);
   const feeValue = programmeFee?.annualINR
-    ? `${formatINR(programmeFee.annualINR)} per year (verify at counselling)`
+    ? `${formatINR(programmeFee.annualINR)} per year${isPhd ? "" : " (verify at counselling)"}`
     : programmeFee?.totalINR
       ? `${formatINR(programmeFee.totalINR)} total (verify at counselling)`
-      : "Published at official admissions counselling — call the admissions office.";
+      : isPhd
+        ? "By discipline: see the fee table on the Ph.D. Admissions page."
+        : "Published at official admissions counselling — call the admissions office.";
 
   const programName = prog?.name || "";
   // H1 carries the full degree name ("Bachelor of Physiotherapy (BPT)"); running copy keeps the short form.
@@ -160,13 +166,6 @@ export default function Program() {
   }, [prog]);
   const hasEmversityPartner = useMemo(() => partners.some((partner: any) => partner.code === "EMVERSITY"), [partners]);
 
-  const isPhd = useMemo(() => {
-    if (!prog) return false;
-    const progLevel = (prog.level || "").toLowerCase();
-    const progName = (prog.name || "").toLowerCase().replace(/\s+/g, '');
-    return progLevel.includes("ph.d") || progLevel.includes("phd") || progName.includes("phd") || progName.includes("ph.d") || progName.includes("m.phil") || progName.includes("mphil");
-  }, [prog]);
-
   const regulatoryStatus = useMemo(() => getRegulatoryStatus(prog), [prog]);
   const admissionRoute = useMemo(() => getAdmissionRoute(prog, isPhd), [prog, isPhd]);
   const healthAlliedSeo = useMemo(
@@ -176,7 +175,7 @@ export default function Program() {
 
   const handleApplyClick = () => {
     if (isPhd) {
-      openApply("phd");
+      navigate.push(phdApplyHref(prog));
       return;
     }
     const directPartnerUrl = getEduPartnerLandingUrl(prog);
@@ -200,13 +199,15 @@ export default function Program() {
     return [
       { href: `/schools/${schoolSlugSafe}/${deptSlugSafe}`, label: dept.name, description: "Parent department with all listed programme options." },
       { href: `/schools/${schoolSlugSafe}`, label: school.name, description: "Parent school with departments, programmes, and academic pathways." },
-      { href: "/admissions", label: "Admissions", description: "Official admissions information for this programme." },
+      isPhd
+        ? { href: "/phd-admissions", label: "Ph.D. Admissions", description: "Notification, programmes, fees and the application form." }
+        : { href: "/admissions", label: "Admissions", description: "Official admissions information for this programme." },
       ENTRANCE_EXAM_LINK,
       { href: "/contact", label: "Contact", description: "Contact the university for current programme guidance." },
       { href: "/approvals-recognitions", label: "Regulatory Status", description: "Official approvals and recognition information." },
       { href: "/brochure", label: "Download Brochure", description: "Review the latest public brochure and programme information." },
     ].filter(Boolean);
-  }, [dept, deptSlugSafe, prog, school, schoolSlugSafe]);
+  }, [dept, deptSlugSafe, isPhd, prog, school, schoolSlugSafe]);
 
   if (!school || !dept || !prog) notFound();
 
@@ -254,9 +255,11 @@ export default function Program() {
               <p className="text-[15px] text-slate-700 font-semibold leading-[1.8]">
                 {programDirectAnswer}
               </p>
-              <p className="mt-4 text-[15px] text-slate-700 font-medium leading-[1.8]">
-                {prog.overview || getProgramPositioning(school.slug, prog.name).overview}
-              </p>
+              {(prog.overview || !isPhd) && (
+                <p className="mt-4 text-[15px] text-slate-700 font-medium leading-[1.8]">
+                  {prog.overview || getProgramPositioning(school.slug, prog.name).overview}
+                </p>
+              )}
             </div>
 
             {hasEmversityPartner && (
@@ -277,13 +280,13 @@ export default function Program() {
               <div>
                 <h4 className="text-[13px] font-black uppercase tracking-widest text-[#019e6e] mb-3">What Students Study</h4>
                 <p className="text-sm text-slate-600 leading-relaxed">
-                  {healthAlliedSeo?.study || getProgramPositioning(school.slug, prog.name).study}
+                  {(isPhd && PHD_STUDY) || healthAlliedSeo?.study || getProgramPositioning(school.slug, prog.name).study}
                 </p>
               </div>
               <div>
                 <h4 className="text-[13px] font-black uppercase tracking-widest text-[#019e6e] mb-3">Learning Experience</h4>
                 <p className="text-sm text-slate-600 leading-relaxed">
-                  {prog.labs || prog.fieldExposure || healthAlliedSeo?.experience || getProgramPositioning(school.slug, prog.name).experience}
+                  {(isPhd && PHD_EXPERIENCE) || prog.labs || prog.fieldExposure || healthAlliedSeo?.experience || getProgramPositioning(school.slug, prog.name).experience}
                 </p>
               </div>
             </div>
@@ -294,11 +297,13 @@ export default function Program() {
                <h4 className="text-[14px] font-black text-[#0d315c] uppercase tracking-widest border-b border-slate-100 pb-4">Key Information</h4>
                <div className="space-y-5">
                   {[
-                    { label: "Duration", value: prog.duration, icon: FaClock },
+                    { label: "Duration", value: isPhd ? phdDuration(prog) : prog.duration, icon: FaClock },
                     { label: "Level", value: prog.level, icon: FaUserGraduate },
-                    { label: "Eligibility", value: prog.eligibility, icon: FaCheckCircle },
+                    { label: "Eligibility", value: isPhd ? PHD_ELIGIBILITY : prog.eligibility, icon: FaCheckCircle },
                     { label: "Annual Fee", value: feeValue, icon: FaFileDownload },
-                    { label: "Intake / Batch Status", value: prog.intakeDisplay || prog.intake, icon: FaUsers },
+                    isPhd
+                      ? { label: "Entrance Examination", value: `${PHD_ENTRANCE_NOTE} ${PHD_NOTICE.eligibility.exemption}`, icon: FaUsers }
+                      : { label: "Intake / Batch Status", value: prog.intakeDisplay || prog.intake, icon: FaUsers },
                     { label: "Admission Route", value: admissionRoute, icon: FaShieldAlt },
                   ].map((fact, i) => (
                     <div key={i} className="flex gap-4">
@@ -315,7 +320,9 @@ export default function Program() {
                
                <div className="pt-4 border-t border-slate-100">
                  <p className="text-[11px] text-slate-500 font-medium italic leading-relaxed">
-                   Please contact the admissions office for the latest programme-wise fee, intake, eligibility, and admissions guidance.
+                   {isPhd
+                     ? `Ph.D. enquiries: ${PHD_NOTICE.enquiries.phone} or ${PHD_NOTICE.enquiries.email}.`
+                     : "Please contact the admissions office for the latest programme-wise fee, intake, eligibility, and admissions guidance."}
                  </p>
                </div>
              </div>

@@ -8,7 +8,8 @@ import {
   FaEnvelope,
   FaInfoCircle,
 } from "@/components/icons";
-import { PAGES_LAST_REVIEWED } from "@/lib/shared/site-constants";
+import { PHD_NOTICE } from "@/data/phd-notice";
+import { PAGES_LAST_REVIEWED, PHD_ENTRANCE_NOTE } from "@/lib/shared/site-constants";
 
 export default function ExamNotification() {
   return (
@@ -25,9 +26,8 @@ export default function ExamNotification() {
             Entrance Exam Announcement
           </h1>
           <p className="mx-auto mt-5 max-w-3xl text-base font-semibold leading-8 text-white/75">
-            No university entrance exam is currently announced. Any future entrance examination,
-            schedule, eligibility, application or admit-card information will be published only
-            through an official St. Mary's University notice.
+            {PHD_ENTRANCE_NOTE} No entrance exam is currently announced for other courses; any
+            future one will be published only through an official St. Mary's University notice.
           </p>
         </div>
 
@@ -36,8 +36,10 @@ export default function ExamNotification() {
             <FaInfoCircle className="text-xl text-[#019e6e]" />
             <h2 className="mt-4 text-lg font-black">Current status</h2>
             <p className="mt-3 text-sm font-medium leading-7 text-slate-600">
-              There is no active university entrance-exam notification, examination date,
-              syllabus, pattern, admit card or result announcement at this time.
+              {PHD_NOTICE.eligibility.entrance} {PHD_NOTICE.eligibility.exemption} Dates and the
+              notification are on the{" "}
+              <Link href="/phd-admissions" className="font-bold text-[#019e6e] underline">Ph.D. Admissions page</Link>.
+              For other courses there is no active entrance-exam notification.
             </p>
           </article>
 

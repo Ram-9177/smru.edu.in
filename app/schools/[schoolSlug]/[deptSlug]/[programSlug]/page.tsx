@@ -9,6 +9,7 @@ import { ADMISSIONS_YEAR } from "@/lib/shared/site-constants";
 import { schools } from "@/data/schools";
 import { getProgrammeFee } from "@/data/programme-fees";
 import { safeSlug } from "@/lib/shared/program-utils";
+import { PHD_ELIGIBILITY, isPhdProgramme, phdDuration } from "@/lib/seo/phd-programme";
 import { getProgrammeAnswerFirst } from "@/lib/seo/programme-answer";
 import { getProgrammeCredential, getProgrammeDisplayName, getProgrammeShortName } from "@/lib/shared/programme-names";
 
@@ -45,6 +46,7 @@ export default async function Page(
     notFound();
   }
 
+  const isPhd = isPhdProgramme(program);
   const pathname = `/schools/${params.schoolSlug}/${params.deptSlug}/${params.programSlug}`;
   const programName = getProgrammeDisplayName(program) || "Program";
   const shortName = getProgrammeShortName(program);
@@ -88,8 +90,8 @@ export default async function Page(
                 pathname,
                 schoolName: school?.name,
                 level: program?.level,
-                duration: program?.duration,
-                eligibility: program?.eligibility,
+                duration: isPhd ? phdDuration(program) : program?.duration,
+                eligibility: isPhd ? PHD_ELIGIBILITY : program?.eligibility,
                 identifier: program?.courseCode,
                 fee: getProgrammeFee(pathname),
                 credentialAwarded: getProgrammeCredential(program),

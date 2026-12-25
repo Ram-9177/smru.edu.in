@@ -2,17 +2,18 @@ import type { Metadata } from "next";
 import StructuredData from "@/components/seo/StructuredData";
 import { buildMetadata } from "@/lib/metadata";
 import { buildBreadcrumbSchema, buildFaqSchema, buildWebPageSchema } from "@/lib/seo/schema";
+import { PHD_ENTRANCE_NOTE } from "@/lib/shared/site-constants";
 import ExamNotification from "@/views/ExamNotification";
 
 const title = "Entrance Exam Updates | St. Mary's University";
 const description =
-  "No university entrance exam is currently announced. Future exam dates, eligibility, applications and official instructions will be published here.";
+  `${PHD_ENTRANCE_NOTE} Any other university entrance exam will be announced here through an official notice.`;
 
 const faqs = [
   {
     question: "Is a St. Mary's University entrance exam currently announced?",
     answer:
-      "No. There is no active university entrance-exam announcement at this time.",
+      `${PHD_ENTRANCE_NOTE} No entrance exam is currently announced for other courses.`,
   },
   {
     question: "Where will future entrance exam updates be published?",

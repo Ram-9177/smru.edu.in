@@ -246,12 +246,23 @@ const PhdAdmission = () => {
                   >
                     Download {PHD_SESSION_LABEL} Notification <FaFileDownload />
                   </a>
-                  <Link
-                    href="/contact"
-                    className="flex min-h-12 items-center justify-center gap-3 border border-slate-200 px-5 text-[10px] font-black uppercase tracking-[0.16em] text-[#0d315c] transition-colors hover:border-[#019e6e] hover:text-[#019e6e]"
-                  >
-                    {PHD_APPLICATIONS_OPEN ? "Ph.D. Enquiries" : "Next Cycle Updates"} <FaEnvelope />
-                  </Link>
+                  {PHD_APPLICATIONS_OPEN ? (
+                    <button
+                      type="button"
+                      aria-haspopup="dialog"
+                      className="flex min-h-12 items-center justify-center gap-3 border border-slate-200 px-5 text-[10px] font-black uppercase tracking-[0.16em] text-[#0d315c] transition-colors hover:border-[#019e6e] hover:text-[#019e6e]"
+                      onClick={() => setApplyOpen(true)}
+                    >
+                      Ph.D. Enquiries <FaEnvelope />
+                    </button>
+                  ) : (
+                    <Link
+                      href="/contact"
+                      className="flex min-h-12 items-center justify-center gap-3 border border-slate-200 px-5 text-[10px] font-black uppercase tracking-[0.16em] text-[#0d315c] transition-colors hover:border-[#019e6e] hover:text-[#019e6e]"
+                    >
+                      Next Cycle Updates <FaEnvelope />
+                    </Link>
+                  )}
                 </div>
               </div>
             </aside>
