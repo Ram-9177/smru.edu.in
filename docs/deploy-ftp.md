@@ -5,7 +5,8 @@ A merge to `main` can publish the site by itself, with the same login FileZilla 
 ## Set up once (GitHub → the repo → Settings)
 
 1. **Environments → production → Environment secrets**
-   - `FTP_HOST`: the server, as in FileZilla's Host box
+   - `FTP_HOST`: the hosting server's own name, ending in `.prod.sin2.secureserver.net`. Not `smru.edu.in`: the server's
+     certificate does not carry that name, so the connection would be refused.
    - `FTP_USER`: the FTP username
    - `FTP_PASSWORD`: the FTP password
 2. **Environments → production → Environment variables** (only if they differ)
@@ -17,7 +18,9 @@ A merge to `main` can publish the site by itself, with the same login FileZilla 
 ## What it does
 
 - Sends only files whose content changed. The server keeps a list of what it holds (`.deploy-manifest`).
-- The first live run has no list yet, so it sends the whole site once (about 940 MB; allow up to two hours).
+- The first live run has no list yet, so it sends the whole site once (about 940 MB, which can take hours).
+- Files go in batches of 200, four at a time, and the server's list is updated after each batch. If a run stops, start
+  it again: it carries on from the last finished batch.
 - Scripts (`_next/`) go first and `.htaccess` last. Nothing on the server is deleted.
 - It refuses a folder that has no `index.html`.
 - The connection is always encrypted (FTP with TLS). The password is never printed.
