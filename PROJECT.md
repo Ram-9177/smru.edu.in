@@ -383,6 +383,7 @@ the partner's own home page, mirrored under `public/partners/carebridge/` by
 references, rewrites every page link to `https://carebridge.education/…` with `target="_top"`, sets the copy to
 noindex). Only the home page is mirrored; every click leaves for the live site. `/partner/carebridge/` is a
 redirect shell to it. When Carebridge resends their site, re-run the script, `npm run build`, review the diff, `verify`.
+The script also removes Carebridge's Google Tag Manager container (`stripTagManager`) and keeps their Analytics tag.
 
 ---
 
@@ -652,4 +653,4 @@ Updated by the loop (§8 step 7). Facts a reader needs today; history is in `doc
 | Last structural change | A page downloads only what it shows. The shell around every page no longer carries the course catalogue, the CMS seed, the campus tour or SEO tables; the desktop Schools menu, the school views and the tour data load on demand; icons are one file each; the heaviest images were re-encoded. Script on the median page 206 → 134 KB (gzip), of which Next and React are about 100 KB. Rendered text, links, headings, JSON-LD and meta are unchanged on every page. |
 | Previous structural change | The landing intro (`src/components/LandingIntro.tsx`, mounted in `AppShell`) plays once per browser session on `/` only, is skipped for reduced motion and hidden tabs, and always ends within 1.6 s. The home page preloads its hero image per viewport. `/explore` media is no longer fetched in the background. Iframe height messages are accepted only from the frame and origin that own them. This code was already live; it had never been committed. |
 | Deferred, low priority | 4 meta descriptions < 70 chars (`/handbook/`, `/leadership/`, `/privacy-policy/`, `/terms-of-service/`); 25 thin indexable pages under 200 words (handbook, the leadership profiles, privacy/terms, html-sitemap, brochure, exam-notification, campus-360, compliance pages…). |
-| Do not touch | apply.smru.edu.in links, Google Ads / Meta Pixel tags, the Google verification token, `/developer/` and `/api/` disallows, partner-supplied HTML. |
+| Do not touch | apply.smru.edu.in links, Google Ads / Meta Pixel tags, the Google verification token, `/developer/` and `/api/` disallows, partner-supplied HTML (one exception: the Carebridge sync removes their Google Tag Manager container). |

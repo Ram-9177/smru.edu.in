@@ -4,6 +4,14 @@ Dated record of every implementation batch, newest first. The rules live in `PRO
 history. Each entry: what changed, why, what was verified, what was deliberately left. Entries before
 17 September 2026 are the phase log carried over verbatim from the former `REMEDIATION_SUMMARY.md`.
 
+## 2026-12-26 — Google Tag Manager removed (branch `fix/remove-google-tag-manager`)
+
+- Asked for by the owner. The only Tag Manager container on the site was Carebridge's own, `GTM-PKMPP9LN`, in the partner page
+  shown at `/carebridge/`. It was empty when checked, but whoever manages it could have added scripts to a page on smru.edu.in.
+- `scripts/sync-carebridge-homepage.mjs` now removes it on every re-sync and stops if any of it is left; a test covers both.
+- Left in place: Carebridge's Google Analytics `G-Q5CY3P12ZC` on that page, and the site-wide Google Ads tag `AW-18293956146`
+  and Meta Pixel. The Ads tag loads from googletagmanager.com, but it is not a Tag Manager container.
+
 ## 2026-12-25 — Layout, scrolling and section bar on every screen size (branch `fix/responsive-layout`)
 
 - Asked for by the owner: the site did not fit every device, scrolling misbehaved and the section bar was not right.
