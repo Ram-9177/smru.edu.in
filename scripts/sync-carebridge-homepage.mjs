@@ -16,6 +16,8 @@
 //   3. Sets the copy's <meta name="robots"> to noindex,follow — it is a mirror of another site's page
 //      (public/.htaccess already sends X-Robots-Tag noindex for /partners/*.html). The partner's own
 //      canonical (their domain) and every word of their copy stay untouched.
+//   4. Removes Carebridge's Google Tag Manager container, so nobody outside SMRU can inject scripts into a
+//      page served from smru.edu.in. Their Google Analytics tag stays. The sync stops if any GTM code is left.
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -75,6 +77,20 @@ export function rewriteHtml(html) {
   return { html: robots, pageLinks, hostLinks, robotsChanged: robots !== out };
 }
 
+// Removes the partner's Tag Manager container (noscript iframe, container id, gtm.js loader) and leaves
+// their Google Analytics loader working on its own.
+export function stripTagManager(html) {
+  return html
+    .replace(/<!-- Google Tag Manager \(noscript\) -->[\s\S]*?<!-- End Google Tag Manager \(noscript\) -->\n*/g, "")
+    .replace(/,\s*gtmId: '[^']*'/g, "")
+    .replace("const { gaId, gtmId } =", "const { gaId } =")
+    .replace("if (!gaId || !gtmId) return;", "if (!gaId) return;")
+    .replace(/[ \t]*window\.dataLayer\.push\(\{ 'gtm\.start'[^\n]*\n(?:[ \t]*\n)?/g, "")
+    .replace(/[ \t]*const gtmScript = [\s\S]*?appendChild\(gtmScript\);\n(?:[ \t]*\n)?/g, "");
+}
+
+export const hasTagManager = (html) => /GTM-[A-Z0-9]+|gtm\.js|gtmId|gtmScript|googletagmanager\.com\/ns\.html/.test(html);
+
 export function remainingRelativePageLinks(html) {
   return [...html.matchAll(/<a\b[^>]*\bhref="([^"]*)"/g)].map((m) => m[1]).filter(isPageLink);
 }
@@ -108,7 +124,11 @@ export function main(exportRoot) {
     }
   }
 
-  const { html, pageLinks, hostLinks, robotsChanged } = rewriteHtml(source);
+  const { html, pageLinks, hostLinks, robotsChanged } = rewriteHtml(stripTagManager(source));
+  if (hasTagManager(html)) {
+    console.error("Google Tag Manager code survived the sync — update stripTagManager() for the partner's new markup");
+    process.exit(1);
+  }
   const leftovers = remainingRelativePageLinks(html);
   if (leftovers.length) {
     console.error("relative page links survived the rewrite:", leftovers.join(", "));

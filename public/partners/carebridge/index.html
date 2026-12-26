@@ -314,17 +314,11 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   window.CAREBRIDGE_ANALYTICS = {
-    gaId: 'G-Q5CY3P12ZC',
-    gtmId: 'GTM-PKMPP9LN'
+    gaId: 'G-Q5CY3P12ZC'
   };
 </script>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PKMPP9LN"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
-
 <!-- shared:site-header:start -->
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
@@ -1018,19 +1012,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <script>
   window.addEventListener('load', () => {
-    const { gaId, gtmId } = window.CAREBRIDGE_ANALYTICS || {};
-    if (!gaId || !gtmId) return;
+    const { gaId } = window.CAREBRIDGE_ANALYTICS || {};
+    if (!gaId) return;
 
     const loadAnalytics = () => {
       if (window.__carebridgeAnalyticsLoaded) return;
       window.__carebridgeAnalyticsLoaded = true;
-
-      window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
-
-      const gtmScript = document.createElement('script');
-      gtmScript.async = true;
-      gtmScript.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtmId;
-      document.head.appendChild(gtmScript);
 
       const gaScript = document.createElement('script');
       gaScript.async = true;
