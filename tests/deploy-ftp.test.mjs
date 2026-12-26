@@ -46,6 +46,7 @@ async function site(t) {
   return {
     put,
     read: (file) => readFileSync(path.join(root, file), "utf8"),
+    remove: (file) => rmSync(path.join(root, file), { recursive: true }),
     has: (file) => existsSync(path.join(root, file)),
     run: (env = {}) => {
       const result = spawnSync("bash", [script], {
@@ -84,6 +85,27 @@ test("live sends every changed file, scripts first and .htaccess last, deletes n
   const again = s.run({ DEPLOY_MODE: "live" });
   assert.match(again.text, /pages and assets: 1 files to send/);
   assert.equal(s.read("server/index.html"), "NEW home");
+});
+
+test("a run that stops half way keeps its progress, and the next run sends only the rest", { skip: !hasServer }, async (t) => {
+  const s = await site(t);
+  for (let i = 0; i < 6; i++) s.put(`out/page-${i}/index.html`, `page ${i}`);
+  // a folder where the server must put a file makes that one upload fail
+  s.put("server/page-3/index.html/blocker", "x");
+  const stopped = s.run({ DEPLOY_MODE: "live", FTP_BATCH: "1" });
+  assert.equal(stopped.code, 1, stopped.text);
+  assert.match(stopped.text, /the upload stopped after \d+ of 9/);
+  const held = s.read("server/.deploy-manifest");
+  assert.match(held, /_next\/static\/chunks\/new\.js/);
+  assert.doesNotMatch(held, /page-3/);
+  assert.equal(s.read("server/.htaccess"), "old rules");
+  s.remove("server/page-3/index.html");
+  const next = s.run({ DEPLOY_MODE: "live", FTP_BATCH: "4" });
+  assert.equal(next.code, 0, next.text);
+  assert.match(next.text, /_next\/: 0 files to send/);
+  assert.equal(s.read("server/page-3/index.html"), "page 3");
+  assert.equal(s.read("server/.htaccess"), "new rules");
+  assert.match(s.run({ DEPLOY_MODE: "live" }).text, /done, 0 files to send/);
 });
 
 test("a folder without a home page is refused, and so is a wrong password", { skip: !hasServer }, async (t) => {

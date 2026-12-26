@@ -101,8 +101,9 @@ jobs:
         (github.event_name == 'workflow_dispatch' && inputs.publish != 'checks-only')
       )
     runs-on: ubuntu-latest
-    # the first FTP run sends the whole site (about 940 MB); after that only what changed
-    timeout-minutes: 120
+    # the first FTP run sends the whole site (about 940 MB); after that only what changed.
+    # A run that reaches this limit loses nothing: the next one carries on from its last finished batch.
+    timeout-minutes: 240
     environment: production
     concurrency:
       group: cpanel-production

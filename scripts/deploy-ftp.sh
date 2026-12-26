@@ -7,12 +7,15 @@
 #   FTP_PORT      default 21
 #   FTP_PINNED_PUBKEY  optional "sha256//…": accept only this server key (for a host whose certificate is the
 #                 hosting company's and so does not carry the site's name)
+#   FTP_PARALLEL  how many files go at the same time (default 4; hosts limit the connections per visitor)
+#   FTP_BATCH     files per batch (default 200)
 #   DEPLOY_MODE   dry-run (default: list the changes, send nothing) or live
 #   DEPLOY_COMMIT with DEPLOY_REPO: send only if this commit is still the tip of main there
 #
 # FTP cannot compare contents, so the server keeps a list of what it holds (.deploy-manifest: a checksum per file).
-# Only files whose checksum differs are sent: _next/ first so no page is ever ahead of its scripts, .htaccess last,
-# the list last of all, so a run that stops half way is simply done again. Nothing on the server is deleted.
+# Only files whose checksum differs are sent: _next/ first so no page is ever ahead of its scripts, .htaccess last.
+# They go in batches, several at a time, and the list is updated after each batch: a run that stops half way is
+# started again and carries on from the last finished batch. Nothing on the server is deleted.
 set -euo pipefail
 
 fail() { echo "deploy: $*" >&2; exit 1; }
@@ -22,6 +25,11 @@ host="${FTP_HOST:-}" user="${FTP_USER:-}" pass="${FTP_PASSWORD:-}" port="${FTP_P
 base="/${FTP_PATH:-/}"
 base="${base//\/\//\/}"
 base="${base%/}"
+
+parallel="${FTP_PARALLEL:-4}" batch="${FTP_BATCH:-200}"
+for number in "$parallel" "$batch"; do
+  [[ "$number" =~ ^[1-9][0-9]*$ ]] || fail "FTP_PARALLEL and FTP_BATCH must be whole numbers above 0, not '$number'"
+done
 
 case "$mode" in dry-run | live) ;; *) fail "DEPLOY_MODE must be dry-run or live, not '$mode'" ;; esac
 [ -n "$host" ] && [ -n "$user" ] && [ -n "$pass" ] || fail "FTP_HOST, FTP_USER and FTP_PASSWORD must all be set"
@@ -83,36 +91,54 @@ case "$code" in
 esac
 
 (cd out && find . -type f ! -name .DS_Store ! -name .deploy-manifest -print0 | sort -z | xargs -0 sha256sum) >"$work/local"
-comm -23 <(sort "$work/local") <(sort "$work/remote") | sed -E 's/^[0-9a-f]+ [ *]\.\///' >"$work/changed"
+# held: what the server has that matches this build. A file about to be replaced is not in it until it has been sent.
+comm -12 <(sort "$work/local") <(sort "$work/remote") >"$work/held"
+comm -23 <(sort "$work/local") <(sort "$work/remote") >"$work/todo"
+sed -E 's/^[0-9a-f]+ [ *]\.\///' "$work/todo" >"$work/changed"
 
 grep '^_next/' "$work/changed" >"$work/1" || true
 grep -v '^_next/' "$work/changed" | grep -vx '\.htaccess' >"$work/2" || true
 grep -x '\.htaccess' "$work/changed" >"$work/3" || true
 total="$(wc -l <"$work/changed" | tr -d ' ')"
 
+save_list() { ftp -T "$work/held" "$url/.deploy-manifest" >/dev/null || fail "the server's list was not updated; run it again"; }
+
 send() {
-  local label="$1" list="$2" count
+  local label="$1" list="$2" count part sent=0
   count="$(wc -l <"$list" | tr -d ' ')"
   echo "deploy: $label: $count files to send"
   cat "$list"
   [ "$mode" = live ] && [ "$count" -gt 0 ] || return 0
-  # one sign-in for the whole group: each file and its address, in order
-  BASE_URL="$url" node -e '
-    const lines = require("fs").readFileSync(0, "utf8").split("\n").filter(Boolean);
-    const q = (s) => s.replace(/\\/g, "\\\\").replace(/"/g, "\\\"");
-    for (const p of lines) {
-      console.log(`upload-file = "${q("out/" + p)}"`);
-      console.log(`url = "${q(process.env.BASE_URL + "/" + p.split("/").map(encodeURIComponent).join("/"))}"`);
-    }' <"$list" >"$work/batch"
-  ftp -K "$work/batch" >/dev/null || fail "$label: the upload stopped; run it again, it carries on from here"
+  rm -f "$work"/part.*
+  split -l "$batch" "$list" "$work/part."
+  for part in "$work"/part.*; do
+    # each file and its address, in order
+    BASE_URL="$url" node -e '
+      const lines = require("fs").readFileSync(0, "utf8").split("\n").filter(Boolean);
+      const q = (s) => s.replace(/\\/g, "\\\\").replace(/"/g, "\\\"");
+      for (const p of lines) {
+        console.log(`upload-file = "${q("out/" + p)}"`);
+        console.log(`url = "${q(process.env.BASE_URL + "/" + p.split("/").map(encodeURIComponent).join("/"))}"`);
+      }' <"$part" >"$work/batch"
+    ftp --parallel --parallel-max "$parallel" --fail-early -K "$work/batch" >/dev/null \
+      || fail "$label: the upload stopped after $sent of $count; run it again, it carries on from here"
+    # these are on the server now: move their lines from the to-do list to the held list
+    awk 'NR == FNR { sent[$0]; next } { name = $0; sub(/^[0-9a-f]+ [ *]\.\//, "", name) } name in sent' \
+      "$part" "$work/todo" >>"$work/held"
+    save_list
+    sent=$((sent + $(wc -l <"$part")))
+    echo "deploy: $label: $sent of $count sent"
+  done
 }
+
+# Files about to be replaced leave the server's list first, so a run that stops never leaves a wrong entry in it.
+if [ "$mode" = live ] && [ -s "$work/remote" ] && [ "$total" -gt 0 ]; then save_list; fi
 
 send "_next/" "$work/1"
 send "pages and assets" "$work/2"
 send ".htaccess" "$work/3"
 
 if [ "$mode" = live ]; then
-  ftp -T "$work/local" "$url/.deploy-manifest" >/dev/null || fail "the files were sent, but the server's list was not updated"
   echo "deploy: done, $total files to send, all sent"
   [ -z "${GITHUB_OUTPUT:-}" ] || echo "published=yes" >>"$GITHUB_OUTPUT"
 else
