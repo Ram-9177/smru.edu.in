@@ -4,6 +4,15 @@ Dated record of every implementation batch, newest first. The rules live in `PRO
 history. Each entry: what changed, why, what was verified, what was deliberately left. Entries before
 17 September 2026 are the phase log carried over verbatim from the former `REMEDIATION_SUMMARY.md`.
 
+## 2026-12-28 — Nasha Mukt Campus Committee page (branch `feat/nasha-mukt-campus`)
+
+- New page `/nasha-mukt-campus/`, asked for by the owner: the drug-free campus committee constituted by the Registrar's
+  office order of 15 December 2026, with its members, duties, national helplines, and buttons to view or download the order.
+- Thin route + `src/views/NashaMuktCampus.tsx` + `src/data/nasha-mukt-campus.ts`. Linked from the footer, Mandatory
+  Disclosure, the disclosure table, the official-document registry, HTML sitemap, site search and both llms files.
+- The PDF is the scan as received; only its document title and author were set. Names follow the order's spelling.
+- Left out because it was not supplied: action plan, activity calendar, safety audits, anonymous reporting channel.
+
 ## 2026-12-26 — Google Tag Manager removed (branch `fix/remove-google-tag-manager`)
 
 - Asked for by the owner. The only Tag Manager container on the site was Carebridge's own, `GTM-PKMPP9LN`, in the partner page

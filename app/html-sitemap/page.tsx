@@ -45,6 +45,7 @@ const sections = [
       ["/campus-360", "Campus 360"],
       ["/events", "Events"],
       ["/careers", "Careers"],
+      ["/nasha-mukt-campus", "Nasha Mukt Campus Committee"],
       ["/search", "Search"],
     ],
   },

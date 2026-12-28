@@ -33,6 +33,7 @@ const tier3Routes = [
   "/privacy-policy",
   "/terms-of-service",
   "/anti-ragging",
+  "/nasha-mukt-campus",
   "/refund-policy",
   "/admission-policy",
   "/approvals-recognitions",

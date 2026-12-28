@@ -196,6 +196,7 @@ const Footer = ({ schools, contact }: FooterProps) => {
             <nav aria-label="Student Support">
               <ul className="grid grid-cols-1 gap-2 text-[13px] font-semibold text-white/50">
                 <li><Link prefetch={false} href="/anti-ragging" className="transition-colors hover:text-white">Anti-Ragging</Link></li>
+                <li><Link prefetch={false} href="/nasha-mukt-campus" className="transition-colors hover:text-white">Nasha Mukt (Drug-Free) Campus</Link></li>
                 <li><Link prefetch={false} href="/grievance-redressal" className="transition-colors hover:text-white">Grievance Redressal</Link></li>
                 <li><Link prefetch={false} href="/ombudsperson" className="transition-colors hover:text-white">Ombudsperson</Link></li>
                 <li><Link prefetch={false} href="/search" className="transition-colors hover:text-white">Site Search</Link></li>
