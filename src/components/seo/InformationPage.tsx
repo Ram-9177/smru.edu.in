@@ -4,7 +4,6 @@ import {
   AnswerGridSection,
   FaqSection,
   LinkGridSection,
-  VerificationSection,
 } from "@/components/seo/PageSections";
 import {
   buildBreadcrumbSchema,

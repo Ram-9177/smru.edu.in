@@ -6,7 +6,7 @@ const faqCategories = HOME_FAQ_CATEGORIES;
 
 const FAQSection = memo(function FAQSection({ customFaqs }: { customFaqs?: { question: string, answer: string }[] }) {
   const [activeCategory, setActiveCategory] = useState(0);
-  const [openQ, setOpenQ] = useState(0);
+  const [openQ, setOpenQ] = useState<number | null>(0);
   const [search, setSearch] = useState("");
 
   const filtered = customFaqs 
@@ -17,7 +17,7 @@ const FAQSection = memo(function FAQSection({ customFaqs }: { customFaqs?: { que
           )
         : faqCategories[activeCategory].faqs);
 
-  const handleCategory = (i) => {
+  const handleCategory = (i: number) => {
     setActiveCategory(i);
     setOpenQ(0);
     setSearch("");
@@ -32,6 +32,7 @@ const FAQSection = memo(function FAQSection({ customFaqs }: { customFaqs?: { que
           <input
             type="text"
             placeholder="Search FAQs..."
+              aria-label="Search FAQs"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="flex-1 text-sm outline-none bg-transparent text-gray-700 placeholder-gray-400"

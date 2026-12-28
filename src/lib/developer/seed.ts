@@ -32,7 +32,7 @@ const defaultVisibility: Visibility = "public";
 const defaultStatus: EntityStatus = "live";
 
 const getProgramPartnerCodes = (program: any = {}) => {
-  const rawCodes = Array.isArray(program.partnerCodes)
+  const rawCodes: string[] = Array.isArray(program.partnerCodes)
     ? program.partnerCodes
     : String(program.partnerCode || "").split(/[;,]/);
 
@@ -204,10 +204,10 @@ export function loadSeedState(): DeveloperCMSState {
           pageExists: true,
         });
 
-        programPartnerCodes.forEach((partnerCode) => {
+        programPartnerCodes.forEach((partnerCode: string) => {
           const partnerId = partnerCodeToId.get(partnerCode);
           if (partnerId) {
-            const partner = EDU_PARTNERS[partnerCode];
+            const partner = EDU_PARTNERS[partnerCode as keyof typeof EDU_PARTNERS];
             partnerLinks.push({
               id: `pl-${programId}-${partnerId}`,
               programId,

@@ -1,16 +1,3 @@
-import {
-  FaAward,
-  FaHeartbeat,
-  FaHandsHelping,
-  FaChartLine,
-  FaBrain,
-  FaStethoscope,
-  FaBullseye,
-  FaBicycle,
-  FaUniversity,
-  GiRunningShoe,
-} from "@/components/icons";
-import React from "react";
 
 export const DEFAULT_SCHOLARSHIP_NAMES = [
   "Freshman Merit Scholarship",

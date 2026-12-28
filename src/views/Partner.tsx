@@ -1,15 +1,15 @@
-// @ts-nocheck
 "use client";
 
 import React, { useEffect, useMemo } from "react";
 import Link from "next/link";
-import { FaArrowRight, FaExternalLinkAlt, FaGlobe, FaLayerGroup, FaLink } from "@/components/icons";
+import { FaGlobe, FaLayerGroup, FaLink } from "@/components/icons";
 import { useCmsPartners } from "@/lib/developer/useCmsPartners";
 import abstractHeroBg from "../assets/abstract-hero-bg.webp";
 import { resolveAssetSrc } from "@/lib/shared/media";
 import { LinkGridSection } from "@/components/seo/PageSections";
 import { TRUST_LINKS } from "@/lib/seo/info-pages";
 import { SHOW_PUBLIC_SEO_SECTIONS } from "@/lib/seo/visibility";
+import type { Partner as PartnerEntry } from "@/types/developer";
 import { getPartnerLandingHref, isRemovedPartnerPageSlug } from "@/lib/shared/partner-pages";
 
 const CARD_TONES = [
@@ -57,7 +57,7 @@ const CARD_TONES = [
   },
 ];
 
-const getPartnerMeta = (partner) => {
+const getPartnerMeta = (partner: PartnerEntry) => {
   if (partner.embedCode) {
     return {
       typeLabel: "Integrated Portal",
@@ -130,7 +130,6 @@ export default function Partner() {
       .filter((partner) => !isRemovedPartnerPageSlug(partner.slug))
       .map((partner, idx) => {
         const tone = CARD_TONES[idx % CARD_TONES.length];
-        const internalRedirect = partner.redirectUrl?.startsWith("/");
         // "/carebridge" links to its own page, not the /partner/carebridge duplicate of the same view.
         const partnerRoute = partner.slug ? getPartnerLandingHref(partner.slug) : "/partner";
         const partnerSlug = (partner.slug || "").toLowerCase();
@@ -277,12 +276,14 @@ export default function Partner() {
           {partners.length ? (
             <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
               {partners.map((partner, idx) => {
-                const CardWrapper = partner.isComingSoon ? "div" : Link;
+                // A partner that is still "coming soon" is a plain card, not a link.
+                const CardWrapper = (partner.isComingSoon ? "div" : Link) as React.ElementType;
+                const linkProps = partner.isComingSoon ? {} : { href: partner.path };
 
                 return (
                   <CardWrapper
                     key={partner.id}
-                    href={partner.isComingSoon ? undefined : partner.path}
+                    {...linkProps}
                     className={`group relative flex flex-col overflow-hidden cut-corner-panel border border-slate-100 bg-white p-7 transition-all duration-500 ${partner.isComingSoon ? "opacity-60 grayscale" : "hover:-translate-y-2 hover:shadow-[0_24px_48px_rgba(0,0,0,0.06)] shadow-[0_4px_20px_rgba(0,0,0,0.02)]"}`}
                     data-reveal="fade-up"
                     style={{ "--delay": `${idx * 0.04}s` }}

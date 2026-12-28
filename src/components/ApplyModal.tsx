@@ -6,7 +6,7 @@ const ENQUIRY_CTPL_FORM_ID = "d1f77bfe0d14579a3b3bc9ea65912e18d15308bc1de18afe19
 const CTPL_SCRIPT_SRC = "https://apply.smru.edu.in/js/ctplform.js";
 const CTPL_CONTAINER_ID = "ctplform";
 
-export default function ApplyModal({ open, onClose }) {
+export default function ApplyModal({ open, onClose }: { open: boolean; onClose?: () => void }) {
   const containerRef = useRef(null);
 
   useEffect(() => {
@@ -15,7 +15,7 @@ export default function ApplyModal({ open, onClose }) {
     let initTimer: ReturnType<typeof setTimeout>;
 
     document.body.style.overflow = "hidden";
-    const onKey = (e) => e.key === "Escape" && onClose?.();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose?.();
     window.addEventListener("keydown", onKey);
 
     const ensureScript = () => {

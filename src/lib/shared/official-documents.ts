@@ -138,5 +138,3 @@ export const OFFICIAL_DOCUMENTS = {
 
 export const OFFICIAL_DOCUMENT_LIST = Object.values(OFFICIAL_DOCUMENTS);
 
-export const getDocumentsByCategory = (category: OfficialDocument["category"]) =>
-  OFFICIAL_DOCUMENT_LIST.filter((document) => document.category === category);

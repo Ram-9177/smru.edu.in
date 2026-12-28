@@ -3,12 +3,10 @@ import { buildItemListSchema, toIsoDuration } from "@/lib/seo/schema";
 import { getProgrammeCredential, getProgrammeDisplayName, getProgrammeShortName } from "@/lib/shared/programme-names";
 import { absoluteUrl } from "@/lib/metadata";
 import { SchoolOfLawView } from "@/components/SchoolViews";
-import { getSchoolSearchTerms } from "@/lib/seo/search-intent";
 
 const lawMetaDescription =
   "Explore the School of Law at St. Mary's University, Hyderabad with integrated law programmes, LL.B., moot court, legal aid, legal research, and admissions.";
 const lawPathname = "/schools/law";
-const lawSearchTerms = getSchoolSearchTerms({ slug: "law", name: "School of Law" });
 
 // Slugs match the programme routes under /schools/law/legal-studies/ so the shared name rule applies.
 const lawProgrammes = [

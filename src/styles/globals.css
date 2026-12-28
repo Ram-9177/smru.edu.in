@@ -1061,16 +1061,6 @@ body {
   }
 }
 
-@keyframes nav-progress {
-  0% { transform: scaleX(0); }
-  50% { transform: scaleX(0.7); }
-  100% { transform: scaleX(1); opacity: 0; }
-}
-
-.animate-nav-progress {
-  animation: nav-progress 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
 /* Hide tracking iframes appended to body by third parties that cause blank gaps at the bottom of the page */
 body > iframe {
   display: none !important;

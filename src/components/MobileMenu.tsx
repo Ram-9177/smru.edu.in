@@ -1,17 +1,18 @@
 "use client";
-import React, { useState } from "react";
-import Link from "next/link";
+import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ADMISSIONS_YEAR, UGC_PROFORMA_PATH, UGC_PROFORMA_YEAR_LABEL } from "@/lib/shared/site-constants";
 
-const MobileAccordionItem = ({ group, closeMenu }) => {
-  const isHeading = !!group.links;
+type MenuLink = { label: string; to: string };
+type MenuGroup = { title: string; to: string; links?: never } | { title: string; links: MenuLink[]; to?: never };
+
+const MobileAccordionItem = ({ group, closeMenu }: { group: MenuGroup; closeMenu: () => void }) => {
   const [expanded, setExpanded] = useState(false);
   const navigate = useRouter();
 
   return (
     <div className="border-b border-slate-100 last:border-0">
-      {isHeading ? (
+      {group.links ? (
         <div>
           <button 
             onClick={() => setExpanded(!expanded)}
@@ -29,28 +30,16 @@ const MobileAccordionItem = ({ group, closeMenu }) => {
           <ul className={`space-y-2 pl-6 overflow-hidden transition-all duration-300 ${expanded ? "max-h-[500px] opacity-100 pb-8" : "max-h-0 opacity-0"}`}>
             {group.links.map((link, lIdx) => (
               <li key={lIdx}>
-                {link.external ? (
-                  <a 
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={closeMenu}
-                    className="block py-2 text-[16px] font-bold text-slate-500 hover:text-[#019e6e] transition-colors"
-                  >
-                    {link.label}
-                  </a>
-                ) : (
-                  <button 
-                    onClick={(e) => {
-                      e.preventDefault();
-                      closeMenu();
-                      navigate.push(link.to);
-                    }}
-                    className="block text-left w-full py-2 text-[16px] font-bold text-slate-500 hover:text-[#019e6e] transition-colors"
-                  >
-                    {link.label}
-                  </button>
-                )}
+                <button 
+                  onClick={(e) => {
+                    e.preventDefault();
+                    closeMenu();
+                    navigate.push(link.to);
+                  }}
+                  className="block text-left w-full py-2 text-[16px] font-bold text-slate-500 hover:text-[#019e6e] transition-colors"
+                >
+                  {link.label}
+                </button>
               </li>
             ))}
           </ul>
@@ -71,7 +60,19 @@ const MobileAccordionItem = ({ group, closeMenu }) => {
   );
 };
 
-export default function MobileMenu({ isOpen, closeMenu, openApply }) {
+type MobileMenuProps = {
+  isOpen: boolean;
+  closeMenu: () => void;
+  openApply: () => void;
+  /** The year the page was built. The browser's own year replaces it after loading: different text on load is a React error. */
+  buildYear: number;
+};
+
+export default function MobileMenu({ isOpen, closeMenu, openApply, buildYear }: MobileMenuProps) {
+  const [year, setYear] = useState(buildYear);
+
+  useEffect(() => setYear(new Date().getFullYear()), []);
+
   return (
     <div 
       className={`fixed inset-0 z-[10000] lg:hidden transition-all duration-300 ${isOpen ? "opacity-100 pointer-events-auto" : "invisible opacity-0 pointer-events-none"}`}
@@ -151,7 +152,7 @@ export default function MobileMenu({ isOpen, closeMenu, openApply }) {
             ENQUIRE NOW
           </button>
           <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest text-center [@media(max-height:560px)]:hidden">
-            © {new Date().getFullYear()} ST. MARY&apos;S REHABILITATION UNIVERSITY
+            © {year} ST. MARY&apos;S REHABILITATION UNIVERSITY
           </p>
         </div>
       </div>

@@ -1,8 +1,7 @@
-/* eslint-disable @next/next/no-img-element */
+ 
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   FaBed,
@@ -14,7 +13,6 @@ import {
   FaSyncAlt,
   FaExternalLinkAlt,
   FaCheckCircle,
-  FaArrowRight,
   FaPhoneAlt,
   FaWhatsapp,
   FaEye,

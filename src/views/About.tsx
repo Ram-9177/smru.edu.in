@@ -1,17 +1,10 @@
-// @ts-nocheck
 "use client";
 // C:\Projects\my_fullstack_app\frontend1\my-app\src\pages\About.jsx
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 
 import abstractHeroBg from "../assets/abstract-hero-bg.webp";
 import logo from "../assets/Logo.webp";
-import vc from "../assets/vc.webp";
-import bharathiImg from "../assets/Bharathi.webp";
-import founderImg from "../assets/kvk.webp";
-import harshaImg from "../assets/harsha.webp";
-import indrajaImg from "../assets/indraja.webp";
-import induImg from "../assets/indu.webp";
 // at the other imports…
 import LeadershipBoards from "../components/LeadershipBoards";
 import GoverningBodyMinutes from "../components/GoverningBodyMinutes";
@@ -25,7 +18,6 @@ import {
   FaTrophy,
   FaHeart,
   FaLightbulb,
-  FaShieldAlt,
   FaUniversity,
   FaBuilding,
   FaBookOpen,
@@ -39,170 +31,14 @@ import {
 } from "@/components/icons";
 import FAQSection from "../components/FAQSection";
 import { LinkGridSection } from "@/components/seo/PageSections";
-import { SHOW_PUBLIC_SEO_SECTIONS } from "@/lib/seo/visibility";
-import { LOCATION_LINKS, TRUST_LINKS } from "@/lib/seo/info-pages";
+import { LOCATION_LINKS } from "@/lib/seo/info-pages";
 import { PAGES_LAST_REVIEWED } from "@/lib/shared/site-constants";
 import { ABOUT_FAQS } from "@/data/about-faqs";
 
 /* --------------------------------
    Helpers
 --------------------------------- */
-const placeHolder = "https://via.placeholder.com/640x480?text=Profile+Under+Review";
-const cn = (...c) => c.filter(Boolean).join(" ");
-const onImgError = (e) => { e.currentTarget.src = placeHolder; };
-
-/* --------------------------------
-   Reusable Leader Card
---------------------------------- */
-function LeaderCard({ person, to }) {
-  return (
-    <Link
-      href={to}
-      className="group relative cut-corner-card bg-white ring-1 ring-slate-200 hover:ring-[#0d315c]/40 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0d315c] focus-visible:ring-offset-2"
-      aria-label={`View profile of ${person?.name || "Leader"}`}
-    >
-      {/* Corner arrow */}
-      <span className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full bg-white/95 ring-1 ring-slate-300 text-[#0f6a5a] transition-all duration-200 group-hover:bg-[#0f6a5a] group-hover:text-white">
-        <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current">
-          <path d="M13.172 12 8.222 7.05l1.415-1.414L16 12l-6.364 6.364-1.414-1.414z" />
-        </svg>
-      </span>
-
-      {/* Image */}
-      <div className="px-4 pt-5">
-        <div className="aspect-[4/5] cut-corner-card overflow-hidden bg-slate-100 ring-1 ring-slate-200">
-          <img
-            src={person.image || placeHolder}
-            alt={person.name || "Profile"}
-            onError={onImgError}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-            loading="lazy"
-          />
-        </div>
-      </div>
-
-      {/* Content */}
-      <div className="p-5">
-        <h3 className="text-[15.5px] font-semibold text-slate-900 leading-tight tracking-[0.1px]">
-          {person.name}
-        </h3>
-        <p className="mt-1 text-[12.5px] text-slate-600">{person.role}</p>
-        <div className="mt-2 flex items-center gap-2 text-[#0f6a5a] text-xs font-semibold">
-          <span>View profile</span>
-          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-current">
-            <path d="M13.172 12 8.222 7.05l1.415-1.414L16 12l-6.364 6.364-1.414-1.414z" />
-          </svg>
-        </div>
-      </div>
-    </Link>
-  );
-}
-
-/* --------------------------------
-   Leadership Tabs
---------------------------------- */
-function LeadershipSection({ data, initial }) {
-  const sections = useMemo(() => Object.keys(data || {}), [data]);
-  const [active, setActive] = useState(
-    initial && data?.[initial] ? initial : sections[0]
-  );
-
-  // keyboard support for tabs
-  const tablistRef = useRef(null);
-  useEffect(() => {
-    const list = tablistRef.current;
-    if (!list) return;
-    const onKeyDown = (e) => {
-      if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(e.key)) return;
-      e.preventDefault();
-      const tabs = [...list.querySelectorAll("[role='tab']")];
-      let idx = tabs.findIndex((t) => t.getAttribute("aria-selected") === "true");
-      if (e.key === "ArrowRight") idx = (idx + 1) % tabs.length;
-      if (e.key === "ArrowLeft") idx = (idx - 1 + tabs.length) % tabs.length;
-      if (e.key === "Home") idx = 0;
-      if (e.key === "End") idx = tabs.length - 1;
-      tabs[idx]?.focus();
-      const label = tabs[idx]?.dataset?.label;
-      if (label) setActive(label);
-    };
-    list.addEventListener("keydown", onKeyDown);
-    return () => list.removeEventListener("keydown", onKeyDown);
-  }, []);
-
-  if (!sections.length) return null;
-
-  return (
-    <section className="py-16 bg-white" id="leadership">
-      <div className="container max-w-screen-xl mx-auto px-4">
-        <header className="text-center mb-10" data-reveal="fade-up">
-          <h2 className="text-3xl font-extrabold text-[#0d315c] tracking-tight">Leadership</h2>
-          <p className="mt-2 text-slate-600 max-w-3xl mx-auto">
-            A clear, organized view of the teams steering St. Mary's University.
-          </p>
-        </header>
-
-        {/* Tabs */}
-        <div className="w-full overflow-x-auto no-scrollbar" data-reveal="fade-up" style={{ "--delay": "0.05s" }}>
-          <div
-            ref={tablistRef}
-            role="tablist"
-            aria-label="Leadership Sections"
-            className="inline-flex gap-2 bg-slate-50 p-1.5 cut-corner-panel ring-1 ring-slate-200"
-          >
-            {sections.map((label) => {
-              const isActive = label === active;
-              const count = data[label]?.length || 0;
-              return (
-                <button
-                  key={label}
-                  role="tab"
-                  data-label={label}
-                  aria-selected={isActive}
-                  tabIndex={isActive ? 0 : -1}
-                  onClick={() => setActive(label)}
-                  className={cn(
-                    "flex items-center gap-2 whitespace-nowrap cut-corner-badge px-4 py-2 text-[13.5px] font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0d315c] focus-visible:ring-offset-2",
-                    isActive
-                      ? "bg-white text-[#0d315c] shadow-sm ring-1 ring-slate-200"
-                      : "text-slate-600 hover:text-[#0d315c]"
-                  )}
-                >
-                  <span>{label}</span>
-                  <span className={cn(
-                    "inline-flex h-5 min-w-[20px] items-center justify-center cut-corner-badge px-1.5 text-[11px]",
-                    isActive ? "bg-[#e6effa] text-[#0d315c]" : "bg-slate-200 text-slate-700"
-                  )}>
-                    {count}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Grid */}
-        <div role="tabpanel" aria-label={active} className="mt-8">
-          {data[active]?.length ? (
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {(data[active] || []).map((m, idx) => (
-                <LeaderCard key={`${active}-${idx}-${m?.slug || "x"}`} person={m} to={`/leadership/${m.slug || ""}`} />
-              ))}
-            </div>
-          ) : (
-            <div className="mt-8 grid place-items-center cut-corner-panel border border-dashed border-slate-300 bg-slate-50 py-14">
-              <p className="text-slate-600">Profiles coming soon.</p>
-            </div>
-          )}
-        </div>
-      </div>
-
-      <style>{`
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-      `}</style>
-    </section>
-  );
-}
+const cn = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
 /* --------------------------------
    Page: About (ordered as requested)
@@ -251,32 +87,6 @@ export default function About() {
     { year: "2020", title: "Creative & Digital Frontier", description: "Visual Arts & Design Degree College opens; tele-rehab and digital-health pilots roll out.", icon: <FaPaintBrush aria-hidden />, side: "left" },
     { year: "2025", title: "St. Mary's University", description: "A rehabilitation-focused private university dedicated to rehabilitation sciences.", icon: <FaUniversity aria-hidden />, side: "right" },
   ];
-
-  /* ---- Leadership data (slugs match /leadership/:slug routes) ---- */
-  const leadershipData = {
-    "Sponsor Body": [
-      { slug: "founder",  name: "Dr. K.V.K. Rao", role: "Founder, Chairman & Chancellor", image: founderImg },
-      { slug: "co-founder", name: "Smt. C.V.N.V Bharathi", role: "Co-Founder & Pro-Chancellor", image: bharathiImg },
-      { slug: "ceo", name: "Mr. K. Sri Harsha", role: "Secretary & CEO", image: harshaImg },
-      { slug: "treasurer", name: "Smt. K. Indraja", role: "Treasurer & CFO", image: indrajaImg },
-      { slug: "joint-secretary", name: "Smt. K. Indu Aparna", role: "Joint Secretary & COO", image: induImg },
-    ],
-    "University Governing Body": [
-      { slug: "ugb-1", name: "Member details under public release review", role: "Member", image: placeHolder },
-      { slug: "ugb-2", name: "Member details under public release review", role: "Member", image: placeHolder },
-      { slug: "ugb-3", name: "Member details under public release review", role: "Member", image: placeHolder },
-      { slug: "ugb-4", name: "Member details under public release review", role: "Member", image: placeHolder },
-    ],
-    "University BOM": [
-      { slug: "vice-chancellor", name: "Lt Gen Pradeep Chandran Nair (PVSM, AVSM, YSM)", role: "Vice-Chancellor", image: vc },
-      { slug: "cpo", name: "Sekhar Vijayanth Divakaruni", role: "Chief People Officer", image: placeHolder },
-    ],
-    "Academic Council": [
-      { slug: "ac-1", name: "Academic Council details under public release review", role: "Chair", image: placeHolder },
-      { slug: "ac-2", name: "Academic Council details under public release review", role: "Member", image: placeHolder },
-      { slug: "ac-3", name: "Academic Council details under public release review", role: "Member", image: placeHolder },
-    ],
-  };
 
   const coreObjectives = [
     {
@@ -543,46 +353,11 @@ export default function About() {
           </div>
 
           <WindingRoadTimeline
-            items={journeyData.map((e) => ({ meta: e.year, title: e.title, desc: e.description, impact: e.impact, icon: e.icon }))}
+            items={journeyData.map((e) => ({ meta: e.year, title: e.title, desc: e.description, icon: e.icon }))}
           />
         </div>
       </section>
 
-      {/* FEATURED STRIP — Leading a legacy of transformative impact */}
-      {/*<section className="py-12 bg-white" id="legacy">
-        <div className="container max-w-screen-xl mx-auto px-4">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0d315c]" data-reveal="fade-up">
-              Leading a legacy of transformative impact
-            </h2>
-            <Link
-              href="#leadership"
-              className="inline-flex items-center gap-2 text-[#0f6a5a] font-semibold hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0d315c] focus-visible:ring-offset-2"
-            >
-              Explore Leadership
-              <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current">
-                <path d="M13.172 12 8.222 7.05l1.415-1.414L16 12l-6.364 6.364-1.414-1.414z" />
-              </svg>
-            </Link>
-          </div>
-
-          <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6">
-            {[
-              { name: "Dr. K.V.K. Rao", role: "Founder, Chairman & Chancellor", image: founderImg, slug: "founder" },
-              { name: "Smt. C.V.N.V Bharathi", role: "Co-Founder & Pro-Chancellor", image: bharathiImg, slug: "co-founder" },
-              { name: "Mr. K. Sri Harsha", role: "Secretary & CEO", image: harshaImg, slug: "ceo" },
-              { name: "Smt. K. Indraja", role: "Treasurer & CFO", image: indrajaImg, slug: "treasurer" },
-              { name: "Smt. K. Indu Aparna", role: "Joint Secretary & COO", image: induImg, slug: "joint-secretary" },
-            ].map((p) => (
-              <LeaderCard
-                key={p.slug}
-                person={{ name: p.name, role: p.role, image: p.image, slug: p.slug }}
-                to={`/leadership/${p.slug}`}
-              />
-            ))}
-          </div>
-        </div>
-      </section>*/}
       {/* LEADERSHIP TABS */}
       {/* LEADERSHIP TABS */}
       <div className="bg-white smru-section">

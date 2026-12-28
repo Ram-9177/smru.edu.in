@@ -1,33 +1,20 @@
 "use client";
 import StructuredData from "@/components/seo/StructuredData";
-import React, { useState, useCallback, useMemo, useEffect } from "react";
+import React, { useCallback, useMemo, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-
-const canteenImg = "/assets/canteen-CZmCaPgx.webp";
-const hostelImg1 = "/assets/Hostel1-CfcW80Kf.webp";
-const hostelImg2 = "/assets/Hostel2-C_Z6DObd.webp";
-const PRIMARY_HERO_IMAGE = "/assets/hero-campus-fast.webp";
-const MOBILE_HERO_IMAGE = "/assets/hero-campus-mobile.webp";
 import { buildFaqSchema } from "../lib/seo/schema";
 import { resolveAssetSrc } from "../lib/shared/media";
 import { useOpenApply } from "../context/ApplyModalContext";
 import UniversitySectionHeader from "../components/UniversitySectionHeader";
-import { BentoTrustGrid, HalfRingStepRail, PillBand, TechniqueModernGrid, RingStepFlow, StairHighlightStrips } from "../components/InfographicSections";
+import { BentoTrustGrid, TechniqueModernGrid } from "../components/InfographicSections";
 import {
   FaArrowRight,
-  FaHospital,
   FaAward,
-  FaHeartbeat,
-  FaHandsHelping,
-  FaChartLine,
   FaQuoteLeft,
-  FaShieldAlt,
   FaBrain,
   FaEye,
   FaStethoscope,
-  FaChalkboardTeacher,
   FaUsers,
   FaCalendarAlt,
   FaMapMarkerAlt,
@@ -35,19 +22,11 @@ import {
   FaBicycle,
   FaUniversity,
   FaScroll,
-  FaMicrochip,
-  FaGavel,
-  FaSyringe,
-  FaProcedures,
-  FaDna,
-  GiBrain,
-  GiMedicalPack,
   GiRunningShoe,
 } from "@/components/icons";
 import { useCmsPages } from "../lib/developer/useCmsPages";
 import { HOME_FAQ_CATEGORIES } from "../lib/seo/home-faqs";
 import { LinkGridSection } from "../components/seo/PageSections";
-import { GLOBAL_TRUST_CTA_LINKS, LOCATION_LINKS } from "../lib/seo/info-pages";
 import { SHOW_PUBLIC_SEO_SECTIONS } from "../lib/seo/visibility";
 import { getSchoolLandingPath } from "../lib/shared/school-landing";
 import { getPartnerLandingHref, isRemovedPartnerPageSlug } from "../lib/shared/partner-pages";
@@ -59,13 +38,18 @@ import CampusLife360Section from "../components/CampusLife360Section";
 
 import { 
   DEFAULT_SCHOLARSHIP_NAMES, 
-  DEFAULT_WHY_CHOOSE_ITEMS, 
   DEFAULT_CAMPUS_ITEMS, 
   DEFAULT_CANTEEN_HIGHLIGHTS, 
   TESTIMONIAL_DATA 
 } from "../data/home-data";
 import { UNIVERSITY_EVENTS } from "../data/events";
 import { SITE_IDENTITY } from "../lib/seo/site";
+
+const canteenImg = "/assets/canteen-CZmCaPgx.webp";
+const hostelImg1 = "/assets/Hostel1-CfcW80Kf.webp";
+const hostelImg2 = "/assets/Hostel2-C_Z6DObd.webp";
+const PRIMARY_HERO_IMAGE = "/assets/hero-campus-fast.webp";
+const MOBILE_HERO_IMAGE = "/assets/hero-campus-mobile.webp";
 
 const admissionsApplyUrl = "https://apply.smru.edu.in";
 
@@ -91,7 +75,6 @@ type HomeProps = {
 };
 
 export default function Home({ schoolIntroductions }: HomeProps) {
-  const router = useRouter();
   const openApply = useOpenApply();
   const latestEvents = useMemo(
     () => [...UNIVERSITY_EVENTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3),
@@ -109,26 +92,11 @@ export default function Home({ schoolIntroductions }: HomeProps) {
     return fromCms.length > 0 ? fromCms : DEFAULT_SCHOLARSHIP_NAMES;
   }, [getCmsContent]);
 
-  const whyChooseItems = useMemo(() => {
-    const phrases = getCmsContent("page-hero-phrases");
-    const icons = [<FaHeartbeat key="1" />, <FaHandsHelping key="2" />, <FaAward key="3" />, <FaChartLine key="4" />];
-
-    if (phrases.length === 0) return DEFAULT_WHY_CHOOSE_ITEMS.map((d, i) => ({ ...d, icon: icons[i] }));
-    
-    return phrases.map((p, i) => {
-      const existing = DEFAULT_WHY_CHOOSE_ITEMS.find(d => d.title.toLowerCase() === p.toLowerCase());
-      return {
-        icon: icons[i % icons.length],
-        title: p,
-        desc: existing?.desc || "Experience excellence and innovation at St. Mary's University."
-      };
-    });
-  }, [getCmsContent]);
 
   const campusItemsFromCms = useMemo(() => {
     const features = getCmsContent("page-campus-hostel", ",");
     const iconMap: Record<string, React.ReactNode> = {
-      // eslint-disable-next-line @next/next/no-img-element
+       
       hostel: <img src="/assets/stmarys-logo-256.webp" alt="St. Mary's University" className="w-5 h-5 object-contain" loading="lazy" />,
       sports: <GiRunningShoe />,
       labs: <FaBrain />,
@@ -197,12 +165,7 @@ export default function Home({ schoolIntroductions }: HomeProps) {
     };
   }, []);
 
-  const [index, setIndex] = useState(0);
-  const total = TESTIMONIAL_DATA.length;
-  const next = useCallback(() => setIndex((p) => (p + 1) % total), [total]);
-  const prev = useCallback(() => setIndex((p) => (p - 1 + total) % total), [total]);
 
-  const collegeNameLines = ["St. Mary's", "Rehabilitation", "University"];
 
   return (
     <>
@@ -215,7 +178,7 @@ export default function Home({ schoolIntroductions }: HomeProps) {
             {/* LCP image: phones get the 820w variant (78 KB) instead of the 1600w file (317 KB). */}
             <picture>
               <source media="(max-width: 768px)" srcSet={MOBILE_HERO_IMAGE} type="image/webp" />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
+              { }
               <img
                 src={PRIMARY_HERO_IMAGE}
                 alt="St. Mary's University Campus Drone View in Hyderabad"
@@ -519,7 +482,7 @@ export default function Home({ schoolIntroductions }: HomeProps) {
       <section id="partners" className="relative scroll-mt-24 smru-section bg-[#f8fbff] overflow-hidden bg-[radial-gradient(circle_at_50%_50%,rgba(255,175,58,0.08)_0,transparent_60%)]">
         <div className="smru-container text-center">
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-white text-[#0d315c] mb-8 shadow-sm border border-slate-100 overflow-hidden p-3 mx-auto">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
+            { }
             <img src="/assets/stmarys-logo-256.webp" alt="St. Mary's University Logo" className="w-full h-full object-contain" loading="lazy" />
           </div>
           <UniversitySectionHeader
@@ -564,7 +527,7 @@ export default function Home({ schoolIntroductions }: HomeProps) {
                   <div className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 ${theme.lightBg} pointer-events-none`} />
                   <div className="relative z-10 flex flex-col items-center justify-center text-center h-full gap-4">
                     <div className="h-16 w-full flex items-center justify-center">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      { }
                       <img 
                         src={resolveAssetSrc((partner as any).logo)} 
                         alt=""
@@ -591,7 +554,7 @@ export default function Home({ schoolIntroductions }: HomeProps) {
           <div className="flex flex-col lg:flex-row gap-12 items-center">
             <div className="flex-1 space-y-6">
               <div className="flex items-center justify-start h-20 mb-4">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
+                { }
                 <img src="/assets/stmarys-logo-256.webp" alt="St. Mary's University Logo" className="h-full w-auto object-contain" loading="lazy" />
               </div>
               <h2 className="text-3xl md:text-5xl font-black font-outfit text-[#0d315c] tracking-tight uppercase leading-none">

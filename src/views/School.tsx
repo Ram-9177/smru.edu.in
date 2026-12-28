@@ -1,9 +1,8 @@
 "use client";
-import React, { useState, useMemo } from "react";
-import { notFound } from "next/navigation";
+import React, { useMemo } from "react";
+import { notFound , useParams } from "next/navigation";
 import Link from "next/link";
-import { useParams } from "next/navigation";
-import useOpenApply from "../hooks/useOpenApply";
+import { useOpenApply } from "@/context/ApplyModalContext";
 import SchoolLayout from "../components/SchoolLayout";
 import { useCmsState } from "@/lib/developer/useCmsState";
 import { getAcademicSchools } from "@/lib/developer/academic-schools";
@@ -11,6 +10,7 @@ import {
   detectProgramCategory,
   findBySlugOrName,
   safeSlug,
+  type ProgramCategoryKey,
 } from "@/lib/shared/program-utils";
 import { AnswerGridSection, FaqSection, LinkGridSection } from "@/components/seo/PageSections";
 import { TRUST_LINKS } from "@/lib/seo/info-pages";
@@ -18,7 +18,9 @@ import { ENTRANCE_EXAM_LINK, buildSchoolAnswers, buildSchoolFaqs } from "@/lib/s
 import CourseLock from "@/components/CourseLock";
 import { SHOW_PUBLIC_SEO_SECTIONS } from "@/lib/seo/visibility";
 
-const GROUPS = [
+type ListedProgram = { name: string; dept: string; path: string };
+
+const GROUPS: { key: ProgramCategoryKey; label: string }[] = [
   { key: "ug",             label: "Undergraduate Programs" },
   { key: "pg",             label: "Postgraduate Programs" },
   { key: "diploma",        label: "Diploma / Certificate" },
@@ -26,21 +28,21 @@ const GROUPS = [
   { key: "integrated_phd", label: "M.Tech. + Ph.D." },
 ];
 
-const sortByName = (a, b) => (a.name || "").localeCompare(b.name || "");
+const sortByName = (a: ListedProgram, b: ListedProgram) => (a.name || "").localeCompare(b.name || "");
 
 export default function School() {
   const params = useParams();
   const schoolSlug = params.schoolSlug as string;
   const { state } = useCmsState({ useOverlay: true });
   const schoolSource = useMemo(() => getAcademicSchools(state), [state]);
-  const school = findBySlugOrName(schoolSource, schoolSlug) as any;
+  const school = findBySlugOrName(schoolSource, schoolSlug);
   const openApply = useOpenApply();
 
 
 
   const groupedPrograms = useMemo(() => {
-    if (!school) return { ug: [], pg: [], diploma: [], phd: [], integrated_phd: [] };
-    const catalog = { ug: [], pg: [], diploma: [], phd: [], integrated_phd: [] };
+    const catalog: Record<ProgramCategoryKey, ListedProgram[]> = { ug: [], pg: [], diploma: [], phd: [], integrated_phd: [] };
+    if (!school) return catalog;
     const schoolSlugSafe = safeSlug(school.slug, school.name);
 
     (school.departments || []).forEach((dept) => {
@@ -55,7 +57,7 @@ export default function School() {
         });
       });
     });
-    Object.keys(catalog).forEach((key) => catalog[key].sort(sortByName));
+    Object.values(catalog).forEach((list) => list.sort(sortByName));
     return catalog;
   }, [school]);
 

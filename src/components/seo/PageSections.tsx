@@ -142,26 +142,3 @@ export function LinkGridSection({
   );
 }
 
-export function VerificationSection({
-  items,
-}: {
-  items: string[];
-}) {
-  if (!items.length) return null;
-
-  return (
-    <section className={`border border-[#e9e1d1] bg-gradient-to-br from-[#fdfbf7] to-[#f9f4ea] p-6 md:p-8 ${officialSectionClip}`}>
-      <div className="mb-4 w-fit">
-        <h2 className="text-[13px] font-black uppercase tracking-[0.3em] text-[#0d315c]">Manual Verification Needed</h2>
-        <div className="mt-2 h-1.5 w-full cut-corner-underline bg-[#ffaf3a]" />
-      </div>
-      <ul className="space-y-3 text-sm font-medium leading-7 text-slate-600">
-        {items.map((item) => (
-          <li key={item} className={`border border-[#f4ebdb] bg-white px-5 py-4 shadow-sm transition-all hover:shadow-md ${officialTileClip}`}>
-            {item}
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}

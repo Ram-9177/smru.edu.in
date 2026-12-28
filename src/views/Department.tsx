@@ -1,9 +1,8 @@
 "use client";
 import React, { useMemo } from "react";
-import { notFound } from "next/navigation";
+import { notFound , useParams } from "next/navigation";
 import Link from "next/link";
-import { useParams } from "next/navigation";
-import useOpenApply from "../hooks/useOpenApply";
+import { useOpenApply } from "@/context/ApplyModalContext";
 import SchoolLayout from "../components/SchoolLayout";
 import { useCmsState } from "@/lib/developer/useCmsState";
 import { getAcademicSchools } from "@/lib/developer/academic-schools";
@@ -11,6 +10,7 @@ import {
   detectProgramCategory,
   findBySlugOrName,
   safeSlug,
+  type ProgramCategoryKey,
 } from "@/lib/shared/program-utils";
 import { AnswerGridSection, FaqSection, LinkGridSection } from "@/components/seo/PageSections";
 import { TRUST_LINKS } from "@/lib/seo/info-pages";
@@ -21,14 +21,15 @@ import {
   buildDepartmentProgramLinks,
   buildDepartmentSiblingLinks,
 } from "@/lib/seo/academic";
+import type { AcademicProgram } from "@/types/academic";
 import { SHOW_PUBLIC_SEO_SECTIONS } from "@/lib/seo/visibility";
 
-const LEVEL_ORDER = { ug: 0, pg: 1, diploma: 2, phd: 3, integrated_phd: 4 };
+const LEVEL_ORDER: Record<ProgramCategoryKey, number> = { ug: 0, pg: 1, diploma: 2, phd: 3, integrated_phd: 4 };
 
-const sortPrograms = (programs = []) =>
+const sortPrograms = (programs: AcademicProgram[]) =>
   [...programs].sort((a, b) => {
-    const rankA = LEVEL_ORDER[detectProgramCategory(a, { includeIntegratedPhd: true })] ?? 99;
-    const rankB = LEVEL_ORDER[detectProgramCategory(b, { includeIntegratedPhd: true })] ?? 99;
+    const rankA = LEVEL_ORDER[detectProgramCategory(a, { includeIntegratedPhd: true })];
+    const rankB = LEVEL_ORDER[detectProgramCategory(b, { includeIntegratedPhd: true })];
     if (rankA !== rankB) return rankA - rankB;
     return (a.name || "").localeCompare(b.name || "");
   });
@@ -98,8 +99,8 @@ export default function Department() {
   const deptSlug = params.deptSlug as string;
   const { state } = useCmsState({ useOverlay: true });
   const schoolSource = useMemo(() => getAcademicSchools(state), [state]);
-  const school = findBySlugOrName(schoolSource, schoolSlug) as any;
-  const dept = findBySlugOrName(school?.departments, deptSlug) as any;
+  const school = findBySlugOrName(schoolSource, schoolSlug);
+  const dept = findBySlugOrName(school?.departments, deptSlug);
   const openApply = useOpenApply();
 
   const sortedPrograms = useMemo(() => {

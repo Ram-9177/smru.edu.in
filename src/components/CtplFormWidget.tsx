@@ -21,7 +21,7 @@ export default function CtplFormWidget({
   useEffect(() => {
     if (!formId) return;
     let cancelled = false;
-    let retryTimer = null;
+    let retryTimer: ReturnType<typeof setTimeout> | undefined;
     const currentContainerId = containerId;
 
     const existingScript = document.querySelector(`script[src="${CTPL_SCRIPT_SRC}"]`);
@@ -67,14 +67,14 @@ export default function CtplFormWidget({
       return () => {
         cancelled = true;
         clearTimeout(t);
-        if (retryTimer) clearTimeout(retryTimer);
+        clearTimeout(retryTimer);
       };
     }
 
     script.addEventListener("load", boot, { once: true });
     return () => {
       cancelled = true;
-      if (retryTimer) clearTimeout(retryTimer);
+      clearTimeout(retryTimer);
       script.removeEventListener("load", boot);
     };
   }, [formId, containerId]);

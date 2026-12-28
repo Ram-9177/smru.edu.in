@@ -7,8 +7,6 @@ import Navbar from "./Navbar";
 import Footer, { type FooterProps } from "./Footer";
 import ScrollToTop from "./ScrollToTop";
 import dynamic from "next/dynamic";
-const EnquiryModal = dynamic(() => import("./ApplyModal"));
-const MerittoApplyModal = dynamic(() => import("./MerittoApplyModal"));
 import LandingIntro from "./LandingIntro";
 import ReactDomSafetyPatch from "./ReactDomSafetyPatch";
 import CourseFormHost from "./CourseFormHost";
@@ -22,7 +20,6 @@ import {
   PARTNER_HIDDEN_STICKY_ROUTES,
   PHD_ADMISSIONS_STATUS_MESSAGE,
   STICKY_CTA_HIDDEN_ROUTES,
-  SITE_CONTACT,
   SITE_CTA_LINKS,
   PHD_APPLY_HASH,
   PHD_APPLY_URL,
@@ -31,6 +28,8 @@ import {
   resolveApplyLink,
 } from "@/lib/shared/site-constants";
 import MobileMenu from "./MobileMenu";
+const EnquiryModal = dynamic(() => import("./ApplyModal"));
+const MerittoApplyModal = dynamic(() => import("./MerittoApplyModal"));
 
 type FlashUpdate = {
   text: string;
@@ -50,6 +49,7 @@ const FLASH_UPDATES: FlashUpdate[] = [
 type AppShellContentProps = {
   children: ReactNode;
   footer: FooterProps;
+  buildYear: number;
   openApplyModal: () => void;
   openMerittoModal: (payload?: MerittoModalPayload) => void;
   showEnquiryModal: boolean;
@@ -59,13 +59,13 @@ type AppShellContentProps = {
 function AppShellContent({
   children,
   footer,
+  buildYear,
   openApplyModal,
   openMerittoModal,
   showEnquiryModal,
   setShowEnquiryModal,
 }: AppShellContentProps) {
   const router = useRouter();
-  const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
   const normalizedPathname = pathname?.replace(/\/+$/, "") || "/";
   // On Ph.D. pages the sticky Apply opens the Desk-built Ph.D. form; elsewhere the admissions portal in a new tab.
@@ -103,18 +103,14 @@ function AppShellContent({
   })();
   const [isCompact, setIsCompact] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const isNavLoading = false;
   const isLandingPage = normalizedPathname.startsWith("/landing/");
 
   useEffect(() => {
-    setMounted(true);
     const cleanupPredictive = initPredictiveNavigation(router);
     return () => {
       cleanupPredictive?.();
     };
   }, [router]);
-
-
 
   useEffect(() => {
     if (isMenuOpen) {
@@ -178,13 +174,6 @@ function AppShellContent({
       >
         Skip to main content
       </a>
-
-      {/* Institutional Loading Bar */}
-      {isNavLoading && (
-        <div className="fixed top-0 left-0 right-0 z-[3000] h-1 overflow-hidden pointer-events-none">
-          <div className="h-full bg-[#ffaf3a] animate-nav-progress origin-left shadow-[0_0_10px_#ffaf3a]" />
-        </div>
-      )}
 
       {!isDeveloperPage && !shouldHideLayoutChrome && (
         <div 
@@ -256,7 +245,8 @@ function AppShellContent({
       <MobileMenu 
         isOpen={isMenuOpen} 
         closeMenu={() => setIsMenuOpen(false)} 
-        openApply={openApplyModal} 
+        openApply={openApplyModal}
+        buildYear={buildYear}
       />
 
       <ScrollToTop />
@@ -399,11 +389,16 @@ function AppShellContent({
   );
 }
 
-export default function AppShell({ children, footer }: { children: ReactNode; footer: FooterProps }) {
+type AppShellProps = {
+  children: ReactNode;
+  footer: FooterProps;
+  buildYear: number;
+};
+
+export default function AppShell({ children, footer, buildYear }: AppShellProps) {
   const [showEnquiryModal, setShowEnquiryModal] = useState(false);
   const [showMerittoModal, setShowMerittoModal] = useState(false);
   const [merittoModalPayload, setMerittoModalPayload] = useState<MerittoModalPayload | null>(null);
-  const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
 
   // On the Ph.D. pages every form button (the phone menu's Enquire Now included) opens the Desk's form.
@@ -426,10 +421,6 @@ export default function AppShell({ children, footer }: { children: ReactNode; fo
     setShowMerittoModal(false);
     setMerittoModalPayload(null);
   };
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   useEffect(() => {
     // Navigation transition and scroll position restore handled by Next.js natively
@@ -466,6 +457,7 @@ export default function AppShell({ children, footer }: { children: ReactNode; fo
 
       <AppShellContent
         footer={footer}
+        buildYear={buildYear}
         openApplyModal={openApplyModal}
         openMerittoModal={openMerittoModal}
         showEnquiryModal={showEnquiryModal}

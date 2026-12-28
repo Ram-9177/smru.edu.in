@@ -1,8 +1,8 @@
 "use client";
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
-import useOpenApply from "../hooks/useOpenApply";
-import { FaLayerGroup, FaInfoCircle } from "@/components/icons";
+import { useOpenApply } from "@/context/ApplyModalContext";
+import { FaInfoCircle } from "@/components/icons";
 import abstractHeroBg from "../assets/abstract-hero-bg.webp";
 import { resolveAssetSrc } from "@/lib/shared/media";
 import UniversitySectionHeader from "../components/UniversitySectionHeader";
@@ -10,7 +10,6 @@ import { BigNumberGrid, PillBand } from "../components/InfographicSections";
 import { useCmsState } from "@/lib/developer/useCmsState";
 import { getAcademicSchools } from "@/lib/developer/academic-schools";
 import { LinkGridSection } from "@/components/seo/PageSections";
-import { LOCATION_LINKS, TRUST_LINKS } from "@/lib/seo/info-pages";
 import { SHOW_PUBLIC_SEO_SECTIONS } from "@/lib/seo/visibility";
 import {
   ADMISSIONS_CONTENT_LAST_UPDATED,
@@ -24,7 +23,10 @@ import {
 import CourseLock from "@/components/CourseLock";
 import { getKnownSchoolLandingPath } from "@/lib/shared/school-landing";
 
-const sortByName = (a, b) => (a.name || "").localeCompare(b.name || "");
+type ListedProgram = { name: string; path: string };
+type SchoolCatalog = Record<"ug" | "pg" | "diploma" | "phd", ListedProgram[]>;
+
+const sortByName = (a: ListedProgram, b: ListedProgram) => (a.name || "").localeCompare(b.name || "");
 
 export default function Schools() {
   const { state } = useCmsState({ useOverlay: true });
@@ -42,8 +44,8 @@ export default function Schools() {
   const activeLandingPath = activeSchool ? getKnownSchoolLandingPath(activeSchool.slug) : null;
 
   const groupedPrograms = useMemo(() => {
-    if (!activeSchool) return { ug: [], pg: [], diploma: [], phd: [] };
-    const catalog = { ug: [], pg: [], diploma: [], phd: [] };
+    const catalog: SchoolCatalog = { ug: [], pg: [], diploma: [], phd: [] };
+    if (!activeSchool) return catalog;
 
     (activeSchool.departments || []).forEach((dept) => {
       const deptSlug = safeSlug(dept.slug, dept.name);
@@ -56,13 +58,11 @@ export default function Schools() {
         });
       });
     });
-    Object.keys(catalog).forEach((key) => {
-      catalog[key].sort(sortByName);
-    });
+    Object.values(catalog).forEach((list) => list.sort(sortByName));
     return catalog;
   }, [activeSchool]);
 
-  const groups = [
+  const groups: { key: keyof SchoolCatalog; label: string }[] = [
     { key: "ug", label: "Undergraduate Programs" },
     { key: "pg", label: "Postgraduate Programs" },
     { key: "diploma", label: "Diploma / Certificate" },

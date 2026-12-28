@@ -20,15 +20,3 @@ export const trackConversion = (conversionLabel?: string, value?: number) => {
   }
 };
 
-/**
- * Tracks a custom event in dataLayer/gtag
- */
-export const trackCustomEvent = (action: string, category: string, label?: string, value?: number) => {
-  if (typeof window !== "undefined" && (window as any).gtag) {
-    (window as any).gtag("event", action, {
-      event_category: category,
-      event_label: label,
-      value: value,
-    });
-  }
-};

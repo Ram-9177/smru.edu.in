@@ -27,7 +27,7 @@ const EXTERNAL_FALLBACK_BY_SLUG: Record<string, string> = {
 export default function PartnerIframePage({ slug }: { slug: string }) {
   const cmsPartners = useCmsPartners();
   const [isIframeLoaded, setIsIframeLoaded] = useState(false);
-  const { iframeRef, iframeHeight, handleIframeLoad, iframeScrolling, hasDynamicHeight } = useIframeAutoHeight(1200);
+  const { iframeRef, iframeHeight, handleIframeLoad, iframeScrolling } = useIframeAutoHeight(1200);
 
   const partner = useMemo(() => {
     const key = (slug || "").toLowerCase();

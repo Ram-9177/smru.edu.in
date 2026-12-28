@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element */
+ 
 "use client";
 
 import dynamic from "next/dynamic";
@@ -17,7 +17,6 @@ import {
   FaVolumeUp,
 } from "@/components/icons";
 import {
-  CAMPUS_TOUR_INTRO_LOCATION,
   CAMPUS_TOUR_LANGUAGES,
   CAMPUS_TOUR_LOCATION_MAP,
   CAMPUS_TOUR_LOCATIONS,

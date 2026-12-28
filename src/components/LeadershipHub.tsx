@@ -1,6 +1,4 @@
-// @ts-nocheck
 "use client";
-// src/components/LeadershipHub.jsx
 import React from "react";
 import Link from "next/link";
 
@@ -8,7 +6,6 @@ import Link from "next/link";
 import founderImg from "../assets/kvk.webp";
 import bharathiImg from "../assets/Bharathi.webp";
 import harshaImg from "../assets/harsha.webp";
-import vcImg from "../assets/vc.webp";
 import indrajaImg from "../assets/indraja.webp";
 import induImg from "../assets/indu.webp";
 import { resolveAssetSrc } from "@/lib/shared/media";

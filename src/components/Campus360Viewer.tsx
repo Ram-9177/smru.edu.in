@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element */
+ 
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
@@ -71,7 +71,6 @@ export default function Campus360Viewer({ panorama, onMarkerClick, isAutoRotatin
   const loadPanorama = useCallback(async (
     viewer: Viewer,
     nextPanorama: Campus360ViewerProps["panorama"],
-    transition: boolean,
   ) => {
     const requestId = ++loadRequestRef.current;
     setError(false);
@@ -224,7 +223,7 @@ export default function Campus360Viewer({ panorama, onMarkerClick, isAutoRotatin
           if (targetPointId) onMarkerClickRef.current?.(targetPointId);
         });
 
-        void loadPanorama(viewer, panoramaRef.current, false);
+        void loadPanorama(viewer, panoramaRef.current);
       } catch (err) {
         console.error("[Campus360Viewer] Mount error:", err);
         setLoading(false);
@@ -252,7 +251,7 @@ export default function Campus360Viewer({ panorama, onMarkerClick, isAutoRotatin
   useEffect(() => {
     const viewer = viewerRef.current;
     if (isFlatImage || !viewer || loadedPanoramaRef.current === panorama.src) return;
-    void loadPanorama(viewer, panorama, true);
+    void loadPanorama(viewer, panorama);
   }, [isFlatImage, loadPanorama, panorama]);
 
   // Handle custom auto-rotation animation frame loop
@@ -283,7 +282,7 @@ export default function Campus360Viewer({ panorama, onMarkerClick, isAutoRotatin
       active = false;
       cancelAnimationFrame(animationFrameId);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [autoRotate, isFlatImage, panorama]);
 
   if (isFlatImage) {

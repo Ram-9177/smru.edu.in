@@ -1,6 +1,5 @@
 import type { SeoFaqItem } from "@/lib/seo/schema";
 import {
-  ADMISSIONS_SESSION,
   PHD_ADMISSIONS_STATUS_MESSAGE,
   PHD_APPLICATIONS_END,
   PHD_APPLICATIONS_OPEN,

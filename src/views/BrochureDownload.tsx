@@ -2,7 +2,7 @@
 import React from "react";
 import Link from "next/link";
 import { FaDownload, FaFilePdf, FaHome, FaArrowLeft } from "@/components/icons";
-import useOpenApply from "../hooks/useOpenApply";
+import { useOpenApply } from "@/context/ApplyModalContext";
 import { SITE_CONTACT, SITE_CTA_LINKS } from "@/lib/shared/site-constants";
 
 export default function BrochureDownload() {

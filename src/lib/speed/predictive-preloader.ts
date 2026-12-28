@@ -167,8 +167,6 @@ export function initPredictiveNavigation(router?: { prefetch: (url: string) => v
 
   injectSpeculationRules();
 
-  let idleHandle: number;
-
   const handleInteraction = (event: Event) => {
     const rawTarget = event.target as Node | null;
     if (!rawTarget) return;
@@ -212,7 +210,7 @@ export function initPredictiveNavigation(router?: { prefetch: (url: string) => v
 
   // Background idle pre-warming on initial landing
   const requestIdle = window.requestIdleCallback?.bind(window) || ((cb) => window.setTimeout(cb, 800));
-  idleHandle = requestIdle(() => {
+  const idleHandle = requestIdle(() => {
     // Warm up top universal brand and visual assets
     predictivePrefetch("/");
   });
