@@ -13,6 +13,13 @@ history. Each entry: what changed, why, what was verified, what was deliberately
 - The PDF is the scan as received; only its document title and author were set. Names follow the order's spelling.
 - Left out because it was not supplied: action plan, activity calendar, safety audits, anonymous reporting channel.
 
+## 2026-12-28 — Exact duplicate files removed (branch `chore/remove-duplicate-files`)
+
+- 4,892 files (542 MB) under `src/360/`, `src/Audio/`, `src/Law_Brouchers/`, `src/Partners - Codes/` and `src/assets/` were
+  byte for byte the same as a file in `public/`, and nothing read them. The `public/` copies stay; the website is unchanged.
+- Kept: everything the site imports, `src/assets/fonts/`, and 709 files with no copy in `public/` (`PROJECT.md` §9).
+- Git history still holds the removed files, so this makes a checkout smaller, not the full history.
+
 ## 2026-12-26 — Google Tag Manager removed (branch `fix/remove-google-tag-manager`)
 
 - Asked for by the owner. The only Tag Manager container on the site was Carebridge's own, `GTM-PKMPP9LN`, in the partner page
