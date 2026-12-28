@@ -212,6 +212,7 @@ export const INFO_PAGES: InfoPageConfig[] = [
           ["Establishment Act", "Published", "Registrar Office", "/approvals-recognitions"],
           ["UGC 2(f) Recognition", "Published", "Registrar Office", "/ugc-disclosure"],
           ["UGC Proforma for State Private Universities", "Published", "Registrar Office", "/mandatory-disclosure/ugc-proforma"],
+          ["Nasha Mukt (Drug-Free) Campus Committee", "Published", "Registrar Office", "/nasha-mukt-campus"],
           ["Entrance Exam Updates", PHD_ENTRANCE_NOTE, "Admissions Office", "/exam-notification"],
           [`Ph.D. Admissions ${PHD_SESSION_LABEL}`, PHD_APPLICATIONS_OPEN ? "Published / Applications open" : "Published / Applications closed", "Research Office", "/phd-admissions"],
           ["Fee Structure", "Admissions Counselling Confirmation", "Admissions Office", "/fee-structure"],

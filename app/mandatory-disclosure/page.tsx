@@ -41,6 +41,7 @@ export default function MandatoryDisclosure() {
         { name: "Registrar", status: "Published", link: "/contact" },
         { name: "Finance Officer", status: "Published", link: "/contact" },
         { name: "Governing Body Minutes", status: "Published", link: "/about#governing-body-minutes" },
+        { name: "Nasha Mukt Campus Committee", status: "Published", link: "/nasha-mukt-campus" },
       ]
     },
     {

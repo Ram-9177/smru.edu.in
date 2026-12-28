@@ -18,6 +18,7 @@ const RECORDS = [
   "src/data/developer/",
   "src/data/events.ts",
   "src/data/governance-minutes.ts",
+  "src/data/nasha-mukt-campus.ts",
   "src/data/phd-notice.ts",
   "src/data/ugc-proforma.ts",
   "src/lib/developer/",
