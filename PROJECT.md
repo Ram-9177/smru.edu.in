@@ -112,12 +112,11 @@ src/ — facts and rules (the sources of truth, §4)
                   (catalogue) and useLiveCms (cms-data.json, normally a placeholder); useDeveloperCms is the dashboard. The
                   static seed is a frozen inventory — do not update it for route changes (§9).
 
-src/ — binary and archive trees (known debt, §9)
-  assets/         Webpack-imported images: only the root files and partner-logos/ are imported (24 distinct .webp
-                  files). Law/, Building Images/, Campusimages/, Files/ and the .png/.jpg originals are unreferenced.
+src/ — bundled files
+  assets/         Webpack-imported images: the root .webp files and partner-logos/. Keep only what the site imports.
                   fonts/ is in use: the site's 11 font files and their licence (§6).
-  360/, Audio/, Law_Brouchers/, "Partners - Codes"/, "Syllabus For SMCET"/
-                  Archives of originals, ~800 MB, read by nothing. Do not add to them.
+                  The old archive folders (360, Audio, Law_Brouchers, Partners - Codes, Syllabus For SMCET) were removed on
+                  28-29 December 2026; git history before that keeps them. Do not store originals in src/.
 ```
 
 ### Naming
@@ -619,8 +618,6 @@ Deliberately not fixed yet. Each has an owner decision attached; do not "fix" th
 
 | Item | State | Decision needed |
 |---|---|---|
-| `src/360/`, `src/Audio/`, `src/Law_Brouchers/`, `src/Partners - Codes/`, `src/Syllabus For SMCET/` | ~800 MB of originals and byte-identical duplicates of `public/` trees, read by nothing | Move originals to LFS/external storage or delete; keep `public/` as the single served copy. Requires confirming where the master files live. |
-| `src/assets/` | 114 of 138 files never imported (~105 MB) | Prune to the 24 imported `.webp` files and `fonts/` after the decision above. |
 | `scratch/Care_Bridge/` (untracked, 258 MB, its own `.git`) | a copy of Carebridge's site export; the source of truth is the partner's delivery (last: `~/Downloads/v9/V6 - latest`, synced 17 Sep 2026) | Delete the scratch copy; keep exports outside the repo and re-run `npm run partners:carebridge` when a new one arrives. |
 | `public/assets/campus_video.{mp4,webm}` (81 MB) and ~30 unreferenced files; `public/images/` duplicates, including `hero-campus.jpg` and `nursing_hero.png` (1.2 MB), replaced by `public/assets/nursing-hero-*.webp` | shipped, unreferenced | Delete once confirmed no external link depends on them. |
 | `src/components/developer/` + `src/lib/developer/` | local CMS with no route; every page still asks for `/cms-data.json` once so an uploaded file can override content (the deployed file is a placeholder); `src/data/developer/static-seed.ts` is a frozen inventory | Decide whether the CMS returns as a local tool or is removed, which would also drop that request. |
