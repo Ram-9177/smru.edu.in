@@ -13,12 +13,13 @@ history. Each entry: what changed, why, what was verified, what was deliberately
 - The PDF is the scan as received; only its document title and author were set. Names follow the order's spelling.
 - Left out because it was not supplied: action plan, activity calendar, safety audits, anonymous reporting channel.
 
-## 2026-12-28 — Exact duplicate files removed (branch `chore/remove-duplicate-files`)
+## 2026-12-29 — Unused archive files removed (branch `chore/remove-duplicate-files`)
 
-- 4,892 files (542 MB) under `src/360/`, `src/Audio/`, `src/Law_Brouchers/`, `src/Partners - Codes/` and `src/assets/` were
-  byte for byte the same as a file in `public/`, and nothing read them. The `public/` copies stay; the website is unchanged.
-- Kept: everything the site imports, `src/assets/fonts/`, and 709 files with no copy in `public/` (`PROJECT.md` §9).
-- Git history still holds the removed files, so this makes a checkout smaller, not the full history.
+- Asked for by the owner: every file under `src/360/`, `src/Audio/`, `src/Law_Brouchers/`, `src/Partners - Codes/`,
+  `src/Syllabus For SMCET/` and `src/assets/` that the site does not import. 5,601 files, 886 MB.
+- 4,892 of them were byte for byte the same as a file in `public/`, which stays; 709 had no other copy in the repository.
+- Kept: everything the site imports and `src/assets/fonts/`. Nothing in `public/` was touched.
+- Git history still holds all of them, so any file can be brought back: `git checkout 275a655 -- "<path>"`.
 
 ## 2026-12-26 — Google Tag Manager removed (branch `fix/remove-google-tag-manager`)
 
