@@ -1,15 +1,12 @@
-// @ts-nocheck
 "use client";
 import React, { useCallback, useEffect, useState, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import { usePathname, useRouter } from "next/navigation";
-import { ADMISSIONS_YEAR, PARTNER_HIDDEN_STICKY_ROUTES, PHD_APPLY_URL, PHD_SESSION_LABEL, SITE_CTA_LINKS, isPhdFormPage } from "@/lib/shared/site-constants";
+import { ADMISSIONS_YEAR, PARTNER_HIDDEN_STICKY_ROUTES, PHD_APPLY_URL, PHD_SESSION_LABEL, SITE_CTA_LINKS, isPhdFormPage , UGC_PROFORMA_PATH, UGC_PROFORMA_YEAR_LABEL } from "@/lib/shared/site-constants";
 import { FaLayerGroup } from "@/components/icons";
-import { useOpenApply } from "../context/ApplyModalContext";
 import { getSeoAuthorityPage } from "@/lib/seo/authority-map";
-import { UGC_PROFORMA_PATH, UGC_PROFORMA_YEAR_LABEL } from "@/lib/shared/site-constants";
 import { predictivePrefetch } from "@/lib/speed/predictive-preloader";
 
 // The Schools menu needs the whole course catalogue and opens only on hover from 1024 px up, so it is a separate
@@ -28,8 +25,7 @@ const Navbar = ({
   isOpen?: boolean,
   toggleMenu?: () => void
 } = {}) => {
-  const openApply = useOpenApply();
-  const [activeMenu, setActiveMenu] = useState(null); // 'schools' or null
+  const [activeMenu, setActiveMenu] = useState<"schools" | "admissions" | null>(null);
   const [activeSchoolSlug, setActiveSchoolSlug] = useState(""); // "" until a school is pointed at: the first one shows
   const router = useRouter();
   const pathname = usePathname();

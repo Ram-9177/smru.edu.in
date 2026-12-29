@@ -4,7 +4,6 @@ import Link from "next/link";
 import CourseLock from "@/components/CourseLock";
 import {
   FaSearch,
-  FaFilter,
   FaLayerGroup,
   FaUniversity,
   FaUserGraduate,
@@ -13,12 +12,11 @@ import {
   FaInfoCircle,
   FaArrowRight,
   FaLightbulb,
-  FaBookOpen,
   FaGlobeAmericas,
   FaAward,
 } from "@/components/icons";
 import { motion, AnimatePresence } from "framer-motion";
-import useOpenApply from "../hooks/useOpenApply";
+import { useOpenApply } from "@/context/ApplyModalContext";
 import abstractHeroBg from "../assets/education-pattern.webp";
 import RelatedLinks from "@/components/seo/RelatedLinks";
 import { resolveAssetSrc } from "@/lib/shared/media";
@@ -48,26 +46,20 @@ export default function AcademicStructure() {
   const [filterLevel, setFilterLevel] = useState("All");
 
   const flattenedPrograms = useMemo(() => {
-    let list = [];
-    
-    schoolSource.forEach((school) => {
-      school.departments?.forEach((dept) => {
-        dept.programs?.forEach((prog) => {
-          const category = detectProgramCategory(prog, { uppercase: true });
-          list.push({
-            schoolName: school.name,
-            schoolSlug: safeSlug(school.slug, school.name),
-            deptName: dept.name,
-            deptSlug: safeSlug(dept.slug, dept.name),
-            progName: prog.name,
-            progSlug: safeSlug(prog.slug, prog.name),
-            level: prog.level,
-            category: category,
-          });
-        });
-      });
-    });
-    return list;
+    return schoolSource.flatMap((school) =>
+      (school.departments || []).flatMap((dept) =>
+        (dept.programs || []).map((prog) => ({
+          schoolName: school.name,
+          schoolSlug: safeSlug(school.slug, school.name),
+          deptName: dept.name,
+          deptSlug: safeSlug(dept.slug, dept.name),
+          progName: prog.name,
+          progSlug: safeSlug(prog.slug, prog.name),
+          level: prog.level,
+          category: detectProgramCategory(prog, { uppercase: true }),
+        }))
+      )
+    );
   }, [schoolSource]);
 
   const filtered = useMemo(() => {
@@ -265,7 +257,7 @@ export default function AcademicStructure() {
                 <tbody className="divide-y divide-slate-100">
                   <AnimatePresence mode="popLayout">
                     {filtered.length > 0 ? (
-                      filtered.map((item, idx) => (
+                      filtered.map((item) => (
                         <motion.tr 
                           key={`${item.schoolSlug}-${item.deptSlug}-${item.progSlug}`}
                           layout

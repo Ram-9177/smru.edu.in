@@ -22,7 +22,7 @@ Telangana Ordinance No. 2 of 2025 and Telangana Act No. 10 of 2026.
 
 | | |
 |---|---|
-| Stack | Next.js 15 App Router, React 19, TypeScript (non-strict), Tailwind 3.4 |
+| Stack | Next.js 15 App Router, React 19, TypeScript (strict), Tailwind 3.4 |
 | Output | **Static export** (`next.config.mjs`: `output: "export"`, `trailingSlash: true`). No Node server in production. |
 | Hosting | Apache. Deploy `out/` **together with** `public/.htaccess` (redirects, headers, caching, 404). |
 | Node | 20 (`.nvmrc`, CI). `package.json` declares `engines.node >= 20`. |
@@ -88,7 +88,7 @@ src/ — app-facing code
                   what it imports directly (tested: no catalogue, tour or SEO tables). Footer data is picked in
                   app/layout.tsx; SchoolsMegaMenu.tsx (the desktop Schools menu) loads on demand.
     SchoolViews.tsx  The three school views, one download each. next/dynamic splits only from client components.
-  context/, hooks/  ApplyModalContext (Meritto/CTPL apply flow), useOpenApply, useIframeAutoHeight.
+  context/, hooks/  ApplyModalContext (Meritto/CTPL apply flow, with useOpenApply and useApplyModal), useIframeAutoHeight.
   styles/globals.css  The only stylesheet. House classes in @layer components (.smru-*, .cut-corner-*).
   lib/speed/predictive-preloader.ts  Per-route asset preload lists.   lib/campus-360/texture-cache.ts  Panorama cache.
 
@@ -206,8 +206,9 @@ and CI, not in `check`); **audit** = the release audit; *(convention)* = reviewe
     colours: `#0d315c` navy, `#019e6e` green, `#ffaf3a` amber, `#f8fbff` surface. Fonts via the
     `next/font/local` variables (`--font-inter`, `--font-outfit`, `--font-cinzel`), never `next/font/google` (§6).
     Icons come from `@/components/icons`, never from `react-icons`, which ships every icon used anywhere on every
-    page (tested). Don't add `// @ts-nocheck` (10 legacy files
-    still carry it) or a second stylesheet.
+    page (tested). Don't add `// @ts-nocheck` (tested) or a second
+    stylesheet. Never print the clock while a page loads (`new Date()` in the markup): the page was built earlier, so
+    the text differs and React reports an error. Read it in `useEffect`, as `MobileMenu` does for the year.
 
 ### Programme pages (`/schools/{school}/{dept}/{programme}/`)
 
@@ -487,19 +488,18 @@ uploads the checklist and gates reports as the `frontend-audit` artifact. CI is 
 audit. On pull requests and `main` the job reports as "Build, lint audit, and SEO sanity checks", the check `main`
 requires (§8); on a year branch it reports as "Year branch check", so it can neither block a pull request nor pass it. Lint warnings do not fail; there are none.
 
-### Publishing `main` to cPanel
+### Publishing `main` to the live site
 
-The `deploy` job of the same workflow runs after every check has passed, for `main` only. It builds the same commit and
-runs `npm run deploy:cpanel` (`scripts/deploy-cpanel.sh`): `_next/` first, pages and assets next, `.htaccess` last. It
-sends only files whose content changed, deletes nothing on the server, and refuses a target that has no `index.html`.
-A run for a commit that is no longer the tip of `main` sends nothing, so a slow run cannot publish an older site.
-After a live run it checks the home page is this build, `/admissions/`, a 404 and the `www` redirect.
+The `deploy` job of the same workflow runs after every check has passed, for `main` only. **It is on since 27 December
+2026: merging into `main` publishes the site**, in about 11 minutes. It builds the same commit and sends it by FTP
+(`scripts/deploy-ftp.sh`, set up in `docs/deploy-ftp.md`), or over SSH (`scripts/deploy-cpanel.sh`) when no FTP login is
+set. Both send only files whose content changed and delete nothing on the server. A run for a commit that is no longer the
+tip of `main` sends nothing, so a slow run cannot publish an older site. After a live run it checks the live site.
 
-- **Off by default.** Pushes to `main` publish only when the repository variable `CPANEL_DEPLOY` is `on`. From then on,
-  merging into `main` publishes the site.
+- **Switch:** the repository variable `CPANEL_DEPLOY`. Any value but `on` stops publishing on merge.
 - **By hand:** Actions → SEO Hardening CI → Run workflow on `main`. The default is a dry run, which lists the changes.
-- **Secrets** (environment `production`): `CPANEL_SSH_KEY`, `CPANEL_KNOWN_HOSTS`, `CPANEL_HOST`, `CPANEL_USER`,
-  `CPANEL_PATH` (the document root). Optional variable `CPANEL_PORT`. The repository is public: never commit them.
+- **Secrets** (environment `production`): `FTP_HOST`, `FTP_USER`, `FTP_PASSWORD`; for SSH `CPANEL_SSH_KEY`,
+  `CPANEL_KNOWN_HOSTS`, `CPANEL_HOST`, `CPANEL_USER`, `CPANEL_PATH`. The repository is public: never commit them.
 - **Undo:** revert the PR; the next run publishes the previous site.
 
 ### What each gate protects
@@ -507,9 +507,9 @@ After a live run it checks the home page is this build, `/admissions/`, a 404 an
 | Gate | Fails when |
 |---|---|
 | `scripts/seo-guard.js` (45 named checks) | an architecture invariant is broken: naming standard, bridge sentence, single root `.md` with its required sections, root allowlist, no stray scripts, `app/` holds only route files, no `loading.tsx`, no `redirect()` in pages, JSON-LD only via `<StructuredData>` with `-schema` ids, shells use the lib `buildRedirectMetadata`, sitemap index shape, guarded `.htaccess` rules, Course schema plumbing, programme-page standard, health-allied profiles, AI-crawler robots policy. Change a guarded string → update the guard **in the same commit** and say so. |
-| `tsc --noEmit` | type errors (tsconfig is non-strict). CI runs it before `build` on a fresh checkout, so it must not depend on generated files: image modules are declared in `src/types/images.d.ts`. To reproduce CI locally: `mv next-env.d.ts /tmp && npm run typecheck; mv /tmp/next-env.d.ts .` |
+| `tsc --noEmit` | type errors (tsconfig is strict, unused code included). CI runs it before `build` on a fresh checkout, so it must not depend on generated files: image modules are declared in `src/types/images.d.ts`. To reproduce CI locally: `mv next-env.d.ts /tmp && npm run typecheck; mv /tmp/next-env.d.ts .` |
 | `node --test tests/*.test.mjs` | route-collision sets drift, JSON-LD escaping breaks, developer route reappears, crawl gates or visual-audit registries misbehave, an admission year or the Ph.D. status is typed by hand, a font is fetched from another server or its file is missing, the check name `main` requires changes, the page shell imports heavy data, an icon differs from react-icons, published CMS content is misread, a brochure downloads twice, a partner loading screen never ends |
-| `next lint` | ESLint errors (`next/core-web-vitals`); `<a>` for internal routes is an error |
+| `next lint` | ESLint errors (`next/core-web-vitals` plus the rules in `.eslintrc.json`; the archive folders under `src/` are left out); `<a>` for internal routes is an error |
 | `next build` | any route fails to prerender; also re-runs type and lint checks. It needs no network. |
 | `redirects:check` | `REDIRECT_MAP.csv` stale; Apache row without rule; rule without row; shell without Apache 301; shell targeting `/` |
 | `audit:checklist -- ci --strict` | any of 19 release blockers > 0: broken internal links or hashes, duplicate ids, invalid/duplicate JSON-LD, missing assets, unsafe link schemes, secrets or credentials in source or bundle, source maps, unexpected or unsafe-SVG public files, debug routes, developer bundles, non-production metadata |
@@ -644,13 +644,14 @@ Updated by the loop (§8 step 7). Facts a reader needs today; history is in `doc
 | Status date | 28 December 2026 |
 | Release Decision | **PASS** — `npm run verify` green at the head of `site/2026-27`, merged into `main` on 17 December 2026; deploy `out/` + `public/.htaccess` |
 | Branches | Three long-lived branches: `main`; `site/2025-26`, the existing 2025-26 site as it is live, kept aside (do not commit to it); `site/2026-27`, where the 2026-27 website is built from that code (its work starts from this branch, not from `main`, §8 step 1) and is merged into `main` by pull request (first on 17 December 2026). Every other branch is temporary and deleted after its PR merges. The redesigned 2026-27 site itself is not built yet. |
-| `main` | The university website. Since 17 December 2026 it carries the `site/2026-27` content: Admissions 2027, the Ph.D. Winter Session 2026–27, the UGC proforma page and the Governing Body minutes. CI runs on it and publishes it to cPanel once the connection is set up (§7); publishing is off until then (the deploy job was skipped on the last runs), so the live server still shows what was last uploaded by hand. Protected: pull request and green CI required (§8). A build downloads nothing, and a year-branch run has its own check name, so neither Google nor a duplicate run can hold up a pull request (§6, §7). |
+| `main` | The university website. Since 17 December 2026 it carries the `site/2026-27` content: Admissions 2027, the Ph.D. Winter Session 2026–27, the UGC proforma page and the Governing Body minutes. CI runs on it and publishes it to the live site by FTP on every merge, since 27 December 2026 (§7). Protected: pull request and green CI required (§8). A build downloads nothing, and a year-branch run has its own check name, so neither Google nor a duplicate run can hold up a pull request (§6, §7). |
 | Open PRs | none. |
 | UGC proforma | The 2026–27 submission to the UGC (17 December 2026) is published at `/mandatory-disclosure/ugc-proforma/` exactly as filed, personal details included (the owner's decision, 17 December 2026): complete file and 26 parts, with a searchable text layer. |
 | Nasha Mukt campus | `/nasha-mukt-campus/` publishes the committee constituted on 15 December 2026 and its signed order. The action plan, activity calendar, safety audit reports and anonymous reporting channel the order asks for are awaited (`docs/seo/needs-input.md`). |
 | Ph.D. programmes | `/phd-admissions/` lists the 18 programmes of the university's admission form (`PHD_PROGRAMMES` in `src/data/phd-notice.ts`, 25 December 2026). ONE Desk's Ph.D. form must offer the same options. |
 | Admission year | `site/2026-27` markets Admissions 2027 and the 2027-28 session, and the Ph.D. Winter Session 2026–27 (January cycle, notification of 16 December 2026), applications open; `main` follows it since 17 December 2026; `site/2025-26` still says 2026. Artwork, partner pages and the apply portal that show an older year are in `docs/seo/needs-input.md`. |
-| Gates at head | seo-guard 45/45 · tests 139 passed, 4 skipped · typecheck clean · lint 0 errors, 0 warnings · build 279 routes · redirects:check ok (222 Apache rows, 47 shells, 0 without a 301, 0 homepage targets) · audit:checklist pass · seo:gates pass (4 warnings: 71 programme answers under 40 words, 59 descriptions under 120 chars, 1 page with `lang` not `en`, 1 page with a keywords meta) · seo:facts 29/29 · `npm audit --audit-level=critical` pass, production 0 vulnerabilities |
+| Gates at head | seo-guard 45/45 · tests 141 passed, 4 skipped · typecheck clean · lint 0 errors, 0 warnings · build 279 routes · redirects:check ok (222 Apache rows, 47 shells, 0 without a 301, 0 homepage targets) · audit:checklist pass · seo:gates pass (4 warnings: 71 programme answers under 40 words, 59 descriptions under 120 chars, 1 page with `lang` not `en`, 1 page with a keywords meta) · seo:facts 29/29 · `npm audit --audit-level=critical` pass, production 0 vulnerabilities |
+| Code quality | Since 28 December 2026 every source file is checked by strict TypeScript, unused code fails the type check, and ESLint also checks import order, import cycles and common mistakes. `src/types/academic.ts` describes the course catalogue the pages read. |
 | Header and section bar | The header's height is set once, in `globals.css` (`--site-header-full` for the space it takes at the top, `--site-header` for what stays while scrolling). Sticky bars and `#section` offsets use these, never a typed number. Section bars use `src/components/SectionNav.tsx`; wide tables carry `.table-stack` and `data-label` so they read as cards on phones. |
 | Last structural change | A page downloads only what it shows. The shell around every page no longer carries the course catalogue, the CMS seed, the campus tour or SEO tables; the desktop Schools menu, the school views and the tour data load on demand; icons are one file each; the heaviest images were re-encoded. Script on the median page 206 → 134 KB (gzip), of which Next and React are about 100 KB. Rendered text, links, headings, JSON-LD and meta are unchanged on every page. |
 | Previous structural change | The landing intro (`src/components/LandingIntro.tsx`, mounted in `AppShell`) plays once per browser session on `/` only, is skipped for reduced motion and hidden tabs, and always ends within 1.6 s. The home page preloads its hero image per viewport. `/explore` media is no longer fetched in the background. Iframe height messages are accepted only from the frame and origin that own them. This code was already live; it had never been committed. |

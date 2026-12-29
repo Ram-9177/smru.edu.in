@@ -254,7 +254,6 @@ export const buildDepartmentComparisonFaqs = (school: AcademicEntity, department
 };
 
 export const buildProgramComparisonFaqs = (
-  school: AcademicEntity,
   department: AcademicEntity,
   program: AcademicEntity
 ) => {

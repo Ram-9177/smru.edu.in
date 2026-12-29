@@ -21,8 +21,7 @@ import {
   FaUsers,
 } from "@/components/icons";
 // MerittoWidget removed for NPF widget
-import useOpenApply from "@/hooks/useOpenApply";
-import { useApplyModal } from "@/context/ApplyModalContext";
+import { useApplyModal, useOpenApply } from "@/context/ApplyModalContext";
 import { lawCareerPaths, lawFacilities, lawHighlights, lawProgrammes } from "@/data/law";
 import { getLawBrochureDownloadUrl, getLawBrochureFileName } from "@/data/law-brochures";
 import { SITE_CONTACT, SITE_CTA_LINKS } from "@/lib/shared/site-constants";

@@ -11,7 +11,7 @@ const levelFromProgramType = (programType?: Program["programType"]) => {
 };
 
 const partnerCodesFromProgram = (program?: Program) =>
-  (Array.isArray(program?.trainingPartnerAssigned) ? program?.trainingPartnerAssigned : [])
+  (Array.isArray(program?.trainingPartnerAssigned) ? program.trainingPartnerAssigned : [])
     .map((code) => String(code || "").toUpperCase().trim())
     .filter(Boolean);
 
@@ -107,21 +107,21 @@ export const syncAcademicSchoolsWithCms = (baseSchools: any[] = [], cmsSchools: 
 
   return cmsSchools.map((school) => {
     const baseSchool = baseByKey.get(getAcademicMatchKey(school));
-    const baseDepartments = baseSchool?.departments || [];
+    const baseDepartments: any[] = baseSchool?.departments || [];
     const baseDeptByKey = new Map<string, any>(baseDepartments.map((department) => [getAcademicMatchKey(department), department]));
 
     return {
       ...(baseSchool || {}),
       ...school,
-      departments: (school.departments || []).map((department) => {
+      departments: (school.departments || []).map((department: any) => {
         const baseDepartment = baseDeptByKey.get(getAcademicMatchKey(department));
-        const basePrograms = baseDepartment?.programs || [];
+        const basePrograms: any[] = baseDepartment?.programs || [];
         const baseProgramByKey = new Map<string, any>(basePrograms.map((program) => [getAcademicMatchKey(program), program]));
 
         return {
           ...(baseDepartment || {}),
           ...department,
-          programs: (department.programs || []).map((program) => {
+          programs: (department.programs || []).map((program: any) => {
             const baseProgram = baseProgramByKey.get(getAcademicMatchKey(program));
             return {
               ...(baseProgram || {}),

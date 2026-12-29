@@ -1,7 +1,25 @@
 {
   "extends": "next/core-web-vitals",
+  "reportUnusedDisableDirectives": true,
+  "ignorePatterns": ["src/360/", "src/Audio/", "src/Law_Brouchers/", "src/Partners - Codes/", "src/Syllabus For SMCET/"],
   "rules": {
     "react/no-unescaped-entities": "off",
-    "@next/next/no-img-element": "off"
+    "@next/next/no-img-element": "off",
+    "eqeqeq": ["error", "smart"],
+    "import/first": "error",
+    "import/no-cycle": "error",
+    "import/no-duplicates": "error",
+    "no-console": ["error", { "allow": ["warn", "error"] }],
+    "no-constant-condition": "error",
+    "no-dupe-else-if": "error",
+    "no-dupe-keys": "error",
+    "no-self-compare": "error",
+    "no-unreachable": "error",
+    "no-unsafe-optional-chaining": "error",
+    "no-var": "error",
+    "prefer-const": "error",
+    "react/jsx-key": "error",
+    "react/jsx-no-target-blank": ["error", { "allowReferrer": true }],
+    "react/no-unstable-nested-components": "error"
   }
 }

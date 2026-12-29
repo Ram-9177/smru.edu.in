@@ -1,11 +1,9 @@
-// @ts-nocheck
 "use client";
 import React, { useState, useEffect, useMemo } from "react";
 import abstractHeroBg from "../assets/abstract-hero-bg.webp";
 import { resolveAssetSrc } from "@/lib/shared/media";
 import {
   CAREER_BENEFITS,
-  CAREER_OPENINGS,
   RECRUITMENT_NOTICE_META,
   VC_NOTIFICATION_DATA,
   REGISTRAR_NOTIFICATION_DATA,
@@ -18,10 +16,8 @@ import {
   FiAward,
   FiBookOpen,
   FiTrendingUp,
-  FiMapPin,
   FiMail,
   FiGlobe,
-  FiActivity,
   FiEdit3,
   FiUserCheck,
   FiBriefcase,
@@ -33,14 +29,10 @@ import {
   FiCheckCircle,
   FiClock,
   FiInfo,
-  FiExternalLink,
   FiEye,
-  FiChevronRight,
-  FiChevronDown,
   FiX,
   FiMaximize2,
   FiPaperclip,
-  FiCalendar,
   FiCheck,
   FiZoomIn,
   FiZoomOut,
@@ -91,13 +83,12 @@ export default function Careers() {
   const [adminSubTab, setAdminSubTab] = useState("registrar"); // 'registrar' | 'asst-registrar' | 'faculty'
   const [isPosterModalOpen, setIsPosterModalOpen] = useState(false);
   const [isPosterZoomed, setIsPosterZoomed] = useState(false);
-  const [selectedSchool, setSelectedSchool] = useState("all");
-  const [copiedEmail, setCopiedEmail] = useState(null);
+  const [copiedEmail, setCopiedEmail] = useState<string | null>(null);
 
   // Close modal on Escape key and prevent background scrolling
   useEffect(() => {
     if (!isPosterModalOpen) return;
-    const handleKeyDown = (e) => {
+    const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setIsPosterModalOpen(false);
         setIsPosterZoomed(false);
@@ -139,7 +130,7 @@ export default function Careers() {
     return () => window.removeEventListener("hashchange", handleHash);
   }, []);
 
-  const handleTabSwitch = (tab) => {
+  const handleTabSwitch = (tab: "vc" | "admin-faculty") => {
     setActiveTab(tab);
     if (typeof window !== "undefined") {
       const newHash = tab === "vc" ? "#vc" : "#registrar-faculty";
@@ -147,11 +138,15 @@ export default function Careers() {
     }
   };
 
-  const copyToClipboard = (email) => {
+  const copyToClipboard = (email: string) => {
     if (typeof navigator !== "undefined" && navigator.clipboard) {
-      navigator.clipboard.writeText(email);
-      setCopiedEmail(email);
-      setTimeout(() => setCopiedEmail(null), 2500);
+      navigator.clipboard.writeText(email).then(
+        () => {
+          setCopiedEmail(email);
+          setTimeout(() => setCopiedEmail(null), 2500);
+        },
+        () => {} // The browser refused: the address stays on the page to copy by hand.
+      );
     }
   };
 

@@ -1,11 +1,10 @@
 "use client";
 import React, { useMemo } from "react";
-import { notFound } from "next/navigation";
+import { notFound , useRouter, useParams } from "next/navigation";
 import Link from "next/link";
-import { useRouter, useParams } from "next/navigation";
 import { EDU_PARTNERS, getEduPartnerLandingUrl, getEduPartners } from "../data/edu-partners";
 import { getProgrammeFee, formatINR } from "../data/programme-fees";
-import useOpenApply from "../hooks/useOpenApply";
+import { useOpenApply } from "@/context/ApplyModalContext";
 import SchoolLayout from "../components/SchoolLayout";
 import { useCmsState } from "@/lib/developer/useCmsState";
 import { getAcademicSchools } from "@/lib/developer/academic-schools";
@@ -37,7 +36,7 @@ import { resolveAssetSrc } from "../lib/shared/media";
 import CampusLife360Section from "../components/CampusLife360Section";
 import MandatoryAttendanceNoticeButton from "../components/MandatoryAttendanceNoticeButton";
 
-const getProgramPositioning = (schoolSlug: string, progName: string) => {
+const getProgramPositioning = (schoolSlug: string) => {
   const slug = (schoolSlug || "").toLowerCase();
   if (slug.includes('rehabilitation')) {
     return {
@@ -257,7 +256,7 @@ export default function Program() {
               </p>
               {(prog.overview || !isPhd) && (
                 <p className="mt-4 text-[15px] text-slate-700 font-medium leading-[1.8]">
-                  {prog.overview || getProgramPositioning(school.slug, prog.name).overview}
+                  {prog.overview || getProgramPositioning(school.slug).overview}
                 </p>
               )}
             </div>
@@ -280,13 +279,13 @@ export default function Program() {
               <div>
                 <h4 className="text-[13px] font-black uppercase tracking-widest text-[#019e6e] mb-3">What Students Study</h4>
                 <p className="text-sm text-slate-600 leading-relaxed">
-                  {(isPhd && PHD_STUDY) || healthAlliedSeo?.study || getProgramPositioning(school.slug, prog.name).study}
+                  {(isPhd && PHD_STUDY) || healthAlliedSeo?.study || getProgramPositioning(school.slug).study}
                 </p>
               </div>
               <div>
                 <h4 className="text-[13px] font-black uppercase tracking-widest text-[#019e6e] mb-3">Learning Experience</h4>
                 <p className="text-sm text-slate-600 leading-relaxed">
-                  {(isPhd && PHD_EXPERIENCE) || prog.labs || prog.fieldExposure || healthAlliedSeo?.experience || getProgramPositioning(school.slug, prog.name).experience}
+                  {(isPhd && PHD_EXPERIENCE) || prog.labs || prog.fieldExposure || healthAlliedSeo?.experience || getProgramPositioning(school.slug).experience}
                 </p>
               </div>
             </div>

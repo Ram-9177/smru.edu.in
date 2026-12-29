@@ -52,13 +52,10 @@ export default function LandingIntro() {
       return;
     }
 
-    let timer1: NodeJS.Timeout;
-    let timer2: NodeJS.Timeout;
     let timer3: NodeJS.Timeout;
-    let fallbackTimer: NodeJS.Timeout;
 
     // Step 1: Display Welcome text, then transition to logo at 350ms
-    timer1 = setTimeout(() => {
+    const timer1 = setTimeout(() => {
       setPhase("logo");
     }, 350);
 
@@ -71,12 +68,12 @@ export default function LandingIntro() {
       }, 650);
     };
 
-    timer2 = setTimeout(() => {
+    const timer2 = setTimeout(() => {
       triggerCornerTransition();
     }, 750);
 
     // Hard fallback: Always complete within 1600ms max (recovering if any animation frame hangs)
-    fallbackTimer = setTimeout(() => {
+    const fallbackTimer = setTimeout(() => {
       setPhase("done");
     }, 1600);
 

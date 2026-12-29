@@ -4,6 +4,8 @@
 // the page shows the newest first. Files live in public/assets/ugc-proforma/<year>/ and are generated from the
 // signed scan (PROJECT.md §6); `pages` is the numbering printed in the submission, `pageCount` the pages in the file.
 
+import { UGC_PROFORMA_YEAR_LABEL } from "@/lib/shared/site-constants";
+
 export type ProformaGroup =
   | "Submission"
   | "Establishment"
@@ -38,8 +40,6 @@ export type ProformaSubmission = {
   complete: { href: string; pageCount: number; bytes: number };
   documents: ProformaDocument[];
 };
-
-import { UGC_PROFORMA_YEAR_LABEL } from "@/lib/shared/site-constants";
 
 const dir = "/assets/ugc-proforma/2026-27";
 

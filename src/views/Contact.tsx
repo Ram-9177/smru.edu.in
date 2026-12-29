@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React, { useEffect } from "react";
 import {
@@ -6,13 +5,11 @@ import {
   FaEnvelope,
   FaMapMarkerAlt,
   FaPhoneAlt,
-  FaShieldAlt,
   FaWhatsapp,
   FaClock,
   FaArrowRight,
 } from "@/components/icons";
-import Link from "next/link";
-import useOpenApply from "../hooks/useOpenApply";
+import { useOpenApply } from "@/context/ApplyModalContext";
 import abstractHeroBg from "../assets/abstract-hero-bg.webp";
 import { resolveAssetSrc } from "@/lib/shared/media";
 import { ADMISSIONS_SESSION, SITE_CONTACT, SITE_CTA_LINKS } from "@/lib/shared/site-constants";

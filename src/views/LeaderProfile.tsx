@@ -1,5 +1,4 @@
 "use client";
-// src/pages/LeaderProfile.jsx
 // ------------------------------------------------------------------
 // Detail page with no images. Uses `bio` if present, else falls back
 // to the short `about`. Optional sections (achievements/initiatives)
@@ -93,7 +92,7 @@ export default function LeaderProfile() {
               <article className="cut-corner-panel bg-white ring-1 ring-slate-200 p-6 shadow-sm">
                 <h2 className="text-xl font-bold text-[#0d315c]">Key Achievements</h2>
                 <ul className="mt-2 list-disc pl-5 space-y-2 text-slate-700">
-                  {leader.achievements.map((a, i) => (
+                  {leader.achievements.map((a: string, i: number) => (
                     <li key={i}>{a}</li>
                   ))}
                 </ul>

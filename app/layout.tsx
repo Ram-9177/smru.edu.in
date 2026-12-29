@@ -227,7 +227,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           `}
         </Script>
         <noscript>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
+          { }
           <img
             height="1"
             width="1"
@@ -245,7 +245,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Route-transition indicator. Replaces the loading.tsx boundaries, which in Next 15 static
             export put the fallback inside <main> and streamed the page into a hidden div. */}
         <NextTopLoader color="#019e6e" height={3} showSpinner={false} shadow={false} />
-        <AppShell footer={footer}>{children}</AppShell>
+        <AppShell buildYear={new Date().getFullYear()} footer={footer}>{children}</AppShell>
       </body>
     </html>
   );

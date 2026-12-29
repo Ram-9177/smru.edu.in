@@ -5,7 +5,6 @@ import qtstLogo from "../assets/partner-logos/02_quality_thought_school_of_techn
 import nextgenLogo from "../assets/partner-logos/03_nextgen_powered_by_ctpl.webp";
 import bytexlLogo from "../assets/partner-logos/04_bytexl.webp";
 import velocesLogo from "../assets/partner-logos/05_veloces_campus.webp";
-import iiatLogo from "../assets/partner-logos/06_iiat.webp";
 import bbLogo from "../assets/partner-logos/07_blackbuck_education.webp";
 import edridgeLogo from "../assets/partner-logos/08_edridge_learning_solutions.webp";
 import emversityLogo from "../assets/partner-logos/09_emversity_industry_partner.webp";
@@ -143,8 +142,13 @@ export const EDU_PARTNERS = {
   },
 };
 
-const getEduPartnerCodes = (program: any = {}) => {
-  const rawCodes = Array.isArray(program.partnerCodes)
+type ProgramPartnerFields = { partnerCode?: string; partnerCodes?: string[]; partnerLeadUrl?: string };
+type EduPartnerCode = keyof typeof EDU_PARTNERS;
+
+const isEduPartnerCode = (code: string): code is EduPartnerCode => Object.hasOwn(EDU_PARTNERS, code);
+
+const getEduPartnerCodes = (program: ProgramPartnerFields) => {
+  const rawCodes: string[] = Array.isArray(program.partnerCodes)
     ? program.partnerCodes
     : (program.partnerCode || "").split(/[;,]/);
 
@@ -154,17 +158,17 @@ const getEduPartnerCodes = (program: any = {}) => {
     .filter((val, idx, arr) => arr.indexOf(val) === idx);
 };
 
-export const getEduPartners = (program: any = {}) =>
+export const getEduPartners = (program: ProgramPartnerFields = {}) =>
   getEduPartnerCodes(program)
+    .filter(isEduPartnerCode)
     .map((code) => EDU_PARTNERS[code])
-    .filter(Boolean)
     .filter((partner) => Boolean(partner.landingUrl));
 
-export const getEduPartner = (program: any = {}) => {
+export const getEduPartner = (program: ProgramPartnerFields = {}) => {
   return getEduPartners(program)[0] || null;
 };
 
-export const getEduPartnerLandingUrl = (program: any = {}) => {
+export const getEduPartnerLandingUrl = (program: ProgramPartnerFields = {}) => {
   const isInvalidPartnerUrl = (url = "") => /apply\.smru\.edu\.in/i.test(url);
   const programUrl = (program.partnerLeadUrl || "").trim();
   if (programUrl && !isInvalidPartnerUrl(programUrl)) return programUrl;
@@ -173,4 +177,4 @@ export const getEduPartnerLandingUrl = (program: any = {}) => {
   return null;
 };
 
-export const isEduPartneredProgram = (program: any = {}) => getEduPartners(program).length > 0;
+export const isEduPartneredProgram = (program: ProgramPartnerFields = {}) => getEduPartners(program).length > 0;

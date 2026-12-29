@@ -47,7 +47,6 @@ const Footer = ({ schools, contact }: FooterProps) => {
   const address = cmsContact[3] || SITE_CONTACT.address;
   const primaryPhone = normalizePhoneDisplay(cmsContact[0] || SITE_CONTACT.primaryPhone);
   const secondaryPhone = normalizePhoneDisplay(cmsContact[1] || SITE_CONTACT.secondaryPhone);
-  const email = cmsContact[2] || SITE_CONTACT.email;
 
   const authority = {
     admissions: authorityPath("admissions", "/admissions"),

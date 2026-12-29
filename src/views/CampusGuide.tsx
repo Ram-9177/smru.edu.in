@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element */
+ 
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
@@ -9,21 +9,15 @@ import {
   FaChevronUp,
   FaChevronDown,
   FaDesktop,
-  FaImage,
   FaMapMarkerAlt,
   FaPause,
   FaPlay,
   FaVolumeUp,
   FaWalking,
   FaSearch,
-  FaSearchPlus,
-  FaSearchMinus,
-  FaRedo,
   FaMagic,
   FaCloudSun,
   FaMusic,
-  FaClock,
-  FaAward,
   FaWhatsapp,
   FaPhoneAlt,
   FaPaperPlane,
@@ -37,10 +31,8 @@ import {
   FaRegCompass,
 } from "@/components/icons";
 import { motion, AnimatePresence } from "framer-motion";
-import { usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
 import logo from "../assets/Logo.webp";
-import CinematicIntro from "../components/CinematicIntro";
 
 const Campus360Viewer = dynamic(() => import("@/components/Campus360Viewer"), {
   ssr: false,
@@ -124,9 +116,7 @@ const LANGUAGES: Array<{ code: Language; label: string; nativeLabel: string }> =
   { code: "hi", label: "Hindi", nativeLabel: "हिन्दी" },
 ];
 
-const AUDIO_MISSING_MESSAGE = "Audio for this point will be added soon.";
 const CONTENT_ERROR_MESSAGE = "Campus guide content is not available right now.";
-const MAP_ZOOM_SCALE = 2.5;
 
 function localized(value: LocalizedText | undefined, language: Language, fallback = "") {
   return value?.[language] || value?.en || fallback;
@@ -355,12 +345,7 @@ export default function CampusGuide() {
   const [footerMinimized, setFooterMinimized] = useState(true);
   const [completedIds, setCompletedIds] = useState<Set<string>>(() => new Set());
   const [isPlaying, setIsPlaying] = useState(false);
-  const [audioMessage, setAudioMessage] = useState("");
-  const [endedAudio, setEndedAudio] = useState<{ kind: AudioKind; pointId?: string } | null>(null);
-  const [mapFailed, setMapFailed] = useState(false);
   const [hyderabadTime, setHyderabadTime] = useState("");
-  const [isMapZoomed, setIsMapZoomed] = useState(false);
-  const mapContainerRef = useRef<HTMLDivElement>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [audioProgress, setAudioProgress] = useState(0);
   const [audioDuration, setAudioDuration] = useState(0);
@@ -396,7 +381,7 @@ export default function CampusGuide() {
     if (!bgm) return;
 
     if (showCinematic360 && isBgmPlaying) {
-      bgm.play().catch((err) => console.log("BGM play interrupted:", err));
+      bgm.play().catch(() => {}) /* the browser may refuse sound before the first tap */;
     } else {
       bgm.pause();
     }
@@ -418,7 +403,7 @@ export default function CampusGuide() {
   }, []);
 
   useEffect(() => {
-    let cancelled = false;
+    const cancelled = false;
 
     fetch("/campus-guide/data/guide.json", { cache: "no-store" })
       .then((response) => {
@@ -463,18 +448,13 @@ export default function CampusGuide() {
     const handleEnded = () => {
       setIsPlaying(false);
       setAudioProgress(0);
-      const ended = { kind: audioKindRef.current, pointId: audioPointIdRef.current };
-      setEndedAudio(ended);
-      
-      if (ended.kind === "point" && ended.pointId) {
-        setCompletedIds((current) => new Set(current).add(ended.pointId));
+      const pointId = audioPointIdRef.current;
+      if (audioKindRef.current === "point" && pointId) {
+        setCompletedIds((current) => new Set(current).add(pointId));
       }
     };
     const handleError = () => {
       setIsPlaying(false);
-      if (audioKindRef.current === "point") {
-        setAudioMessage(AUDIO_MISSING_MESSAGE);
-      }
     };
 
     audio.addEventListener("play", handlePlay);
@@ -500,10 +480,7 @@ export default function CampusGuide() {
     const byId = new Map(guide.points.map((point) => [point.id, point]));
     const ordered = guide.pointOrder
       .map((id) => byId.get(id))
-      .filter((point): point is GuidePoint => 
-        Boolean(point) && 
-        Boolean(point.panorama360?.src)
-      );
+      .filter((point): point is GuidePoint => Boolean(point?.panorama360?.src));
     return ordered;
   }, [guide]);
 
@@ -516,8 +493,6 @@ export default function CampusGuide() {
   const currentPointForViewer = activePointId ? activePoint : defaultOverviewPoint;
   const hasPrevious = activeIndex > 0;
   const hasNext = activeIndex >= 0 && activeIndex < orderedPoints.length - 1;
-  const isTourComplete =
-    orderedPoints.length > 0 && orderedPoints.every((point) => completedIds.has(point.id));
   const activeTitle = localized(activePoint?.title, language, "Campus point");
   const activeTranscript = localized(activePoint?.transcript, language);
 
@@ -548,23 +523,16 @@ export default function CampusGuide() {
     src,
     kind,
     pointId,
-    silentOnMissing = false,
   }: {
     src: string;
     kind: AudioKind;
     pointId?: string;
-    silentOnMissing?: boolean;
   }) => {
     const audio = audioRef.current;
-    if (!audio || !src) {
-      if (!silentOnMissing) setAudioMessage(AUDIO_MISSING_MESSAGE);
-      return;
-    }
+    if (!audio || !src) return;
 
     audioKindRef.current = kind;
     audioPointIdRef.current = pointId;
-    setAudioMessage("");
-    setEndedAudio(null);
 
     const absoluteSrc = new URL(src, window.location.href).href;
     if (audio.src !== absoluteSrc) {
@@ -577,7 +545,6 @@ export default function CampusGuide() {
       await audio.play();
     } catch {
       setIsPlaying(false);
-      if (!silentOnMissing) setAudioMessage(AUDIO_MISSING_MESSAGE);
     }
   };
 
@@ -588,10 +555,7 @@ export default function CampusGuide() {
     if (firstPoint) {
       setActivePointId(firstPoint.id);
       setScreen("map");
-      setIsMapZoomed(false);
       setShowTutorial(true); // Launch tutorial on first tour start
-      setAudioMessage("");
-      setEndedAudio(null);
       void playAudio({
         src: pointAudioPath(language, firstPoint),
         kind: "point",
@@ -606,10 +570,7 @@ export default function CampusGuide() {
     const point = orderedPoints.find((item) => item.id === pointId);
     stopAudio();
     setActivePointId(pointId);
-    setAudioMessage("");
-    setEndedAudio(null);
     setIsSidebarOpen(false); // Auto-close sidebar on mobile/interaction to clear map
-    setIsMapZoomed(false); // Changed to false to show all points by default
     setActiveDetailsTab("narration");
 
 
@@ -672,7 +633,7 @@ export default function CampusGuide() {
       audio.currentTime > 0 &&
       !audio.ended
     ) {
-      void audio.play().catch(() => setAudioMessage(AUDIO_MISSING_MESSAGE));
+      void audio.play().catch(() => setIsPlaying(false));
       return;
     }
 
@@ -687,7 +648,7 @@ export default function CampusGuide() {
 
     const audio = audioRef.current;
     if (audio?.src && audio.currentTime > 0 && !audio.ended) {
-      void audio.play().catch(() => setAudioMessage(AUDIO_MISSING_MESSAGE));
+      void audio.play().catch(() => setIsPlaying(false));
       return;
     }
 

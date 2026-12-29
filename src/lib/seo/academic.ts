@@ -272,7 +272,8 @@ export const buildProgramRecommendationLinks = (
   const currentLevel = normalizeLevel(currentProgram?.level || "");
   const currentSubject = getProgramSearchSubject(currentProgram, department);
 
-  const candidates = (school?.departments || []).flatMap((candidateDepartment: any) =>
+  type Candidate = SeoLinkItem & { score: number };
+  const candidates: Candidate[] = (school?.departments || []).flatMap((candidateDepartment: any) =>
     uniquePrograms(candidateDepartment?.programs || [])
       .filter((program: any) => getCanonicalProgramKey(program?.name || "", { extended: true }) !== currentKey)
       .map((program: any) => {
@@ -451,7 +452,7 @@ const buildProgramFaqEntries = (school: any, department: any, program: any, reco
           : textValue(program?.outcomes) || NOT_YET,
     },
     ...healthAlliedFaqs,
-    ...buildProgramComparisonFaqs(school, department, program),
+    ...buildProgramComparisonFaqs(department, program),
   ];
 };
 
@@ -474,5 +475,3 @@ export const buildDepartmentProgramLinks = (school: any, department: any): SeoLi
       description: programDescription(department, program, `${department?.name || "Department"} programme`),
     }));
 
-export const buildProgramRelatedLinks = (school: any, department: any, currentProgram: any): SeoLinkItem[] =>
-  buildProgramRecommendationLinks(school, department, currentProgram, 6);

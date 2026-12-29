@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import Link from "next/link";
@@ -12,14 +11,12 @@ import {
   FaFileAlt,
   FaUserCheck,
   FaUniversity,
-  FaShieldAlt,
 } from "@/components/icons";
 import abstractHeroBg from "../assets/abstract-hero-bg.webp";
 import { resolveAssetSrc } from "@/lib/shared/media";
 import UniversitySectionHeader from "../components/UniversitySectionHeader";
 import TrustBand from "../components/TrustBand";
-import { BigNumberGrid } from "../components/InfographicSections";
-import { FaqSection, LinkGridSection } from "@/components/seo/PageSections";
+import { FaqSection } from "@/components/seo/PageSections";
 import { ADMISSIONS_FAQS } from "@/lib/seo/static-page-faqs";
 import { SHOW_PUBLIC_SEO_SECTIONS } from "@/lib/seo/visibility";
 import { ADMISSIONS_CONTENT_LAST_UPDATED, ADMISSIONS_SESSION, PHD_APPLICATIONS_OPEN, PHD_APPLY_URL } from "@/lib/shared/site-constants";

@@ -81,10 +81,17 @@ export const getCanonicalProgramKey = (name = "", options: CanonicalKeyOptions =
   return value.trim().split(/\s+/).join(" ");
 };
 
-export const detectProgramCategory = (
-  prog: { name?: string; level?: string } = {},
+type LevelLabel = "UG" | "PG" | "Diploma" | "PhD" | "Integrated PhD";
+type ProgramLike = { name?: string; level?: string };
+
+// The key ("ug") by default, "integrated_phd" only when asked for, and the label ("UG") with `uppercase`.
+export function detectProgramCategory(prog?: ProgramLike): Exclude<ProgramCategoryKey, "integrated_phd">;
+export function detectProgramCategory(prog: ProgramLike, options: { includeIntegratedPhd: true; uppercase?: false }): ProgramCategoryKey;
+export function detectProgramCategory(prog: ProgramLike, options: DetectProgramCategoryOptions): ProgramCategoryKey | LevelLabel;
+export function detectProgramCategory(
+  prog: ProgramLike = {},
   options: DetectProgramCategoryOptions = {}
-): ProgramCategoryKey | "UG" | "PG" | "Diploma" | "PhD" | "Integrated PhD" => {
+): ProgramCategoryKey | LevelLabel {
   const level = (prog.level || "").toLowerCase();
   const nameRaw = (prog.name || "").toLowerCase();
   const condensedName = nameRaw.replace(/\s+/g, "");
@@ -130,19 +137,5 @@ export const detectProgramCategory = (
   }
 
   return options.uppercase ? "UG" : "ug";
-};
+}
 
-export const parseProgramNameParts = (name = "") => {
-  const match = name.match(/^([^(]+)(?:\(([^)]+)\))?(.*)$/);
-  if (!match) {
-    return { main: name, sub: "" };
-  }
-
-  const main = match[1].trim();
-  const sub = (match[2] || "").trim();
-  const suffix = (match[3] || "").trim();
-  return {
-    main: suffix ? `${main} ${suffix}` : main,
-    sub,
-  };
-};

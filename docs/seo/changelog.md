@@ -4,6 +4,22 @@ Dated record of every implementation batch, newest first. The rules live in `PRO
 history. Each entry: what changed, why, what was verified, what was deliberately left. Entries before
 17 September 2026 are the phase log carried over verbatim from the former `REMEDIATION_SUMMARY.md`.
 
+## 2026-12-28 — Code quality: strict checking, unused code removed (branch `chore/code-quality`)
+
+- Asked for by the owner: better code, no bugs or errors, every page checked, with no change to content or design.
+- Bug fixed: the phone menu printed `new Date().getFullYear()` while loading. From 1 January the built "2026" would not
+  match the browser's "2027", and React would report error 418 and redraw every page. The year now starts as the build's
+  and is updated after loading (test added; checked with the clock set to 2 January 2027).
+- Bug fixed: the Careers page said an email address was copied even when the browser refused.
+- TypeScript is strict for all files; 10 files no longer opt out with `@ts-nocheck`. Unused code removed: imports, state,
+  components, helper functions, two copies of helpers (`useOpenApply`, `slugify`) and 18 icon files.
+- ESLint checks more; imports are at the top of each file. The three FAQ search boxes have a name for screen readers.
+- Compared with the build before: all 277 HTML files are the same apart from that name. 271 pages were opened at 1440 and
+  390 px, and buttons clicked on 130 pages, with no script errors. Screenshots of 12 pages at both sizes match, apart from
+  moving banners, which differ just as much between two runs of the old build.
+- Left, as partner HTML is not edited here: on `/partner/qtst/` the founder photo is asked for endlessly when both it and
+  its stand-in picture fail to load.
+
 ## 2026-12-28 — Nasha Mukt Campus Committee page (branch `feat/nasha-mukt-campus`)
 
 - New page `/nasha-mukt-campus/`, asked for by the owner: the drug-free campus committee constituted by the Registrar's

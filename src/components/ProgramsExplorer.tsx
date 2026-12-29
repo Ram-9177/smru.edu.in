@@ -74,12 +74,12 @@ export default function ProgramsExplorer() {
     return Array.from(new Set(rows.map(r => r.schoolSlug)));
   };
 
-  const getAvailableDepartments = (level: string, domain: string, schoolSlug: string) => {
+  const getAvailableDepartments = (level: string, schoolSlug: string) => {
     const rows = OFFICIAL_COURSE_ROWS.filter(r => normalizeLevel(r.level) === level && r.schoolSlug === schoolSlug);
     return Array.from(new Set(rows.map(r => r.departmentName)));
   };
 
-  const getAvailablePrograms = (level: string, domain: string, schoolSlug: string, departmentName: string) => {
+  const getAvailablePrograms = (level: string, schoolSlug: string, departmentName: string) => {
     const rows = OFFICIAL_COURSE_ROWS.filter(r => normalizeLevel(r.level) === level && r.schoolSlug === schoolSlug && r.departmentName === departmentName);
     return Array.from(new Set(rows.map(r => r.name)));
   };
@@ -101,7 +101,7 @@ export default function ProgramsExplorer() {
     if (domain === "Engineering & Emerging Technologies") {
       // Flow: Domain -> Department -> Program
       const newStateWithSchool = { ...newState, schoolSlug: "engineering-emerging-technologies" };
-      const depts = getAvailableDepartments(newState.level!, domain, "engineering-emerging-technologies");
+      const depts = getAvailableDepartments(newState.level!, "engineering-emerging-technologies");
       if (depts.length === 1) {
         handleDepartmentSelect(depts[0], newStateWithSchool);
       } else if (depts.length > 0) {
@@ -110,7 +110,7 @@ export default function ProgramsExplorer() {
     } else if (domain === "Law") {
       // Flow: Domain -> Program
       const newStateWithSchoolAndDept = { ...newState, schoolSlug: "law", departmentName: "Law" };
-      const progs = getAvailablePrograms(newState.level!, domain, "law", "Law");
+      const progs = getAvailablePrograms(newState.level!, "law", "Law");
       if (progs.length === 1) {
         handleProgramSelect(progs[0], newStateWithSchoolAndDept);
       } else if (progs.length > 0) {
@@ -129,7 +129,7 @@ export default function ProgramsExplorer() {
 
   const handleSchoolSelect = (schoolSlug: string, state = selection) => {
     const newState = { ...state, schoolSlug };
-    const depts = getAvailableDepartments(newState.level!, newState.domain!, schoolSlug);
+    const depts = getAvailableDepartments(newState.level!, schoolSlug);
     if (depts.length === 1) {
       handleDepartmentSelect(depts[0], newState);
     } else if (depts.length > 0) {
@@ -139,7 +139,7 @@ export default function ProgramsExplorer() {
 
   const handleDepartmentSelect = (departmentName: string, state = selection) => {
     const newState = { ...state, departmentName };
-    const progs = getAvailablePrograms(newState.level!, newState.domain!, newState.schoolSlug!, departmentName);
+    const progs = getAvailablePrograms(newState.level!, newState.schoolSlug!, departmentName);
     if (progs.length === 1) {
       handleProgramSelect(progs[0], newState);
     } else if (progs.length > 0) {
@@ -224,9 +224,9 @@ export default function ProgramsExplorer() {
       case "SCHOOL":
         return getAvailableSchools(selection.level!, selection.domain!).map(s => ({ label: SCHOOL_NAMES[s], value: s }));
       case "DEPARTMENT":
-        return getAvailableDepartments(selection.level!, selection.domain!, selection.schoolSlug!).map(d => ({ label: d, value: d }));
+        return getAvailableDepartments(selection.level!, selection.schoolSlug!).map(d => ({ label: d, value: d }));
       case "PROGRAM":
-        return getAvailablePrograms(selection.level!, selection.domain!, selection.schoolSlug!, selection.departmentName!).map(p => ({ label: p, value: p }));
+        return getAvailablePrograms(selection.level!, selection.schoolSlug!, selection.departmentName!).map(p => ({ label: p, value: p }));
       default:
         return [];
     }

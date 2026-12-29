@@ -6,11 +6,9 @@ import {
   FIRST_ACADEMIC_YEAR_NOTE,
   OFFICIAL_DOCUMENT_LIST,
   OFFICIAL_DOCUMENTS,
-  STATUS_DESCRIPTIONS,
   type DisclosureStatus,
   type OfficialDocument,
 } from "@/lib/shared/university";
-import { SITE_IDENTITY } from "@/lib/seo/site";
 
 export type InfoPageConfig = {
   slug: string;
@@ -79,14 +77,6 @@ const admissionsLinks = [
   { href: "/contact", label: "Contact", description: "Admissions, campus, and support contact information." },
 ];
 
-const corePublicLinks = [
-  { href: "/", label: "Home", description: "Official website home page." },
-  { href: "/about", label: "About", description: "Institutional information, sponsor legacy, and university context." },
-  { href: "/schools", label: "Schools", description: "Official school and programme information published on smru.edu.in." },
-  { href: "/academic-structure", label: "Academic Structure", description: "Academic structure and programme listing page." },
-  { href: "/admissions", label: "Admissions", description: "Official admissions information page." },
-  { href: "/contact", label: "Contact", description: "Official contact and location information." },
-];
 
 const complianceLinks = [
   { href: "/approvals-recognitions", label: "Approvals & Recognitions", description: "Published establishment and recognition documents." },
@@ -102,11 +92,6 @@ const safeProcessParagraph = (owner: string) =>
 const officialRequestParagraph = (owner: string) =>
   `The ${owner} maintains this record and guides stakeholders through the official contact route where direct office confirmation is appropriate.`;
 
-const universityReferenceAnswers = [
-  { question: "What is the official/legal name?", answer: "The official/legal name is St. Mary's Rehabilitation University; St. Mary's University (SMRU) is the public name." },
-  { question: "What is the public brand?", answer: "The public brand used on the website is St. Mary's University." },
-  { question: "Where is official information published?", answer: "Official public information is published at https://smru.edu.in." },
-];
 
 export const INFO_PAGES: InfoPageConfig[] = [
   {

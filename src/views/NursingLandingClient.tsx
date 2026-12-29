@@ -220,7 +220,7 @@ export default function NursingLanding() {
           {heroImages.slice(0, showAllHeroImages ? heroImages.length : 1).map(({ src, mobileSrc }, index) => (
             <picture key={src}>
               {mobileSrc && <source media="(max-width: 768px)" srcSet={mobileSrc} />}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
+              { }
               <img
                 src={src}
                 alt="Nursing campus and clinical training"

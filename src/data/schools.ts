@@ -1,14 +1,14 @@
+import { OFFICIAL_COURSE_ROWS } from "./official-courses";
+
 export const THEME = {
   primary: "#0d315c",
   accent: "#019e6e",
   accentDark: "#0f6a5a",
 };
 
-const text = (s) => s.replace(/\s+/g, " ").trim();
+const text = (s: string) => s.replace(/\s+/g, " ").trim();
 
 const APPLY_PORTAL_URL = "https://apply.smru.edu.in/";
-
-import { OFFICIAL_COURSE_ROWS } from "./official-courses";
 export interface SchoolData {
   slug: string;
   name: string;

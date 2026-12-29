@@ -1,10 +1,8 @@
-// @ts-nocheck
 "use client";
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import {
-  FaGraduationCap,
   FaFlask,
   FaCalendarAlt,
   FaClipboardCheck,
@@ -12,36 +10,18 @@ import {
   FaUsers,
   FaLightbulb,
   FaBookOpen,
-  FaHospital,
-  FaMicroscope,
-  FaLaptopCode,
-  FaBrain,
   FaAward,
-  FaChalkboardTeacher,
-  FaStethoscope,
   FaChartBar,
-  FaGlobeAmericas,
-  FaShieldAlt,
-  FaLeaf,
-  FaWheelchair,
-  FaDumbbell,
   FaEnvelope,
   FaRupeeSign,
-  FaHandshake,
-  FaGlobe,
   FaUserGraduate,
-  FaChevronDown,
   FaCheckCircle,
   FaClock,
-  FaMapMarkerAlt,
-  FaBriefcase,
   FaPaperPlane,
   FaBuilding,
-  FaUniversalAccess,
   FaFileDownload,
 } from "@/components/icons";
 import abstractHeroBg from "../assets/abstract-hero-bg.webp";
-const campusVideo = "/assets/campus_video_fallback.mp4";
 import { resolveAssetSrc } from "@/lib/shared/media";
 import {
   PHD_ADMISSIONS_STATUS_MESSAGE,
@@ -56,9 +36,6 @@ import {
   PHD_SESSION_LABEL,
 } from "@/lib/shared/site-constants";
 import { PHD_JULY_NOTICE, PHD_NOTICE, PHD_PROGRAMME_COUNT, PHD_PROGRAMMES } from "@/data/phd-notice";
-
-// The Apply pop-up is built in ONE Desk; its code is only fetched when someone opens it.
-const LeadFormModal = dynamic(() => import("@/components/LeadFormModal"), { ssr: false });
 import { openCourses } from "@/lib/leads/course-gate";
 import CourseLock from "@/components/CourseLock";
 import TrustBand from "../components/TrustBand";
@@ -67,6 +44,10 @@ import { PHD_FAQS } from "@/lib/seo/static-page-faqs";
 import { LOCATION_LINKS, RESEARCH_LINKS, TRUST_LINKS } from "@/lib/seo/info-pages";
 import SectionNav from "@/components/SectionNav";
 import { SHOW_PUBLIC_SEO_SECTIONS } from "@/lib/seo/visibility";
+const campusVideo = "/assets/campus_video_fallback.mp4";
+
+// The Apply pop-up is built in ONE Desk; its code is only fetched when someone opens it.
+const LeadFormModal = dynamic(() => import("@/components/LeadFormModal"), { ssr: false });
 
 const PHD_SECTIONS = [
   { label: "Vision", id: "vision" },

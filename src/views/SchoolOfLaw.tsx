@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 
 import React, { useEffect, useState } from "react";
@@ -12,23 +11,17 @@ import {
   FaEnvelope,
   FaGavel,
   FaGraduationCap,
-  FaHandshake,
   FaLandmark,
-  FaMicroscope,
-  FaPaperPlane,
   FaTimes,
   FaUsers,
 } from "@/components/icons";
 import Link from "next/link";
 import CourseLock from "@/components/CourseLock";
-import useOpenApply from "../hooks/useOpenApply";
+import { useOpenApply } from "@/context/ApplyModalContext";
 import UniversitySectionHeader from "../components/UniversitySectionHeader";
 import SectionNav from "../components/SectionNav";
-import CtplFormWidget from "../components/CtplFormWidget";
 
-const LAW_CTPL_FORM_ID = "1c76a1c8dbc7278676884e00e5a46d7f54115d6b49a81b2210941f1a12f6771a";
 
-const heroChips = ["Moot Court Training", "Legal Aid Cell", "AI Regulation & Data Sovereignty", "Forensic Jurisprudence"];
 const personName = "Prof. N. R. Madhava Menon";
 const lawQuoteProfile = {
   image: "/assets/law/Heroimage.webp",
@@ -56,14 +49,6 @@ const featureCards = [
   ["Ethics & Professional Readiness", "Emphasis on constitutional values, legal reasoning, advocacy, drafting, and professional conduct."],
 ];
 
-const actionCards = [
-  ["Moot Court Training", "Simulated courtroom practice helps students develop advocacy, oratory, analytical, and courtroom presentation skills.", FaGavel],
-  ["Legal Aid & Community Justice", "Students engage with legal literacy, rural legal aid camps, urban legal awareness, and community-focused legal service.", FaHandshake],
-  ["Emerging Law & Technology", "Academic exposure includes AI Regulation, Data Sovereignty, Cyber Law, Technology Law, and digital legal challenges.", FaMicroscope],
-  ["Research & Publication", "The Research and Publication Cell supports research papers, seminars, conferences, and legal scholarship.", FaBookOpen],
-  ["ADR & Arbitration", "Dedicated training in negotiation, mediation, arbitration, drafting arbitration clauses, and dispute resolution simulations.", FaBalanceScale],
-  ["Career Readiness", "Internships, resume workshops, mock interviews, bootcamps, and career guidance support professional preparation.", FaBriefcase],
-];
 
 const visionItems = [
   "To become a globally recognized centre of excellence in legal education, research, and innovation.",
@@ -82,14 +67,14 @@ const missionItems = [
   "Nurture future-ready legal professionals for local, national, and global legal challenges.",
 ];
 
-const objectiveClusters = [
+const objectiveClusters: [title: string, items: string[]][] = [
   ["Academic Excellence", ["High-quality legal education balancing theory, practical training, and skills development.", "Learner-centric pedagogy supporting legal reasoning, advocacy, drafting, and critical thinking."]],
   ["Constitutional & Social Responsibility", ["Deep respect for constitutional values, democratic institutions, human rights, and rule of law.", "Legal aid clinics, public legal education, and pro bono outreach."]],
   ["Research & Global Perspective", ["Interdisciplinary and policy-oriented legal research.", "Comparative legal studies, academic exchange, and international collaborations."]],
   ["Professional & Holistic Development", ["Internships, moot court training, workshops, and industry interactions.", "Mentorship, student support, co-curricular activities, debates, sports, and cultural engagement."]],
 ];
 
-const getProgramSlug = (progName) => {
+const getProgramSlug = (progName: string) => {
   const p = progName.toLowerCase();
   if (p.includes("forensic")) return "bsc-llb-hons";
   if (p.includes("b.b.a")) return "bba-llb-hons";
@@ -100,7 +85,16 @@ const getProgramSlug = (progName) => {
   return "llb";
 };
 
-const programmes = [
+type LawProgramme = {
+  programme: string;
+  slug: string;
+  eligibility: string;
+  duration: string;
+  level: string;
+  summary: string;
+};
+
+const programmes: LawProgramme[] = [
   { programme: "LL.B.", slug: "llb", eligibility: "Bachelor's Degree with 45%", duration: "3 Years", level: "UG", summary: "Practical legal foundation for a direct path into law practice." },
   { programme: "LL.B. (Hons.)", slug: "llb-hons", eligibility: "Bachelor's Degree with 45%", duration: "3 Years", level: "UG", summary: "Deeper specialization and advanced legal training." },
   { programme: "B.A. LL.B. / B.A. LL.B. (Hons.)", slug: "ba-llb-hons", eligibility: "10+2 with 45% aggregate", duration: "5 Years Integrated", level: "UG", summary: "Focus on litigation, judicial services, constitutional law, and social justice." },
@@ -114,11 +108,9 @@ const programmes = [
   { programme: "Ph.D. in Law", slug: "phd-law", eligibility: "As per university Ph.D. admission norms", duration: "3-6 years", level: "Ph.D.", summary: "Doctoral research programme in Law." },
 ];
 
-const getLawProgrammeCardTitle = (programme) => programme;
-
 const lawProgrammeCards = programmes;
 
-const getLawProgrammeDescription = (row) => {
+const getLawProgrammeDescription = (row: LawProgramme) => {
   if (row.summary) return row.summary;
   if (row.programme.includes("LL.B.") && row.duration === "3 Years") {
     return "The candidate should have passed graduation or its equivalent with minimum 45% marks in case of general category, 42% marks in case of OBC category and 40% marks for SC/ST.";
@@ -129,7 +121,14 @@ const getLawProgrammeDescription = (row) => {
   return row.eligibility;
 };
 
-const ugProgrammes = [
+type UgProgrammeDetails = {
+  slug: string;
+  title: string;
+  overview: string;
+  groups: [title: string, items: string[]][];
+};
+
+const ugProgrammes: UgProgrammeDetails[] = [
   {
     slug: "ba-llb-hons",
     title: "B.A. LL.B. (Hons.) - 5-Year Integrated Programme",
@@ -187,7 +186,7 @@ const facilities = [
   ["Campus Infrastructure", "Wi-Fi-enabled campus, hostel facilities, cafeteria, sports and recreation, student lounge, and university transport."],
 ];
 
-const entranceTabs = {
+const entranceTabs: Record<string, string[]> = {
   "5-Year Integrated UG Programmes": ["CLAT UG", "AILET UG", "LSAT India", "LAW CET Telangana / Andhra Pradesh", "CUET Law Domain", "St. Mary's University-LAT"],
   "3-Year LL.B. Programmes": ["CLAT UG", "AILET UG", "LSAT India", "LAW CET Telangana / Andhra Pradesh", "CUET Law Domain", "St. Mary's University-LAT"],
 };
@@ -283,7 +282,7 @@ const facultyProfiles = [
   },
 ];
 
-function CheckList({ items, columns = "md:grid-cols-2" }) {
+function CheckList({ items, columns = "md:grid-cols-2" }: { items: string[]; columns?: string }) {
   return (
     <ul className={`grid ${columns} gap-3`}>
       {items.map((item) => (
@@ -296,72 +295,27 @@ function CheckList({ items, columns = "md:grid-cols-2" }) {
   );
 }
 
-function CardGrid({ items }) {
+function CardGrid({ items }: { items: string[][] }) {
   return (
     <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-      {items.map(([title, desc, Icon]) => {
-        const CardIcon = Icon || FaLandmark;
-        return (
+      {items.map(([title, desc]) => (
           <article key={title} className="cut-corner-card border border-[#dbe8f8] border-t-4 border-t-[#019e6e] bg-white p-5 shadow-[0_12px_28px_rgba(13,49,92,0.06)]">
-            <CardIcon className="mb-4 text-[#019e6e]" size={28} />
+            <FaLandmark className="mb-4 text-[#019e6e]" size={28} />
             <h3 className="text-lg font-black text-[#0d315c]">{title}</h3>
             <p className="mt-3 text-sm font-medium leading-relaxed text-slate-600">{desc}</p>
           </article>
-        );
-      })}
+      ))}
     </div>
   );
 }
 
-function DataTable({ rows }) {
-  return (
-    <>
-      <div className="cut-corner-panel hidden overflow-hidden border border-[#dbe8f8] bg-white shadow-[0_20px_40px_rgba(13,49,92,0.08)] md:block">
-        <table className="w-full text-sm">
-          <thead className="bg-[#019e6e] text-white">
-            <tr>
-              <th className="px-4 py-4 text-left">Programme</th>
-              <th className="px-4 py-4 text-left">Eligibility</th>
-              <th className="px-4 py-4 text-left">Duration</th>
-              <th className="px-4 py-4 text-left">Level</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row) => (
-              <tr key={row.programme} className="border-t border-slate-200 align-top">
-                <td className="px-4 py-4 font-black text-[#0d315c]">{row.programme}</td>
-                <td className="px-4 py-4 text-slate-600">{row.eligibility}</td>
-                <td className="px-4 py-4 text-slate-600">{row.duration}</td>
-                <td className="px-4 py-4 text-slate-600">{row.level}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <div className="grid gap-4 md:hidden">
-        {rows.map((row) => (
-          <article key={row.programme} className="cut-corner-card border border-[#dbe8f8] border-l-4 border-l-[#019e6e] bg-white p-5 shadow-[0_12px_28px_rgba(13,49,92,0.06)]">
-            <h3 className="font-black text-[#0d315c]">{row.programme}</h3>
-            <dl className="mt-4 space-y-2 text-sm text-slate-600">
-              <div><dt className="font-black text-[#0d315c]">Eligibility</dt><dd>{row.eligibility}</dd></div>
-              <div><dt className="font-black text-[#0d315c]">Duration</dt><dd>{row.duration}</dd></div>
-              <div><dt className="font-black text-[#0d315c]">Level</dt><dd>{row.level}</dd></div>
-            </dl>
-          </article>
-        ))}
-      </div>
-    </>
-  );
-}
 
 export default function SchoolOfLaw() {
   const openApply = useOpenApply();
-  const [progFilter, setProgFilter] = useState("UG");
-  const [expandedProg, setExpandedProg] = useState(null);
+  const [expandedProg, setExpandedProg] = useState<string | null>(null);
   const [vmoTab, setVmoTab] = useState("Vision");
   const [entranceTab, setEntranceTab] = useState("5-Year Integrated UG Programmes");
-  const [careerTab, setCareerTab] = useState("After Integrated Law / LL.B.");
-  const [selectedFaculty, setSelectedFaculty] = useState(null);
+  const [selectedFaculty, setSelectedFaculty] = useState<(typeof facultyProfiles)[number] | null>(null);
   const vmoItems = vmoTab === "Vision" ? visionItems : vmoTab === "Mission" ? missionItems : null;
 
   useEffect(() => {
@@ -387,8 +341,7 @@ export default function SchoolOfLaw() {
     return () => observer.disconnect();
   }, []);
 
-  const filteredProgrammes = programmes.filter((p) => p.level === progFilter);
-  const renderProgrammeDetails = (row) => (
+  const renderProgrammeDetails = (row: LawProgramme) => (
     <>
       {row.level === "UG" && (
         <div className="space-y-6">
@@ -555,7 +508,7 @@ export default function SchoolOfLaw() {
                   <div className={`flex flex-1 flex-col p-6 sm:p-7 ${isExpanded ? "xl:flex-row xl:items-start border-b border-slate-100" : ""}`}>
                     <div className={isExpanded ? "xl:w-1/3 xl:pr-8" : ""}>
                       <h3 className={`font-black leading-tight tracking-tight text-2xl md:text-[1.65rem] ${isExpanded ? "" : "min-h-[5.5rem]"}`}>
-                        {getLawProgrammeCardTitle(row.programme)}
+                        {row.programme}
                       </h3>
 
                       <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#eef3ff] to-[#f4f8ff] px-4 py-2 text-xs font-black uppercase tracking-widest text-[#1b2d55] border border-[#dce7f3]">

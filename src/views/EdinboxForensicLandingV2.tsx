@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ADMISSIONS_SESSION_LABEL, ADMISSIONS_YEAR } from "@/lib/shared/site-constants";
+import { ADMISSIONS_SESSION_LABEL, ADMISSIONS_YEAR , SITE_SOCIAL_LINKS } from "@/lib/shared/site-constants";
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import {
@@ -46,22 +46,13 @@ import {
   FaYoutube,
   FaLinkedinIn,
 } from "@/components/icons";
-import useOpenApply from "@/hooks/useOpenApply";
-import { SITE_SOCIAL_LINKS } from "@/lib/shared/site-constants";
+import { useOpenApply } from "@/context/ApplyModalContext";
 
 const HERO_IMAGE = "https://images.unsplash.com/photo-1628595351029-c2bf17511435?w=1600&q=80";
 const LAB_IMAGE = "https://images.unsplash.com/photo-1614308460973-0ecdaadfc13e?w=700&q=80";
 const CTA_BG = "https://images.unsplash.com/photo-1581093458791-9f3c3900df4b?w=1600&q=80";
 
 // Color Palette (Teal & Orange)
-const colors = {
-  teal: "#1b5c48",
-  tealDark: "#133d30",
-  tealLight: "#227055",
-  tealHover: "#2a8c6a",
-  orange: "#e8971f",
-  orangeLight: "#f5b042",
-};
 
 const smruSocialLinks = [
   { icon: FaFacebookF, href: SITE_SOCIAL_LINKS.facebook, label: "St. Mary's University Facebook" },

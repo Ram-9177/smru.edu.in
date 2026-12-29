@@ -6,7 +6,11 @@ import CourseLock from "@/components/CourseLock";
 import { FaLayerGroup } from "@/components/icons";
 import { getAcademicSchools } from "@/lib/developer/academic-schools";
 import { useCmsState } from "@/lib/developer/useCmsState";
+import type { AcademicProgram } from "@/types/academic";
 import { detectProgramCategory, safeSlug } from "@/lib/shared/program-utils";
+
+type MenuProgram = AcademicProgram & { deptSlug: string; deptName: string; displayName: string };
+type MenuCategories = Record<"ug" | "pg" | "diploma" | "phd", MenuProgram[]>;
 
 type SchoolsMegaMenuProps = {
   activeSchoolSlug: string;
@@ -36,32 +40,23 @@ export default function SchoolsMegaMenu({
   }, [activeSlug, prefetchPath]);
 
   const schoolProgramsByCategory = useMemo(() => {
-    if (!activeSchool) return { ug: [], pg: [], diploma: [], phd: [] };
-    const allProgs = [];
+    const categories: MenuCategories = { ug: [], pg: [], diploma: [], phd: [] };
+    if (!activeSchool) return categories;
+
     (activeSchool.departments || []).forEach((dept) => {
       const deptSlug = safeSlug(dept.slug, dept.name);
       (dept.programs || []).forEach((prog) => {
-        allProgs.push({ 
-          ...prog, 
-          deptSlug, 
+        categories[detectProgramCategory(prog)].push({
+          ...prog,
+          deptSlug,
           slug: safeSlug(prog.slug, prog.name),
-          deptName: dept.name
+          displayName: prog.name || "Untitled",
+          deptName: dept.name || "Department",
         });
       });
     });
 
-    const categories = { ug: [], pg: [], diploma: [], phd: [] };
-
-    allProgs.forEach((prog) => {
-      const cat = detectProgramCategory(prog);
-      categories[cat].push({ 
-        ...prog, 
-        displayName: prog.name || "Untitled",
-        deptName: prog.deptName || "Department"
-      });
-    });
-
-    Object.keys(categories).forEach((k) => categories[k].sort((a, b) => a.displayName.localeCompare(b.displayName)));
+    Object.values(categories).forEach((list) => list.sort((a, b) => a.displayName.localeCompare(b.displayName)));
     return categories;
   }, [activeSchool]);
 
@@ -120,7 +115,7 @@ export default function SchoolsMegaMenu({
 
         <CourseLock title="See the courses in this school">
         <div className="grid grid-cols-2 gap-x-8 gap-y-6">
-          {["ug", "pg", "diploma", "phd"].map((cat) => {
+          {(["ug", "pg", "diploma", "phd"] as const).map((cat) => {
             const titles = {
               ug: "Undergraduate Programs",
               pg: "Postgraduate Programs",

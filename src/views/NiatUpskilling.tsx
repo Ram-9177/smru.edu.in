@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, LazyMotion, domAnimation } from "framer-motion";
