@@ -76,7 +76,7 @@ export default function GoverningBodyMinutes() {
               <dl className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-slate-600">
                 <div className="flex items-center gap-2"><FaCalendarAlt className="text-[#019e6e]" aria-hidden="true" /><dt className="sr-only">Date</dt><dd>{meeting.day}, {meeting.date}</dd></div>
                 <div className="flex items-center gap-2"><FaClock className="text-[#019e6e]" aria-hidden="true" /><dt className="sr-only">Time</dt><dd>{meeting.time}</dd></div>
-                <div className="flex items-center gap-2"><FaMapMarkerAlt className="text-[#019e6e]" aria-hidden="true" /><dt className="sr-only">Venue</dt><dd>{meeting.venue}</dd></div>
+                {meeting.venue && <div className="flex items-center gap-2"><FaMapMarkerAlt className="text-[#019e6e]" aria-hidden="true" /><dt className="sr-only">Venue</dt><dd>{meeting.venue}</dd></div>}
               </dl>
             </header>
 
@@ -86,8 +86,8 @@ export default function GoverningBodyMinutes() {
                   <span className="text-xs font-black tracking-[0.15em] text-[#017a55] pt-0.5">{item.no}</span>
                   <div>
                     <h4 className="text-base font-black text-[#0d315c] leading-snug">{item.title}</h4>
-                    <p className="mt-3 border-l-4 border-[#019e6e] bg-[#f2fbf8] px-4 py-3 text-sm font-medium leading-relaxed text-slate-700">
-                      {item.resolution.startsWith("Resolved") && <span className="block text-[10px] font-black uppercase tracking-[0.2em] text-[#017a55] mb-1">Resolution</span>}
+                    <p className="mt-3 border-l-4 border-[#019e6e] bg-[#f2fbf8] px-4 py-3 text-sm font-medium leading-relaxed text-slate-700 whitespace-pre-line">
+                      {/^(Resolved|1\.)/.test(item.resolution) && <span className="block text-[10px] font-black uppercase tracking-[0.2em] text-[#017a55] mb-1">Resolution</span>}
                       {item.resolution}
                     </p>
                   </div>

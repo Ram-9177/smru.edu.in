@@ -12,7 +12,8 @@ export type GoverningBodyMeeting = {
   dateIso: string;
   day: string;
   time: string;
-  venue: string;
+  /** Left out when the signed minutes do not state one. */
+  venue?: string;
   href: string;
   pages: number;
   bytes: number;
@@ -135,6 +136,34 @@ export const GOVERNING_BODY_MEETINGS: GoverningBodyMeeting[] = [
       { no: "GB-5.5", title: disciplineReview, resolution: standingOrders },
       { no: "GB-5.6", title: postGo15, resolution: postGo15Resolution },
       { no: "GB-5.7", title: "Any Other Item", resolution: closing("5th", "12:55 PM") },
+    ],
+  },
+  {
+    number: 6,
+    title: "6th Governing Body Meeting",
+    date: "24 December 2026",
+    dateIso: "2026-12-24",
+    day: "Thursday",
+    time: "11:00 AM",
+    href: `${dir}/governing-body-meeting-06-minutes-2026-12-24.pdf`,
+    pages: 5,
+    bytes: 590364,
+    items: [
+      { no: "GB-6.1", title: "Welcome Address, Quorum & Confirmation of 5th Governing Body Minutes", resolution: "Resolved that the Minutes of the 5th Governing Body Meeting held on 30-09-2026 be and are hereby confirmed." },
+      { no: "GB-6.2", title: "Action Taken Report (ATR) on the 5th Governing Body Meeting", resolution: "Resolved that the point-wise Action Taken Report on the 5th Governing Body Meeting (30-09-2026) be reviewed, approved, and taken on record." },
+      { no: "GB-6.3", title: "Review & Ratification of Minutes of the 10th Board of Management (BoM) Meeting (14-12-2026)", resolution: "Resolved that the minutes, Action Taken Report, and resolutions of the 10th Board of Management Meeting (14-12-2026) be and are hereby ratified." },
+      { no: "GB-6.4", title: "3rd Finance Committee Resolutions (10-09-2026) — Closure, Budget & Fee Validation", resolution: "Resolved that the recommendations of the 3rd Finance Committee Meeting (10-09-2026) regarding AY 2025–26 closure, AY 2026–27 Annual Budget, and fee structure/freeship norms be and are hereby approved." },
+      { no: "GB-6.5", title: "Budgetary Outlays for Computing / AI / ML Labs & Academic Programmes", resolution: "Resolved that the capital and operational budget outlays for computing/AI/ML laboratories and academic programmes across the specified Schools be and are hereby approved." },
+      { no: "GB-6.6", title: "Ratification of Appointment of Vice-Chancellor", resolution: "Resolved that the appointment of Prof. Dr. B. Sudheer Premkumar as Vice-Chancellor w.e.f. 01-12-2026 be and is hereby ratified, and appreciation for outgoing Vice-Chancellor Lt. Gen. (Dr.) Pradeep C. Nair, PVSM, AVSM, YSM (Retd.) be placed on record." },
+      { no: "GB-6.7", title: "Staffing, Employee Service Rules & Supernumerary Norms", resolution: "Resolved that the teaching and non-teaching staffing status be noted, and the Employee Service Rules and supernumerary post norms (up to 5% cap) be and are hereby approved/affirmed." },
+      { no: "GB-6.8", title: "Statutory Audit, Tax Compliance, Internal Controls & UGC Section 22(3) Intimation", resolution: "Resolved that the status report on statutory/internal audit, tax compliances, internal controls, and UGC Section 22(3) degree nomenclature intimations be noted and taken on record." },
+      { no: "GB-6.9", title: "Institutional MoUs, Academic/Clinical Collaborations & Statutory Council Alignment", resolution: "Resolved that the institutional MoUs endorsed by the 10th BoM (14-12-2026) and alignment measures with UGC Regulation 3.7 and statutory councils be and are hereby ratified." },
+      { no: "GB-6.10", title: "Ratification of Commencement of AY 2026–27 Programmes, Admission Status & Emergency Statutory Meetings", resolution: "1. Approval & Ratification of Courses and Intake: Approved all academic programmes (approved by the Hon'ble Chairperson) and ratified their commencement during AY 2026–27 with the approved intake.\n2. Noting of Admission Statistics: Noted and took on record the AY 2026–27 admission statistics (subject to reconciliation of UG/PG subtotal figures and 105 Ph.D. admissions).\n3. Appreciation of the Chairperson: Placed on record sincere appreciation for the Hon'ble Chairperson's dedicated efforts in commencing a substantial number of programmes within a short timeframe during AY 2026–27.\n4. Emergency Statutory Authority Meetings & ATR: Directed the Vice-Chancellor and Registrar to convene emergency meetings within 10 working days of (a) respective Boards of Studies (BoS) for pending curricula/syllabi/regulations (including B.S. & M.S. Psychology), (b) Academic Council for scrutiny/endorsement, and (c) Board of Management (BoM) for ratification, with a complete ATR to the 7th Governing Body.\n5. Commencement of G.O.-Approved Courses: Resolved to make concerted efforts to obtain requisite regulatory approvals (UGC, RCI, NCAHP, INC, AICTE, BCI, NCTE, etc.) for remaining G.O.-approved courses and place launch progress as a standing Governing Body agenda item." },
+      { no: "GB-6.11", title: "Ratification of University Committees & Cells", resolution: "Resolved that University Office Order No. SMRU/REG/OO/2026-27/02 (dated 08-12-2026) constituting 15 Committees/Cells (COM-01 to COM-15) for AY 2026–27 be and is hereby ratified." },
+      { no: "GB-6.12", title: "Quality Assurance (IQAC), Research (IIC/NISP) & Collaborative MoUs (Ordinance 15)", resolution: "Resolved that the IQAC/research status be noted and the collaborative MoUs approved by the 10th BoM under Ordinance 15 (BoM 10.4) be and are hereby ratified." },
+      { no: "GB-6.13", title: "Admissions, ABC/NCrF Credit Transfer, Examinations & Student Standing Orders", resolution: "Resolved that the updates on enrolment reconciliation, Jan/Feb 2027 admission readiness, ABC/NCrF credit transfer, 15-day CoE result cycles, scholarships/welfare, and Student Standing Orders be approved and taken on record." },
+      { no: "GB-6.14", title: "Ratification of Student Clubs & Chapters", resolution: "Resolved that University Office Order No. SMRU/REG/OO/2026-27/03 (dated 08-12-2026) constituting 10 Student Clubs & Chapters (CLB-01 to CLB-10) for AY 2026–27 be and is hereby ratified." },
+      { no: "GB-6.15", title: "Any Other Item with the Permission of the Chair & Date of Next Meeting", resolution: "Resolved that the date for the 7th Meeting of the Governing Body be fixed with the approval of the Hon'ble Chancellor & Chairperson." },
     ],
   },
 ];

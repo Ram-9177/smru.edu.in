@@ -4,6 +4,13 @@ Dated record of every implementation batch, newest first. The rules live in `PRO
 history. Each entry: what changed, why, what was verified, what was deliberately left. Entries before
 17 September 2026 are the phase log carried over verbatim from the former `REMEDIATION_SUMMARY.md`.
 
+## 2026-12-31 — 6th Governing Body minutes (branch `content/governing-body-minutes-6`)
+
+- Minutes of the 6th Governing Body Meeting (24 December 2026) added to `/about/#governing-body-minutes`: 15 items copied
+  from the signed scan, and the 5-page scan itself with an OCR text layer in `public/assets/governance/`.
+- These minutes state no venue or closing time, so `venue` is now optional and only the start time is shown. Item GB-6.10
+  has five numbered resolutions, so line breaks in a resolution are kept.
+
 ## 2026-12-28 — Code quality: strict checking, unused code removed (branch `chore/code-quality`)
 
 - Asked for by the owner: better code, no bugs or errors, every page checked, with no change to content or design.
