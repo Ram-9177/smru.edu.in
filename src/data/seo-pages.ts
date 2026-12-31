@@ -63,9 +63,9 @@ type Seed = {
 const h2ByIntent = {
   ranking: ["What this search means", "What students should verify", "Recognition and disclosure checks", "Questions to ask before applying", "Official St. Mary's University links"],
   geo: ["Location answer", "Official campus and contact checks", "Course and school routes", "Questions to ask before visiting", "Verification links"],
-  course: ["Course identity", "Official course route", "What to verify before applying", "Admissions and disclosure checks", "FAQs"],
-  admission: ["Admission question", "Official application route", "Documents and fee confirmation", "Counselling questions", "FAQs"],
-  comparison: ["Decision question", "Comparison checklist", "Official course and disclosure links", "Questions for counselling", "FAQs"],
+  course: ["Course identity", "Official course route", "What to verify before applying", "Admissions and disclosure checks"],
+  admission: ["Before you apply", "Official application route", "Documents and fee confirmation", "Counselling questions"],
+  comparison: ["Decision question", "Comparison checklist", "Official course and disclosure links", "Questions for counselling"],
   patient: ["Patient enquiry answer", "Rehabilitation education ecosystem", "What to confirm before visiting", "Official contact routes", "FAQs"],
   compliance: ["Disclosure answer", "Evidence and status", "Owner office", "Public verification route", "FAQs"],
 };
@@ -133,6 +133,8 @@ const trim = (value: string, max: number) => {
 
 const intentKind = (seed: Seed) => {
   if (seed.routeGroup === "mandatory-disclosure" || seed.routeGroup === "iqac") return "compliance";
+  // Before the patient check: "optometry vs radiotherapy technology" contains "therapy" but compares courses.
+  if (seed.keyword.includes(" vs ")) return "comparison";
   if (seed.pageType.includes("Patient") || seed.keyword.includes("treatment") || seed.keyword.includes("therapy") || seed.keyword.includes("rehabilitation hospital")) return "patient";
   if (seed.pageType.includes("Comparison") || seed.keyword.includes(" vs ") || seed.keyword.includes("compare")) return "comparison";
   if (seed.routeGroup === "admission-guides" || seed.keyword.includes("admission") || seed.keyword.includes("apply")) {
@@ -203,18 +205,14 @@ const sectionsFor = (kind: keyof typeof h2ByIntent, seed: Seed, course?: Officia
         "Admissions interest should be routed to official St. Mary's University admissions channels, not unsupported deadline or seat claims.",
         "University-level recognition and programme-level approvals are separate checks and should not be merged into one claim.",
       ]),
-      section("FAQs", [
-        "FAQ answers should stay limited to course identity, official route, verification steps and proof-required fields.",
-        "Eligibility, duration, fee, intake and professional approval details must remain blank unless official proof is available.",
-      ]),
     ];
   }
 
   if (kind === "admission") {
     return [
-      section("Admission Question", [
-        `This guide answers the search intent behind ${topic} without adding unverified admission dates, seat counts, fee promises or eligibility claims.`,
-        "It is designed to move prospective students from search results to official St. Mary's University admissions verification.",
+      section("Before You Apply", [
+        "This guide explains how to confirm admission details with St. Mary's University before you apply.",
+        "Dates, seats, fees and eligibility are confirmed by the admissions office.",
       ]),
       section("Official Application Route", [
         "Use the official admissions link and contact route for the current application process.",
@@ -228,17 +226,13 @@ const sectionsFor = (kind: keyof typeof h2ByIntent, seed: Seed, course?: Officia
         "Useful questions include course availability, school, admission step, contact person, official document source and disclosure route.",
         "Placement, salary, ranking and guarantee-based claims should be ignored unless St. Mary's University publishes verifiable evidence.",
       ]),
-      section("FAQs", [
-        "Admission FAQ answers should be short, factual and route users to official verification.",
-        "Where proof is missing, the answer should say that confirmation is required instead of guessing.",
-      ]),
     ];
   }
 
   if (kind === "comparison") {
     return [
       section("Decision Question", [
-        `${topic} should be handled as a decision checklist, not as a superiority claim.`,
+        `Use this checklist to compare the options in ${topic}.`,
         "The goal is to compare official documents, course identity, location, disclosures and current admissions routes.",
       ]),
       section("Comparison Checklist", [
@@ -253,25 +247,21 @@ const sectionsFor = (kind: keyof typeof h2ByIntent, seed: Seed, course?: Officia
         "Ask counselling teams for document sources, publication dates and the route where students can verify the same information independently.",
         "If a claim cannot be verified publicly or through official communication, treat it as unconfirmed.",
       ]),
-      section("FAQs", [
-        "Comparison FAQ answers should help students choose safely without making ranking or outcome promises.",
-        "The safe answer is to verify first, then compare based on official evidence.",
-      ]),
     ];
   }
 
   if (kind === "geo") {
     return [
       section("Location Answer", [
-        `This page serves users searching for ${topic} by connecting the query to St. Mary's University's official Hyderabad, Telangana verification routes.`,
-        "Local-intent users should confirm campus location, travel route, admissions contact and course availability through official sources.",
+        "St. Mary's University is in Hyderabad, Telangana. The links on this page open its official course, admissions and contact pages.",
+        "Before you travel or apply, confirm campus location, travel route, admissions contact and course availability through official sources.",
       ]),
       section("Official Campus And Contact Checks", [
         "Use St. Mary's University's campus-location and contact pages before planning a visit.",
         "Do not rely on third-party maps, old listings or unofficial phone numbers when making admission or visit decisions.",
       ]),
       section("Course And School Routes", [
-        "Students can move from local search intent to schools, courses and admissions pages to continue verification.",
+        "See the schools, courses and admissions pages for more details.",
         "Course-specific details should still be checked on official course or admissions routes.",
       ]),
       section("Questions To Ask Before Visiting", [
@@ -279,7 +269,7 @@ const sectionsFor = (kind: keyof typeof h2ByIntent, seed: Seed, course?: Officia
         "Hostel, transport, scholarship, lab, clinical exposure and facility details require official confirmation.",
       ]),
       section("Verification Links", [
-        "The links on this page are selected to reduce dependence on aggregator pages and copied local listings.",
+        "Use the links on this page instead of third-party listings, which may be out of date.",
         "If a local claim cannot be matched with official St. Mary's University information, treat it as unverified.",
       ]),
     ];
@@ -434,7 +424,7 @@ const makePage = (seed: Seed): SeoPage => {
           ? `${course?.seoName || seed.keyword} should be checked through official St. Mary's University course and admissions routes. Final fee, intake, eligibility and approval details require official confirmation.`
           : kind === "compliance"
             ? "Use official St. Mary's University disclosure pages and evidence documents for verification. Items not publicly released should be treated as status-tracked, not claimed."
-            : "This page does not claim St. Mary's University is the best, top or No.1. It explains what students should verify before trusting that type of search result.",
+            : "Confirm course, fee, eligibility and admission details with St. Mary's University before you decide. The links on this page open the official pages.",
     keyFacts:
       kind === "patient"
         ? [
