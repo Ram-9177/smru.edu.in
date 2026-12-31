@@ -27,17 +27,9 @@ export default function SeoRoutePage({ page }: { page: SeoPage }) {
       <main className="min-h-screen bg-[#f8fafc] pt-10 lg:pt-14 pb-16">
         <div className="mx-auto max-w-6xl px-4">
           <section className="border border-slate-200 bg-white p-6 shadow-sm md:p-10">
-            <p className="text-xs font-black uppercase tracking-[0.28em] text-[#019e6e]">{page.bucket}</p>
+            <p className="text-xs font-black uppercase tracking-[0.28em] text-[#019e6e]">Student guide</p>
             <h1 className="mt-4 text-3xl font-black leading-tight text-[#0d315c] md:text-5xl">{page.h1}</h1>
             <p className="mt-5 max-w-3xl text-base font-medium leading-8 text-slate-600">{page.description}</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <span className="border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-black uppercase tracking-widest text-slate-600">
-                Intent: {page.intent}
-              </span>
-              <span className="border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-black uppercase tracking-widest text-amber-900">
-                Risk: {page.risk}
-              </span>
-            </div>
           </section>
 
           <section className="mt-6 border border-slate-200 bg-white p-6 md:p-8">
@@ -86,9 +78,7 @@ export default function SeoRoutePage({ page }: { page: SeoPage }) {
           </section>
 
           <section className="mt-6 border border-[#e9e1d1] bg-[#fff8ec] p-6 md:p-8">
-            <h2 className="text-sm font-black uppercase tracking-[0.24em] text-[#8a5a16]">Claim Handling</h2>
-            <p className="mt-4 text-sm font-bold leading-7 text-[#8a5a16]">{page.claimHandlingNote}</p>
-            <p className="mt-4 text-sm font-black text-[#0d315c]">{page.cta}</p>
+            <p className="text-sm font-black text-[#0d315c]">{page.cta}</p>
           </section>
         </div>
       </main>
